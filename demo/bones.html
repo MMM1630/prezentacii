@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Соединения костей — тренажёр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03131a; --card:#0b2a33; --card2:#0e3b46;
+  --accent:#2ee6c5; --accent2:#4fb3ff; --pulse:#ff4d6d;
+  --text:#e7fbff; --muted:#8fb9c4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow-x:hidden}
+body{
+  font-family:'Manrope',system-ui,sans-serif;color:var(--text);
+  background:radial-gradient(ellipse at 20% 0%,#073542 0%,var(--bg) 55%) fixed;
+  overflow-x:hidden;min-height:100vh;
+}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;z-index:0;pointer-events:none;animation:float 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#0fa88e;top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:#1b5fd1;bottom:-120px;right:-80px;animation-delay:-6s}
+.b3{width:260px;height:260px;background:#b3123a;top:40%;left:55%;opacity:.18;animation-delay:-11s}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.12)}}
+
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 120px max(18px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 30px #2ee6c555;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.07)}}
+.logo svg{width:26px;height:26px}
+.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.brand b{font-size:18px}
+.score{margin-left:auto;font-size:13px;color:var(--muted);background:#ffffff0d;border:1px solid #ffffff1a;padding:8px 14px;border-radius:999px}
+.score b{color:var(--accent)}
+
+.dots{display:flex;gap:6px;margin:18px 0 6px;flex-wrap:wrap}
+.dot{flex:1;min-width:18px;height:6px;border-radius:6px;background:#ffffff1a;cursor:pointer;transition:.4s;position:relative;overflow:hidden;border:0}
+.dot.done{background:#2ee6c566}
+.dot.on{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 14px var(--accent)}
+
+.slide-head{margin:22px 0 20px}
+.num{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.15em}
+h1{font-size:clamp(24px,4.2vw,40px);font-weight:800;line-height:1.15;margin-top:6px;
+  background:linear-gradient(90deg,#fff,#9ff5e6 60%,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin-top:8px;font-size:15px}
+.anim-in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1400px}
+.card{height:var(--ch,220px);cursor:pointer;opacity:0;animation:pop .6s cubic-bezier(.2,.9,.25,1.2) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(30px) rotateX(25deg) scale(.92)}to{opacity:1;transform:none}}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.4,.4,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;padding:20px 20px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;border:1px solid #ffffff1c;overflow:hidden}
+.front{background:linear-gradient(160deg,#0f3a46ee,#082029ee);box-shadow:0 10px 30px #0006}
+.front::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;
+  background:linear-gradient(130deg,#2ee6c5aa,transparent 40%,transparent 60%,#4fb3ff88);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.front::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,#ffffff14,transparent);transform:skewX(-20deg);transition:left .9s}
+.card:hover .front::after{left:130%}
+.card:hover .inner{box-shadow:none}
+.card:not(.flip):hover .inner{transform:translateY(-4px) rotateX(4deg)}
+.qn{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.12em}
+.q{font-size:clamp(15px,1.25vw + 8px,18px);font-weight:700;line-height:1.35;margin-top:10px}
+.hint{margin-top:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#10584d,#0a2f3a);box-shadow:0 0 40px #2ee6c533}
+.back .lbl{font-size:12px;color:#aef7e9;font-weight:800;letter-spacing:.12em}
+.a{font-size:clamp(13.5px,.6vw + 10px,15px);line-height:1.5;margin-top:8px;overflow:auto;padding-right:4px}
+.a b{color:#9ff5e6}
+.a::-webkit-scrollbar{width:4px}.a::-webkit-scrollbar-thumb{background:#ffffff33;border-radius:4px}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:14px max(18px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  background:linear-gradient(0deg,#03131af2 60%,transparent);display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button.btn{font-family:inherit;font-weight:700;font-size:14px;color:var(--text);cursor:pointer;
+  background:#ffffff10;border:1px solid #ffffff26;padding:12px 18px;border-radius:14px;backdrop-filter:blur(10px);transition:.25s}
+button.btn:hover{background:#ffffff1f;transform:translateY(-2px)}
+button.main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#032027;border:0;box-shadow:0 6px 24px #2ee6c555}
+button.btn:disabled{opacity:.35;pointer-events:none}
+
+.final{text-align:center;padding:40px 10px}
+.final .big{font-size:64px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.love{margin-top:46px;font-size:clamp(44px,10vw,92px);font-weight:800;line-height:1.1;white-space:nowrap}
+.love span{display:inline-block;opacity:0;
+  background:linear-gradient(90deg,#ff7aa2,#ffd1dc,#2ee6c5,#7cc4ff,#ff7aa2);background-size:400% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px #ff4d6d88);
+  animation:letter .9s cubic-bezier(.2,1.6,.4,1) forwards,shine 5s linear 2s infinite,wave 2.4s ease-in-out 3s infinite}
+@keyframes letter{0%{opacity:0;transform:translateY(-120px) rotate(-40deg) scale(.3)}100%{opacity:1;transform:none}}
+@keyframes shine{to{background-position:400% 0}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.love span:nth-child(odd){animation-direction:normal,normal,alternate}
+.heart{font-size:54px;color:#ff4d6d;margin-top:14px;opacity:0;text-shadow:0 0 30px #ff4d6d;
+  animation:hin .8s 2s forwards,beat 1.2s 2.8s infinite}
+@keyframes hin{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.fh{position:fixed;bottom:-40px;color:#ff4d6d;opacity:0;pointer-events:none;z-index:0;text-shadow:0 0 12px #ff4d6d99;
+  animation:up linear infinite}
+@keyframes up{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}100%{opacity:0;transform:translateY(-110vh) rotate(40deg)}}
+/* ===== Адаптив ===== */
+/* Большие мониторы */
+@media(min-width:1400px){
+  .app{max-width:1340px}
+  .card{--ch:240px}
+  .q{font-size:19px}
+}
+/* Ноутбуки */
+@media(min-width:1024px) and (max-width:1399px){
+  .card{--ch:225px}
+}
+/* Планшеты */
+@media(max-width:1023px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card{--ch:220px}
+  h1{font-size:clamp(26px,5vw,36px)}
+}
+/* Большие телефоны / маленькие планшеты */
+@media(max-width:767px){
+  .card{--ch:230px}
+  .face{padding:16px 16px 14px}
+}
+/* Телефоны */
+@media(max-width:599px){
+  .app{padding-top:calc(14px + env(safe-area-inset-top))}
+  header{gap:10px}
+  .logo{width:40px;height:40px;border-radius:12px}
+  .brand b{font-size:16px}
+  .score{margin-left:0;width:100%;text-align:center;padding:7px 12px}
+  .dots{gap:4px;margin-top:14px}
+  .dot{height:5px;min-width:10px}
+  .slide-head{margin:16px 0 14px}
+  .sub{font-size:14px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{--ch:200px}
+  .face{border-radius:18px}
+  .nav{gap:8px;flex-wrap:nowrap}
+  .nav .btn{flex:1;padding:12px 6px;font-size:13px;border-radius:12px}
+  .final{padding:24px 4px}
+  .final .big{font-size:52px}
+  .love{margin-top:34px}
+  .heart{font-size:44px}
+}
+/* Очень узкие телефоны */
+@media(max-width:360px){
+  .card{--ch:215px}
+  .q{font-size:15px}
+  .nav .btn{font-size:12px}
+}
+/* Телефон горизонтально */
+@media(max-height:500px) and (orientation:landscape){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .card{--ch:175px}
+  .slide-head{margin:10px 0 12px}
+  h1{font-size:24px}
+  .app{padding-bottom:84px}
+  .nav{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .nav .btn{padding:9px 14px}
+  .love{font-size:48px;margin-top:20px}
+}
+/* Сенсорные экраны — без hover-эффектов */
+@media(hover:none){
+  .card:not(.flip):hover .inner{transform:none}
+  .card:hover .front::after{left:-60%}
+  button.btn:hover{transform:none}
+  .card:active .front{filter:brightness(1.15)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="app">
+  <header>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#032027" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
+    <div class="brand"><small>Анатомия · самопроверка</small><b>Соединения костей</b></div>
+    <div class="score">Открыто: <b id="opened">0</b> / <span id="total">0</span></div>
+  </header>
+  <div class="dots" id="dots"></div>
+  <main id="stage"></main>
+</div>
+
+<div class="nav">
+  <button class="btn" id="prev">← Назад</button>
+  <button class="btn" id="flipAll">Открыть все</button>
+  <button class="btn main" id="next">Дальше →</button>
+</div>
+
+<script>
+const SLIDES=[
+{t:"Классификация соединений костей",s:"Непрерывные, полусуставы и суставы",c:[
+["На какие 3 основные группы делят все соединения костей?","<b>Непрерывные</b> (синартрозы), <b>полусуставы</b> (симфизы, гемиартрозы) и <b>прерывные</b> — суставы (диартрозы, синовиальные соединения)."],
+["Какие виды непрерывных соединений выделяют?","<b>Фиброзные</b> (синдесмозы), <b>хрящевые</b> (синхондрозы) и <b>костные</b> (синостозы)."],
+["Какие бывают синдесмозы?","<b>Связки</b>, <b>межкостные перепонки</b>, <b>швы</b> черепа, <b>родничок</b> и <b>вколачивание</b> (зубоальвеолярное соединение, гомфоз)."],
+["Чем синхондроз отличается от синостоза?","Синхондроз — соединение <b>хрящом</b> (напр. I ребро с грудиной). Синостоз — <b>сращение костной тканью</b> (напр. кости таза в вертлужной впадине, крестцовые позвонки)."],
+["Чем полусустав (симфиз) отличается от сустава?","В хряще симфиза есть <b>узкая щель</b>, но <b>нет суставной капсулы</b> и синовиальной оболочки. Пример: <b>лобковый симфиз</b>, симфиз рукоятки грудины."],
+["Какое главное отличие сустава от непрерывного соединения?","Наличие <b>суставной полости</b> между костями, окружённой <b>капсулой</b> с синовиальной жидкостью."],
+["Какие соединения наименее и наиболее подвижны?","Наименее — <b>синостозы</b> (неподвижны). Наиболее — <b>суставы</b>. Синдесмозы и синхондрозы обычно малоподвижны."],
+["Какой хрящ образует синхондроз межпозвоночного диска?","<b>Волокнистый</b> хрящ (фиброзное кольцо). Временные синхондрозы (зоны роста) — из <b>гиалинового</b> хряща."],
+["Что такое временный синхондроз? Пример.","Хрящ, который с возрастом замещается костью: <b>метаэпифизарный хрящ</b> (зона роста) трубчатых костей, хрящ между частями тазовой кости."]
+]},
+{t:"Строение сустава",s:"Основные и вспомогательные элементы",c:[
+["Назови 4 обязательных элемента сустава.","<b>Суставные поверхности</b> (покрыты хрящом), <b>суставная капсула</b>, <b>суставная полость</b>, <b>синовиальная жидкость</b>."],
+["Каким хрящом покрыты суставные поверхности?","Чаще <b>гиалиновым</b>. Исключения — например, <b>волокнистый</b> хрящ в височно-нижнечелюстном и грудино-ключичном суставах."],
+["Из каких слоёв состоит суставная капсула?","Наружная <b>фиброзная мембрана</b> и внутренняя <b>синовиальная мембрана</b>, которая вырабатывает синовиальную жидкость."],
+["Какие функции у синовиальной жидкости?","<b>Смазывает</b> поверхности, уменьшает трение, <b>питает</b> суставной хрящ и смягчает удары."],
+["Перечисли вспомогательные элементы сустава.","<b>Связки</b>, <b>суставные диски</b>, <b>мениски</b>, <b>суставные губы</b>, синовиальные <b>сумки</b> и <b>складки</b>, сесамовидные кости."],
+["Чем диск отличается от мениска?","<b>Диск</b> — сплошная пластинка, делит полость на 2 этажа. <b>Мениск</b> — серповидная пластинка, полость не разделяет (коленный сустав)."],
+["Зачем нужна суставная губа? Где она есть?","Увеличивает <b>площадь и глубину</b> суставной впадины. Есть в <b>плечевом</b> и <b>тазобедренном</b> суставах."],
+["Какие бывают связки по отношению к капсуле?","<b>Внекапсульные</b>, <b>капсульные</b> (утолщения капсулы) и <b>внутрикапсульные</b> (напр. крестообразные связки колена, связка головки бедра)."],
+["Какие 3 силы удерживают суставные поверхности вместе?","<b>Тяга мышц</b>, <b>связки и капсула</b>, а также <b>отрицательное давление</b> в полости сустава."]
+]},
+{t:"Классификация суставов",s:"По числу костей, форме и числу осей",c:[
+["Простой и сложный сустав — в чём разница?","<b>Простой</b> — 2 суставные поверхности (плечевой). <b>Сложный</b> — 3 и более (локтевой, лучезапястный, коленный)."],
+["Что такое комплексный сустав?","Сустав, в полости которого есть <b>диск или мениски</b>: коленный, височно-нижнечелюстной, грудино-ключичный."],
+["Что такое комбинированный сустав?","Анатомически <b>отдельные суставы</b>, которые работают <b>только вместе</b>: оба ВНЧС, проксимальный + дистальный лучелоктевые, атлантоосевые."],
+["Назови одноосные суставы по форме.","<b>Цилиндрический</b> (вертикальная ось) и <b>блоковидный</b> (фронтальная ось), разновидность — <b>винтообразный</b>."],
+["Назови двуосные суставы по форме.","<b>Эллипсовидный</b>, <b>седловидный</b> и <b>мыщелковый</b>."],
+["Назови многоосные суставы.","<b>Шаровидный</b> (плечевой), <b>чашеобразный</b> (тазобедренный) и <b>плоский</b>."],
+["Пример цилиндрического сустава.","<b>Срединный атлантоосевой</b>, проксимальный и дистальный <b>лучелоктевые</b>. Движение — вращение (пронация/супинация)."],
+["Пример седловидного сустава.","<b>Запястно-пястный сустав большого пальца</b> — даёт противопоставление (оппозицию) пальца."],
+["Почему плоские суставы малоподвижны, хотя многоосны?","Поверхности почти <b>плоские и малые по площади</b>, укреплены тугими связками — возможны лишь небольшие скольжения. Пример — дугоотростчатые суставы позвонков."]
+]},
+{t:"Соединения позвонков",s:"Тела, дуги, отростки и связки",c:[
+["Чем соединяются тела соседних позвонков?","<b>Межпозвоночными дисками</b> (симфизами) и продольными связками."],
+["Из каких частей состоит межпозвоночный диск?","Периферическое <b>фиброзное кольцо</b> и центральное <b>студенистое ядро</b>."],
+["Что такое грыжа диска с точки зрения анатомии?","Выпячивание <b>студенистого ядра</b> через разорванное <b>фиброзное кольцо</b>, чаще кзади, — может сдавливать спинной мозг или корешки."],
+["Назови связки, идущие вдоль всего позвоночника.","<b>Передняя продольная</b> и <b>задняя продольная</b> (по телам), а также <b>надостистая</b> (по вершинам остистых отростков)."],
+["Какие связки соединяют дуги позвонков? Почему они жёлтые?","<b>Жёлтые связки</b> — в них много <b>эластических волокон</b>, которые и дают жёлтый цвет."],
+["Какие связки соединяют отростки?","<b>Межостистые</b> (между остистыми), <b>межпоперечные</b> (между поперечными), <b>надостистая</b>; в шейном отделе — <b>выйная связка</b>."],
+["Какой тип сустава — дугоотростчатые суставы?","<b>Плоские</b>, малоподвижные; суставы двух сторон образуют <b>комбинированный</b> сустав."],
+["Чем образован пояснично-крестцовый сустав?","Сочленением суставных отростков <b>V поясничного</b> позвонка и <b>крестца</b>, между их телами — межпозвоночный диск."],
+["Какие соединения крестца и копчика?","<b>Крестцово-копчиковое соединение</b> — симфиз (может быть синостоз), укреплён крестцово-копчиковыми связками."]
+]},
+{t:"Суставы черепа с позвоночником",s:"Атлантозатылочный и атлантоосевые",c:[
+["Какие кости образуют атлантозатылочный сустав?","<b>Мыщелки затылочной кости</b> и <b>верхние суставные ямки атланта</b>."],
+["Тип атлантозатылочного сустава?","<b>Мыщелковый (эллипсовидный)</b>, двуосный, <b>комбинированный</b> (правый + левый)."],
+["Какие движения в атлантозатылочном суставе?","<b>Сгибание/разгибание</b> (кивки «да») вокруг фронтальной оси и <b>наклоны вбок</b> вокруг сагиттальной."],
+["Какие мембраны укрепляют атлантозатылочный сустав?","<b>Передняя</b> и <b>задняя атлантозатылочные мембраны</b>."],
+["Какие суставы входят в атлантоосевые?","<b>Срединный</b> атлантоосевой (зуб осевого позвонка + атлант) и два <b>латеральных</b>."],
+["Тип срединного атлантоосевого сустава и его движение?","<b>Цилиндрический</b>, одноосный — <b>вращение</b> головы вокруг вертикальной оси (поворот «нет»)."],
+["Тип латеральных атлантоосевых суставов?","<b>Плоские</b>; вместе со срединным образуют <b>комбинированный</b> сустав."],
+["Какие связки удерживают зуб осевого позвонка?","<b>Крестообразная</b> связка атланта (с поперечной связкой), <b>крыловидные</b> связки и связка <b>верхушки зуба</b>; сзади — покровная мембрана."],
+["Почему повреждение поперечной связки атланта опасно?","Зуб осевого позвонка может сместиться назад и <b>сдавить спинной / продолговатый мозг</b>."]
+]},
+{t:"Позвоночный столб в целом",s:"Изгибы и движения",c:[
+["Назови физиологические изгибы позвоночника.","<b>Шейный лордоз</b>, <b>грудной кифоз</b>, <b>поясничный лордоз</b>, <b>крестцовый кифоз</b>."],
+["Что такое лордоз и кифоз?","<b>Лордоз</b> — изгиб выпуклостью <b>вперёд</b>. <b>Кифоз</b> — выпуклостью <b>назад</b>."],
+["Когда формируется шейный лордоз?","Около <b>3 месяцев</b>, когда ребёнок начинает <b>держать голову</b>."],
+["Когда формируется грудной кифоз?","Около <b>6 месяцев</b>, когда ребёнок начинает <b>сидеть</b>."],
+["Когда формируется поясничный лордоз?","Около <b>1 года</b>, когда ребёнок начинает <b>стоять и ходить</b>."],
+["Что такое сколиоз?","<b>Боковое</b> искривление позвоночника (во фронтальной плоскости) — это патология, а не физиологический изгиб."],
+["Зачем позвоночнику изгибы?","<b>Амортизация</b> при ходьбе и прыжках, поддержание <b>равновесия</b> и защита мозга от сотрясений."],
+["Какие движения возможны в позвоночнике?","<b>Сгибание/разгибание</b>, <b>наклоны вбок</b>, <b>скручивание</b> (вращение) и <b>круговое</b> движение."],
+["Какой отдел позвоночника наиболее и наименее подвижен?","Наиболее — <b>шейный</b> и поясничный. Наименее — <b>грудной</b> (из-за рёбер и черепицеобразных остистых отростков)."]
+]},
+{t:"Соединения рёбер",s:"С позвонками и с грудиной",c:[
+["Какие суставы соединяют ребро с позвонком?","<b>Сустав головки ребра</b> и <b>рёберно-поперечный сустав</b>."],
+["Что образует сустав головки ребра?","Головка ребра и <b>рёберные ямки тел двух соседних позвонков</b>. У I, XI, XII рёбер — ямка одного позвонка."],
+["Что образует рёберно-поперечный сустав? У каких рёбер его нет?","<b>Бугорок ребра</b> и рёберная ямка <b>поперечного отростка</b>. Нет у <b>XI и XII</b> рёбер."],
+["Как работают рёберно-позвоночные суставы вместе?","Это <b>комбинированный</b> сустав: вращение вокруг <b>оси шейки ребра</b> — передние концы рёбер поднимаются и опускаются при дыхании."],
+["Как I ребро соединяется с грудиной?","<b>Синхондрозом</b> (хрящевое соединение, без полости)."],
+["Как соединяются II–VII рёбра с грудиной?","<b>Грудино-рёберными суставами</b> — плоские; укреплены <b>лучистыми</b> грудино-рёберными связками."],
+["Истинные, ложные и колеблющиеся рёбра — какие?","<b>Истинные</b> I–VII (прямо к грудине), <b>ложные</b> VIII–X (к хрящу вышележащего ребра), <b>колеблющиеся</b> XI–XII (свободные концы)."],
+["Как образуется рёберная дуга?","Хрящи <b>VIII–X</b> рёбер соединяются друг с другом и с хрящом VII ребра."],
+["Что такое межхрящевые суставы?","Суставы между хрящами <b>V–IX</b> (иногда до X) рёбер, плоские."]
+]},
+{t:"Соединения грудины и грудная клетка",s:"Части грудины, ключица, грудная клетка",c:[
+["Как соединены рукоятка и тело грудины?","<b>Симфиз (синхондроз) рукоятки грудины</b>; с возрастом может стать синостозом."],
+["Что такое угол грудины и какой у него ориентир?","Выступ на месте соединения рукоятки и тела, на уровне <b>II ребра</b> — ориентир для подсчёта рёбер."],
+["Как соединён мечевидный отросток с телом грудины?","<b>Синхондрозом</b>, к старости — синостоз."],
+["Тип грудино-ключичного сустава?","По форме <b>седловидный</b>, но из-за <b>суставного диска</b> движения как в шаровидном; сустав <b>комплексный</b>."],
+["Какое особое значение у грудино-ключичного сустава?","Это <b>единственный сустав</b>, соединяющий скелет <b>верхней конечности</b> с осевым скелетом."],
+["Связки грудино-ключичного сустава?","<b>Передняя и задняя грудино-ключичные</b>, <b>межключичная</b>, <b>рёберно-ключичная</b>."],
+["Что такое мембрана грудины?","Связочная пластинка на передней поверхности грудины, образованная лучистыми грудино-рёберными связками и надкостницей."],
+["Из чего состоит грудная клетка?","<b>12 грудных позвонков</b>, <b>12 пар рёбер</b> и <b>грудина</b> с их соединениями."],
+["Что такое подгрудинный угол и от чего зависит?","Угол между правой и левой рёберными дугами; <b>шире</b> у гиперстеников, <b>уже</b> у астеников."]
+]},
+{t:"Суставы верхней конечности",s:"Пояс, плечевой, локтевой, предплечье",c:[
+["Тип акромиально-ключичного сустава и его связки?","<b>Плоский</b>. Связки: <b>акромиально-ключичная</b> и <b>клювовидно-ключичная</b> (трапециевидная + коническая)."],
+["Что такое «свод плеча»?","<b>Клювовидно-акромиальная связка</b> вместе с акромионом и клювовидным отростком — ограничивает отведение плеча выше горизонтали."],
+["Тип плечевого сустава и его особенность?","<b>Шаровидный</b>, многоосный, <b>самый подвижный</b> в теле; поверхности не соответствуют — компенсирует <b>суставная губа</b>."],
+["Какое сухожилие проходит через полость плечевого сустава?","Сухожилие <b>длинной головки двуглавой мышцы</b> плеча."],
+["Почему плечевой сустав часто вывихивается?","Большая головка, маленькая впадина, <b>тонкая капсула</b> и слабые связки; снизу капсула почти не укреплена — головка смещается <b>вниз и вперёд</b>."],
+["Какие 3 сустава образуют локтевой сустав?","<b>Плечелоктевой</b> (блоковидный), <b>плечелучевой</b> (шаровидный), <b>проксимальный лучелоктевой</b> (цилиндрический). Сустав <b>сложный</b>."],
+["Связки локтевого сустава?","<b>Локтевая</b> и <b>лучевая коллатеральные</b> связки, <b>кольцевая связка</b> лучевой кости."],
+["Какие движения в локтевом суставе?","<b>Сгибание/разгибание</b> и <b>пронация/супинация</b> (за счёт лучелоктевых суставов)."],
+["Чем соединены диафизы костей предплечья?","<b>Межкостной перепонкой</b> предплечья — это синдесмоз."]
+]},
+{t:"Суставы кисти",s:"Лучезапястный, запястье, пальцы",c:[
+["Тип лучезапястного сустава?","<b>Эллипсовидный</b>, двуосный, <b>сложный</b>."],
+["Какие кости образуют лучезапястный сустав?","<b>Лучевая кость</b> и <b>суставной диск</b> со стороны предплечья + <b>ладьевидная, полулунная, трёхгранная</b> кости запястья."],
+["Участвует ли локтевая кость в лучезапястном суставе?","<b>Нет напрямую</b> — её отделяет треугольный <b>суставной диск</b>."],
+["Движения в лучезапястном суставе?","<b>Сгибание/разгибание</b>, <b>отведение/приведение</b> и круговое движение."],
+["Что такое среднезапястный сустав?","Сустав между <b>проксимальным и дистальным рядами</b> костей запястья, щель S-образная; работает вместе с лучезапястным."],
+["Тип запястно-пястного сустава I пальца?","<b>Седловидный</b>: сгибание/разгибание, отведение/приведение и <b>противопоставление</b>."],
+["Тип запястно-пястных суставов II–V пальцев?","<b>Плоские</b>, малоподвижные (тугие)."],
+["Тип пястно-фаланговых суставов?","II–V — <b>шаровидные</b> (фактически двуосные из-за коллатеральных связок); I — <b>блоковидный</b>."],
+["Тип межфаланговых суставов и движения?","<b>Блоковидные</b>, одноосные: <b>сгибание/разгибание</b>."]
+]},
+{t:"Таз и тазобедренный сустав",s:"Пояс нижней конечности",c:[
+["Тип крестцово-подвздошного сустава?","<b>Плоский</b>, <b>тугой</b> (амфиартроз) — почти неподвижен, укреплён мощными связками."],
+["Что такое лобковый симфиз?","<b>Полусустав</b>: лобковые кости соединены волокнисто-хрящевым диском с щелью внутри."],
+["Какие связки образуют седалищные отверстия?","<b>Крестцово-остистая</b> и <b>крестцово-бугорная</b> связки — образуют <b>большое и малое</b> седалищные отверстия."],
+["Что закрывает запирательное отверстие?","<b>Запирательная мембрана</b> (синдесмоз), с каналом для сосудов и нерва."],
+["Тип тазобедренного сустава?","<b>Чашеобразный</b> (разновидность шаровидного), многоосный."],
+["Зачем нужна связка головки бедренной кости?","Внутрисуставная связка, в ней проходят <b>сосуды к головке бедра</b>; удерживающей роли почти не играет."],
+["Какая самая прочная связка в теле человека?","<b>Подвздошно-бедренная</b> (связка Бертини) тазобедренного сустава — выдерживает до 300 кг."],
+["Назови связки тазобедренного сустава.","<b>Подвздошно-бедренная</b>, <b>лобково-бедренная</b>, <b>седалищно-бедренная</b>, <b>круговая зона</b>, связка головки бедра, поперечная связка вертлужной впадины."],
+["Чем тазобедренный отличается от плечевого?","Глубокая <b>вертлужная впадина</b>, толстая капсула и мощные связки — <b>прочнее, но менее подвижен</b>."]
+]},
+{t:"Колено, голеностоп и стопа",s:"Суставы свободной нижней конечности",c:[
+["Тип коленного сустава?","Самый крупный и сложный: <b>мыщелковый</b>, <b>сложный</b> (бедро, большеберцовая, надколенник) и <b>комплексный</b> (мениски)."],
+["Участвует ли малоберцовая кость в коленном суставе?","<b>Нет</b>. Она образует отдельный плоский межберцовый сустав."],
+["Почему медиальный мениск травмируется чаще?","Он <b>сращён с большеберцовой коллатеральной связкой</b> и менее подвижен. По форме — буква <b>C</b>, латеральный ближе к <b>O</b>."],
+["Функции крестообразных связок колена?","<b>Передняя</b> не даёт голени смещаться <b>вперёд</b>, <b>задняя</b> — <b>назад</b>."],
+["Движения в коленном суставе?","<b>Сгибание/разгибание</b>; при согнутом колене — небольшое <b>вращение</b> голени."],
+["Тип голеностопного сустава?","<b>Блоковидный</b>, <b>сложный</b>: большеберцовая и малоберцовая кости («вилка» лодыжек) + блок таранной кости."],
+["Связки голеностопного сустава?","Медиальная — <b>дельтовидная</b>. Латеральные — <b>передняя и задняя таранно-малоберцовые</b>, <b>пяточно-малоберцовая</b>."],
+["Что такое сустав Шопара и его «ключ»?","<b>Поперечный сустав предплюсны</b>: таранно-ладьевидный + пяточно-кубовидный. Ключ — <b>раздвоенная связка</b>."],
+["Что такое сустав Лисфранка и его «ключ»?","<b>Предплюсне-плюсневые суставы</b>. Ключ — <b>медиальная межкостная клиноплюсневая связка</b>."]
+]}
+];
+
+const stage=document.getElementById('stage'),dotsEl=document.getElementById('dots');
+const openedEl=document.getElementById('opened'),totalEl=document.getElementById('total');
+const seen=new Set();let cur=0;
+const TOTAL=SLIDES.reduce((n,s)=>n+s.c.length,0);totalEl.textContent=TOTAL;
+
+SLIDES.forEach((s,i)=>{const d=document.createElement('button');d.className='dot';d.title=s.t;d.onclick=()=>go(i);dotsEl.appendChild(d)});
+dotsEl.appendChild(Object.assign(document.createElement('button'),{className:'dot',title:'Итог',onclick:()=>go(SLIDES.length)}));
+
+function render(){
+  const isFinal=cur===SLIDES.length;
+  [...dotsEl.children].forEach((d,i)=>{d.classList.toggle('on',i===cur);
+    d.classList.toggle('done',i<SLIDES.length&&SLIDES[i].c.every((_,k)=>seen.has(i+'-'+k)))});
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').textContent=isFinal?'Сначала ↺':(cur===SLIDES.length-1?'Итог →':'Дальше →');
+  document.getElementById('flipAll').style.display=isFinal?'none':'';
+  if(isFinal){
+    const pct=Math.round(seen.size/TOTAL*100);
+    stage.innerHTML=`<div class="final anim-in"><div class="num">ФИНИШ</div><div class="big">${seen.size} / ${TOTAL}</div>
+    <h1 style="margin:10px 0">${pct===100?'Все карточки пройдены!':'Карточек открыто: '+pct+'%'}</h1>
+    <p class="sub">Теперь закрой конспект и объясни уточке по одной теме с каждого слайда.<br>Повтори завтра, через 3 дня и через неделю.</p>
+    <div class="love">${[...'Умница моя'].map((ch,i)=>`<span style="animation-delay:${600+i*120}ms">${ch===' '?'&nbsp;':ch}</span>`).join('')}</div>
+    <div class="heart">❤</div></div>`;
+    for(let i=0;i<26;i++){const h=document.createElement('span');h.className='fh';h.textContent='❤';
+      h.style.left=Math.random()*92+'vw';h.style.fontSize=(12+Math.random()*22)+'px';
+      h.style.animationDelay=(1.6+Math.random()*3)+'s';h.style.animationDuration=(5+Math.random()*4)+'s';
+      stage.querySelector('.final').appendChild(h)}
+    return;
+  }
+  const s=SLIDES[cur];
+  stage.innerHTML=`<div class="slide-head anim-in"><div class="num">СЛАЙД ${String(cur+1).padStart(2,'0')} / ${SLIDES.length}</div>
+    <h1>${s.t}</h1><p class="sub">${s.s}</p></div><div class="grid" id="grid"></div>`;
+  const g=document.getElementById('grid');
+  s.c.forEach(([q,a],k)=>{
+    const id=cur+'-'+k,el=document.createElement('div');
+    el.className='card'+(seen.has(id)&&false?' flip':'');el.style.animationDelay=(k*70+120)+'ms';
+    el.innerHTML=`<div class="inner"><div class="face front"><div class="qn">ВОПРОС ${k+1}</div><div class="q">${q}</div>
+      <div class="hint"><i></i>Нажми, чтобы увидеть ответ</div></div>
+      <div class="face back"><div class="lbl">ОТВЕТ</div><div class="a">${a}</div></div></div>`;
+    el.onclick=()=>{el.classList.toggle('flip');seen.add(id);update()};
+    g.appendChild(el);
+  });
+  update();window.scrollTo({top:0,behavior:'smooth'});
+}
+function update(){openedEl.textContent=seen.size;
+  [...dotsEl.children].forEach((d,i)=>{if(i<SLIDES.length)d.classList.toggle('done',SLIDES[i].c.every((_,k)=>seen.has(i+'-'+k)))})}
+function go(i){cur=Math.max(0,Math.min(SLIDES.length,i));render()}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur===SLIDES.length?0:cur+1);
+document.getElementById('flipAll').onclick=()=>{
+  const cards=[...document.querySelectorAll('.card')];const allOpen=cards.every(c=>c.classList.contains('flip'));
+  cards.forEach((c,k)=>setTimeout(()=>{c.classList.toggle('flip',!allOpen);if(!allOpen)seen.add(cur+'-'+k);update()},k*60));
+  document.getElementById('flipAll').textContent=allOpen?'Открыть все':'Закрыть все';
+};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let tx=null,ty=null;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){go(cur+(dx<0?1:-1))}tx=null},{passive:true});
+const _go=go;go=function(i){document.getElementById('flipAll').textContent='Открыть все';_go(i)};
+render();
+
+/* ===== Фон: ЭКГ, ДНК, клетки крови, плюсы ===== */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,DPR;
+function rs(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+rs();addEventListener('resize',rs);
+const cells=Array.from({length:Math.round(Math.min(26,Math.max(10,innerWidth*innerHeight/45000)))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:6+Math.random()*12,
+  vx:.15+Math.random()*.4,vy:(Math.random()-.5)*.2,a:Math.random()*6,va:(Math.random()-.5)*.01,t:Math.random()<.75?'rbc':'plus'}));
+function ecgY(p){p=p%1;if(p<.38)return 0;if(p<.42)return -6*Math.sin((p-.38)/.04*Math.PI);
+  if(p<.45)return 8*(p-.42)/.03;if(p<.48)return 8-58*(p-.45)/.03;if(p<.51)return -50+62*(p-.48)/.03;
+  if(p<.53)return 12-12*(p-.51)/.02;if(p<.62)return 0;if(p<.7)return -10*Math.sin((p-.62)/.08*Math.PI);return 0}
+let t0=performance.now();
+function frame(now){const t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+  // клетки
+  cells.forEach(c=>{c.x+=c.vx;c.y+=c.vy+Math.sin(t+c.a)*.15;c.a+=c.va;if(c.x>W+30){c.x=-30;c.y=Math.random()*H}
+    cx.save();cx.translate(c.x,c.y);cx.rotate(c.a);
+    if(c.t==='rbc'){const g=cx.createRadialGradient(0,0,c.r*.2,0,0,c.r);g.addColorStop(0,'rgba(255,90,120,.10)');g.addColorStop(.6,'rgba(255,60,100,.28)');g.addColorStop(1,'rgba(255,60,100,0)');
+      cx.fillStyle=g;cx.beginPath();cx.ellipse(0,0,c.r,c.r*.8,0,0,7);cx.fill();
+      cx.strokeStyle='rgba(255,110,140,.25)';cx.lineWidth=1.2;cx.beginPath();cx.ellipse(0,0,c.r*.45,c.r*.35,0,0,7);cx.stroke();}
+    else{cx.strokeStyle='rgba(46,230,197,.28)';cx.lineWidth=2.4;const s=c.r*.6;cx.beginPath();cx.moveTo(-s,0);cx.lineTo(s,0);cx.moveTo(0,-s);cx.lineTo(0,s);cx.stroke()}
+    cx.restore()});
+  // ДНК справа
+  const small=W<600,dx=small?W-26:W-70,amp=small?16:34,n=small?20:26,sp=H/n;cx.globalAlpha=small?.55:1;
+  for(let i=0;i<=n;i++){const y=i*sp,ph=t*1.4+i*.45,a=Math.sin(ph)*amp,z=Math.cos(ph);
+    const x1=dx+a,x2=dx-a;cx.strokeStyle=`rgba(79,179,255,${.08+.08*Math.abs(z)})`;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x1,y);cx.lineTo(x2,y);cx.stroke();
+    cx.fillStyle=`rgba(46,230,197,${.18+.25*(z+1)/2})`;cx.beginPath();cx.arc(x1,y,2.5+1.5*(z+1)/2,0,7);cx.fill();
+    cx.fillStyle=`rgba(79,179,255,${.18+.25*(1-z)/2})`;cx.beginPath();cx.arc(x2,y,2.5+1.5*(1-z)/2,0,7);cx.fill()}
+  cx.globalAlpha=1;
+  // ЭКГ
+  const base=H-(W<600?95:120),speed=.35,len=W;cx.lineWidth=2;
+  const head=(t*speed)%1.25;
+  cx.beginPath();for(let x=0;x<=len;x+=3){const p=x/len,y=base+ecgY(p*3);x?cx.lineTo(x,y):cx.moveTo(x,y)}
+  cx.strokeStyle='rgba(46,230,197,.08)';cx.stroke();
+  const hx=head*len;const gr=cx.createLinearGradient(hx-260,0,hx,0);gr.addColorStop(0,'rgba(46,230,197,0)');gr.addColorStop(1,'rgba(46,230,197,.75)');
+  cx.beginPath();for(let x=Math.max(0,hx-260);x<=Math.min(len,hx);x+=2){const y=base+ecgY(x/len*3);x===Math.max(0,hx-260)?cx.moveTo(x,y):cx.lineTo(x,y)}
+  cx.strokeStyle=gr;cx.shadowColor='#2ee6c5';cx.shadowBlur=12;cx.stroke();cx.shadowBlur=0;
+  if(hx<=len){cx.fillStyle='#bfffee';cx.beginPath();cx.arc(hx,base+ecgY(hx/len*3),3.2,0,7);cx.fill()}
+  requestAnimationFrame(frame)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame);
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

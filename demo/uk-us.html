@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Государство и право Англии и США в Новое время</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+:root{--bg:#080d18;--panel:#111b2b;--panel2:#17243a;--gold:#d7b46a;--cream:#f3eee4;--muted:#aab5c5;--line:rgba(215,180,106,.28);--blue:#7fa8d8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif}
+.deck{width:100vw;height:100vh;position:relative;background:radial-gradient(circle at 80% 10%,#1b2b45 0,transparent 32%),linear-gradient(135deg,#080d18,#0c1423 60%,#101a2b)}
+.slide{position:absolute;inset:0;padding:6.2vh 7vw 8vh;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateX(3%);pointer-events:none;transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide:before{content:"";position:absolute;inset:22px;border:1px solid rgba(215,180,106,.12);pointer-events:none}
+.slide:after{content:attr(data-no);position:absolute;right:7.3vw;top:5.7vh;color:rgba(215,180,106,.55);font-size:12px;letter-spacing:.22em}
+.kicker{color:var(--gold);font-size:clamp(10px,.9vw,14px);font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}
+h1,h2,h3,p{margin-top:0}h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.025em}
+h1{font-size:clamp(42px,6vw,86px);line-height:1.02;max-width:920px;margin-bottom:28px}
+h2{font-size:clamp(32px,4vw,58px);line-height:1.08;margin-bottom:24px;max-width:1050px}
+h3{font-size:clamp(16px,1.5vw,23px);margin-bottom:10px}
+p,li{font-size:clamp(13px,1.18vw,18px);line-height:1.62;color:#d5dce6}
+.lead{font-size:clamp(17px,1.55vw,23px);color:#d5dce6;max-width:850px;line-height:1.55}
+.gold{color:var(--gold)}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted);line-height:1.5}
+.cover{justify-content:flex-end;padding-bottom:10vh}.cover h1{max-width:1000px}
+.cover .eyebrow{font-size:13px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:28px}
+.cover .subtitle{font-size:clamp(16px,1.6vw,24px);color:#c7d0dc;margin-bottom:38px}
+.cover .meta{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;max-width:1000px}
+.cover .meta div{font-size:12px;line-height:1.7;color:var(--muted)}.cover .meta b{display:block;color:var(--cream);font-size:13px;font-weight:700}
+.cover-art{position:absolute;right:8vw;top:13vh;width:35vw;height:55vh;opacity:.9}
+.cover-art svg{width:100%;height:100%;filter:drop-shadow(0 20px 35px #0008)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:10px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(24,38,59,.92),rgba(13,22,36,.88));border:1px solid rgba(215,180,106,.2);border-radius:16px;padding:22px 24px;min-height:130px;box-shadow:0 16px 35px #0002}
+.card .num{font-family:"Playfair Display";font-size:32px;color:var(--gold);line-height:1;margin-bottom:14px}
+.card p{margin:0;color:#bdc8d7;font-size:clamp(12px,1vw,15px)}
+.card h3{color:var(--cream)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;position:relative}
+.timeline:before{content:"";position:absolute;top:17px;left:3%;right:3%;height:1px;background:var(--line)}
+.event{position:relative;padding:44px 18px 0 0}
+.event:before{content:"";position:absolute;top:10px;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(215,180,106,.12)}
+.event b{display:block;color:var(--gold);font-size:22px;margin-bottom:8px}
+.event p{font-size:13px;line-height:1.5}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center}
+.quote{border-left:3px solid var(--gold);padding:18px 26px;background:linear-gradient(90deg,rgba(215,180,106,.1),transparent);font-family:"Playfair Display";font-size:clamp(19px,2vw,29px);line-height:1.35;color:var(--cream)}
+.diagram{display:grid;gap:10px;max-width:650px;margin:12px auto}
+.node{padding:15px 18px;border:1px solid var(--line);background:var(--panel);border-radius:12px;text-align:center;font-weight:700}
+.node.goldbg{background:linear-gradient(90deg,#8d6c35,#c09b55);color:#101725;border:0}
+.arrows{text-align:center;color:var(--gold);font-size:22px;line-height:1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.country{border-top:3px solid var(--gold);padding:22px 24px;background:rgba(18,29,46,.8);border-radius:0 0 14px 14px}
+.country.us{border-color:var(--blue)}
+.country h3{font-family:"Playfair Display";font-size:26px}
+.country ul{padding-left:19px;margin:12px 0 0}
+.country li{font-size:14px;margin:7px 0}
+.pill{display:inline-block;border:1px solid var(--line);color:var(--gold);padding:6px 11px;border-radius:999px;font-size:11px;letter-spacing:.08em;margin:0 6px 8px 0}
+.statrow{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap}
+.stat{border:1px solid var(--line);padding:14px 18px;border-radius:12px;min-width:130px}
+.stat strong{display:block;font-family:"Playfair Display";font-size:28px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+.footer{position:absolute;left:7vw;bottom:3.4vh;font-size:10px;letter-spacing:.16em;color:#78869a;text-transform:uppercase}
+.controls{position:fixed;z-index:20;bottom:22px;right:34px;display:flex;align-items:center;gap:12px}
+.controls button{border:1px solid rgba(215,180,106,.4);background:#111c2d;color:var(--cream);border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;transition:.2s}
+.controls button:hover{background:var(--gold);color:#111}
+.counter{font-size:12px;color:var(--muted);min-width:48px;text-align:center}
+.progress{position:fixed;z-index:20;bottom:0;left:0;height:3px;background:var(--gold);width:0;transition:width .35s}
+.hint{position:fixed;left:34px;bottom:24px;z-index:20;color:#68768b;font-size:11px;letter-spacing:.08em}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(215,180,106,.3)}
+.refs li{font-size:12px;line-height:1.45;margin:8px 0;overflow-wrap:anywhere}
+.refs a{color:#d7b46a}
+@media(max-width:800px){.slide{padding:7vh 8vw 10vh}.grid,.grid.three,.cols,.split{grid-template-columns:1fr}.cover-art{opacity:.22;width:70vw;right:0;top:7vh}.cover{justify-content:center}.timeline{grid-template-columns:repeat(2,1fr);row-gap:12px}.timeline:before{display:none}.event{padding-top:28px}.event:before{top:0}.card{min-height:auto;padding:16px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+</style></head>
+<body>
+<div class="deck" id="deck">
+<section class="slide cover active" data-no="01 / 14">
+ <div class="cover-art" aria-hidden="true"><svg viewBox="0 0 600 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="300" cy="310" r="245" stroke="#D7B46A" stroke-opacity=".18" stroke-width="1.5"/><circle cx="300" cy="310" r="205" stroke="#D7B46A" stroke-opacity=".2" stroke-dasharray="3 12"/>
+ <path d="M90 390H510M120 390V470M480 390V470M150 390V470M210 390V470M270 390V470M330 390V470M390 390V470M450 390V470M105 470H495M80 495H520" stroke="#D7B46A" stroke-width="8" stroke-linecap="round"/>
+ <path d="M110 375L300 260L490 375H110Z" fill="#17243A" stroke="#D7B46A" stroke-width="4"/><path d="M170 320L300 240L430 320" stroke="#D7B46A" stroke-width="3"/>
+ <path d="M245 240V160H355V240M265 160V115H335V160M285 115V75H315V115" stroke="#D7B46A" stroke-width="6"/><path d="M260 470V520H340V470" stroke="#D7B46A" stroke-width="6"/>
+ <path d="M225 540H375M245 560H355" stroke="#D7B46A" stroke-width="4"/>
+ <path d="M300 80V30M285 45L300 30L315 45" stroke="#D7B46A" stroke-width="3"/>
+ </svg></div>
+ <div class="eyebrow">Кыргызский национальный аграрный университет имени К. И. Скрябина</div>
+ <div class="kicker">История государства и права · Новое время</div>
+ <h1>Государство и право <span class="gold">Англии</span> и <span style="color:#8fb6e5">США</span></h1>
+ <div class="subtitle">От абсолютной монархии и колониального управления — к конституционным институтам и правам граждан</div>
+ <div class="meta">
+  <div><b>Факультет</b>Гидромелиорации, экологии и землеустройства</div>
+  <div><b>Кафедра</b>Водного и земельного менеджмента</div>
+  <div><b>Дисциплина</b>ИГПЗ</div>
+  <div><b>Выполнили</b>Ваше имя</div>
+  <div><b>Проверила</b>Имя преподавателя</div>
+ </div><div class="footer">Учебная презентация · 2026</div>
+</section>
+
+<section class="slide" data-no="02 / 14">
+ <div class="kicker">Введение</div><h2>Почему именно Англия и США?</h2>
+ <p class="lead">Новое время стало эпохой масштабного переустройства власти и права. Англия постепенно ограничила власть монарха, а США создали республику на основе писаной конституции.</p>
+ <div class="grid three">
+  <div class="card"><div class="num">01</div><h3>Политическая борьба</h3><p>Конфликты короны, парламента, колоний и общества изменили источники государственной власти.</p></div>
+  <div class="card"><div class="num">02</div><h3>Новые институты</h3><p>Парламент, президентство, федерализм и независимый суд получили устойчивые правовые формы.</p></div>
+  <div class="card"><div class="num">03</div><h3>Права и свободы</h3><p>Закреплялись гарантии личности, представительство и ограничения государственного произвола.</p></div>
+ </div>
+ <div class="statrow"><div class="stat"><strong>XVII–XIX</strong><span>основной исторический период</span></div><div class="stat"><strong>1689</strong><span>английский Билль о правах</span></div><div class="stat"><strong>1787</strong><span>Конституция США</span></div></div>
+ <div class="footer">Исторические рамки темы</div>
+</section>
+
+<section class="slide" data-no="03 / 14">
+ <div class="kicker">Англия · XVII век</div><h2>От конфликта короны и парламента — к ограниченной монархии</h2>
+ <div class="timeline">
+  <div class="event"><b>1640–1660</b><p>Революция, гражданские войны и временное упразднение монархии. В 1649 году казнён Карл I.</p></div>
+  <div class="event"><b>1660</b><p>Реставрация Стюартов. Монархия восстановлена, но конфликт вокруг полномочий короля сохраняется.</p></div>
+  <div class="event"><b>1688</b><p>«Славная революция»: Яков II лишается власти, престол переходит к Вильгельму III и Марии II.</p></div>
+  <div class="event"><b>1689</b><p>Билль о правах закрепляет важные полномочия парламента и ограничения королевской власти.</p></div>
+ </div>
+ <div class="quote" style="margin-top:32px">Главный результат: монарх уже не мог править исключительно по собственной воле — его власть всё больше определялась законом и парламентом.</div>
+ <div class="footer">Английская революция и Славная революция</div>
+</section>
+
+<section class="slide" data-no="04 / 14">
+ <div class="kicker">Англия · Конституционное развитие</div><h2>Билль о правах 1689 года и становление парламентаризма</h2>
+ <div class="split">
+  <div><p class="lead">Билль о правах (Bill of Rights) — ключевой закон после Славной революции. Он не создал современную демократию, но существенно укрепил парламент и ограничил корону.</p>
+   <div class="pill">1689 · парламентский акт</div><div class="pill">ограничение монарха</div><div class="pill">свобода парламента</div>
+  </div>
+  <div class="card"><h3>Основные положения</h3><ul>
+   <li>Король не вправе приостанавливать действие законов без согласия парламента.</li>
+   <li>Налоги и содержание армии в мирное время требуют парламентского одобрения.</li>
+   <li>Закреплены свободные парламентские выборы и свобода слова в парламенте.</li>
+   <li>Подтверждены право обращаться с петициями и гарантии от чрезмерных наказаний.</li>
+  </ul></div>
+ </div>
+ <p class="small" style="margin-top:18px">Важно: акт прежде всего защищал парламентские и некоторые традиционные права подданных; он не являлся универсальной декларацией равных прав для всех.</p>
+ <div class="footer">Источник: UK Parliament — Bill of Rights 1689</div>
+</section>
+
+<section class="slide" data-no="05 / 14">
+ <div class="kicker">Англия · Государственный механизм</div><h2>Как была устроена власть в Англии?</h2>
+ <div class="split">
+  <div class="diagram">
+   <div class="node goldbg">Монарх — глава государства</div><div class="arrows">↓</div>
+   <div class="node">Парламент: Палата лордов + Палата общин</div><div class="arrows">↓</div>
+   <div class="node">Правительство и кабинет министров</div><div class="arrows">↓</div>
+   <div class="node">Суды и система общего права</div>
+   <p class="small">Схема показывает ключевые институты, а не строгую административную вертикаль.</p>
+  </div>
+  <div><h3>Ключевые особенности</h3>
+   <ul><li><b class="gold">Парламентское верховенство:</b> парламент становится главным законодательным органом.</li>
+    <li><b class="gold">Конституционная монархия:</b> монарх сохраняется, но действует в рамках конституционных правил и политических конвенций.</li>
+    <li><b class="gold">Кабинет и премьер-министр:</b> постепенно формируется ответственное перед парламентом правительство.</li>
+    <li><b class="gold">Нет единого конституционного кодекса:</b> конституционные нормы складываются из законов, судебных решений и обычаев.</li></ul>
+  </div>
+ </div><div class="footer">Английская конституционная модель</div>
+</section>
+
+<section class="slide" data-no="06 / 14">
+ <div class="kicker">Англия · Правовая система</div><h2>Источники и развитие английского права</h2>
+ <div class="grid">
+  <div class="card"><div class="num">01</div><h3>Общее право — Common Law</h3><p>Система норм, выработанных судами при разрешении конкретных споров. Судебный прецедент приобрёл важное значение.</p></div>
+  <div class="card"><div class="num">02</div><h3>Статутное право</h3><p>Законы, принимаемые парламентом. По мере усиления парламента законодательные акты стали важнейшим источником права.</p></div>
+  <div class="card"><div class="num">03</div><h3>Право справедливости — Equity</h3><p>Исторически развивалось в канцлерских судах и дополняло общее право там, где его средств было недостаточно.</p></div>
+  <div class="card"><div class="num">04</div><h3>Судебная процедура</h3><p>Сохранялись состязательность процесса, роль адвокатов и присяжных; постепенно укреплялись гарантии законности.</p></div>
+ </div>
+ <p class="small" style="margin-top:18px">Английская правовая традиция оказала большое влияние на правовые системы США, Канады, Австралии и других стран.</p>
+ <div class="footer">Common Law · прецедент · статут</div>
+</section>
+
+<section class="slide" data-no="07 / 14">
+ <div class="kicker">Англия · XIX век</div><h2>Реформы XIX века: расширение представительства</h2>
+ <p class="lead">Промышленная революция изменила общество. Города росли, усиливалась буржуазия и рабочее движение — прежняя избирательная система всё хуже отражала реальное население.</p>
+ <div class="timeline">
+  <div class="event"><b>1832</b><p>Первая парламентская реформа перераспределила места и расширила избирательное право для части мужчин.</p></div>
+  <div class="event"><b>1867</b><p>Вторая реформа расширила электорат, прежде всего за счёт части городских рабочих-мужчин.</p></div>
+  <div class="event"><b>1884</b><p>Третья реформа расширила право голоса среди мужчин в графствах, приблизив правила к городским.</p></div>
+  <div class="event"><b>Итог</b><p>Парламент становился более представительным, однако женщины всё ещё были лишены избирательного права.</p></div>
+ </div>
+ <div class="quote" style="margin-top:28px">Реформы были постепенными: всеобщее равное избирательное право не возникло в Англии одномоментно.</div>
+ <div class="footer">История парламентских реформ</div>
+</section>
+
+<section class="slide" data-no="08 / 14">
+ <div class="kicker">США · Возникновение государства</div><h2>От британских колоний к независимой республике</h2>
+ <div class="split">
+  <div><p class="lead">Американская революция стала ответом на конфликт колоний с метрополией по вопросам налогов, представительства и политического самоуправления.</p>
+   <div class="statrow"><div class="stat"><strong>13</strong><span>колоний</span></div><div class="stat"><strong>1776</strong><span>Декларация независимости</span></div><div class="stat"><strong>1783</strong><span>признание независимости</span></div></div>
+  </div>
+  <div class="card"><h3>Основные этапы</h3><ul>
+   <li><b class="gold">1775–1783:</b> Война за независимость.</li>
+   <li><b class="gold">4 июля 1776:</b> Конгресс принимает Декларацию независимости.</li>
+   <li><b class="gold">1781:</b> вступают в силу Статьи конфедерации — первый конституционный документ США.</li>
+   <li><b class="gold">1783:</b> Парижский мирный договор закрепляет признание независимости США Великобританией.</li>
+  </ul></div>
+ </div><div class="footer">Американская революция 1775–1783</div>
+</section>
+
+<section class="slide" data-no="09 / 14">
+ <div class="kicker">США · Конституция 1787 года</div><h2>Федеративная республика и разделение властей</h2>
+ <p class="lead">Конституция США была подписана 17 сентября 1787 года. Она создала федеральную систему, разделила государственную власть на три ветви и установила механизм взаимных сдержек и противовесов.</p>
+ <div class="grid three">
+  <div class="card"><div class="num">I</div><h3>Конгресс</h3><p>Законодательная власть. Две палаты: Сенат и Палата представителей.</p></div>
+  <div class="card"><div class="num">II</div><h3>Президент</h3><p>Исполнительная власть. Возглавляет федеральную администрацию и обеспечивает исполнение законов.</p></div>
+  <div class="card"><div class="num">III</div><h3>Федеральные суды</h3><p>Судебная власть. Толкует право и разрешает споры в пределах компетенции.</p></div>
+ </div>
+ <div class="quote" style="margin-top:24px">Checks and Balances — каждая ветвь власти получает инструменты, позволяющие ограничивать чрезмерное усиление других ветвей.</div>
+ <div class="footer">Конституция США · статьи I–III</div>
+</section>
+
+<section class="slide" data-no="10 / 14">
+ <div class="kicker">США · Права и свободы</div><h2>Билль о правах 1791 года</h2>
+ <div class="split">
+  <div><p class="lead">Первые десять поправок к Конституции США были ратифицированы 15 декабря 1791 года. Они закрепили ряд свобод и процессуальных гарантий, ограничивающих федеральную власть.</p>
+   <div class="pill">10 поправок</div><div class="pill">1791 год</div><div class="pill">гражданские свободы</div>
+  </div>
+  <div class="card"><h3>Что защищал Билль о правах?</h3><ul>
+   <li>Свободу религии, слова, печати, собраний и петиций.</li>
+   <li>Право хранить и носить оружие.</li>
+   <li>Защиту от необоснованных обысков и изъятий.</li>
+   <li>Гарантии справедливого уголовного процесса и суда присяжных.</li>
+   <li>Защиту от чрезмерных залогов, штрафов и жестоких наказаний.</li>
+  </ul></div>
+ </div>
+ <p class="small" style="margin-top:18px">Первоначально Билль о правах ограничивал прежде всего федеральное правительство; применение многих гарантий к штатам развивалось позднее через судебную практику и 14-ю поправку.</p>
+ <div class="footer">National Archives · Bill of Rights</div>
+</section>
+
+<section class="slide" data-no="11 / 14">
+ <div class="kicker">США · XIX век</div><h2>Гражданская война и конституционные поправки</h2>
+ <p class="lead">Гражданская война 1861–1865 годов поставила вопрос о сохранении Союза и отмене рабства. В период Реконструкции были приняты три фундаментальные поправки.</p>
+ <div class="grid three">
+  <div class="card"><div class="num">XIII · 1865</div><h3>Отмена рабства</h3><p>Запретила рабство и принудительный труд, кроме наказания за преступление после надлежащего осуждения.</p></div>
+  <div class="card"><div class="num">XIV · 1868</div><h3>Гражданство и равная защита</h3><p>Закрепила гражданство по рождению или натурализации, надлежащую правовую процедуру и равную защиту закона.</p></div>
+  <div class="card"><div class="num">XV · 1870</div><h3>Избирательные права</h3><p>Запретила отказывать в голосовании по признаку расы, цвета кожи или прежнего состояния рабства.</p></div>
+ </div>
+ <p class="small" style="margin-top:18px">Формальное закрепление прав не означало немедленного равенства на практике: дискриминация и ограничения голосования сохранялись ещё длительное время.</p>
+ <div class="footer">Реконструкция США · 1865–1870</div>
+</section>
+
+<section class="slide" data-no="12 / 14">
+ <div class="kicker">Сравнительный анализ</div><h2>Англия и США: две модели конституционного развития</h2>
+ <div class="cols">
+  <div class="country"><h3>Англия</h3><span class="pill">эволюционная модель</span>
+   <ul><li>Конституционная монархия.</li><li>Парламентское верховенство.</li><li>Нет единого кодифицированного конституционного документа.</li><li>Важная роль статутов, судебного прецедента и конституционных обычаев.</li><li>Реформы шли постепенно.</li></ul>
+  </div>
+  <div class="country us"><h3>США</h3><span class="pill" style="border-color:#7fa8d8;color:#9fc4ef">учредительная модель</span>
+   <ul><li>Федеративная республика.</li><li>Писаная кодифицированная Конституция.</li><li>Разделение властей и система сдержек и противовесов.</li><li>Федерализм: разграничение полномочий федерации и штатов.</li><li>Поправки изменяют конституционный текст.</li></ul>
+  </div>
+ </div>
+ <p class="lead" style="margin-top:24px">Общее: обе правовые традиции укрепляли принцип верховенства права и оказали влияние на развитие конституционализма в других странах.</p>
+ <div class="footer">Сравнение государственно-правовых систем</div>
+</section>
+
+<section class="slide" data-no="13 / 14">
+ <div class="kicker">Заключение</div><h2>Историческое значение реформ</h2>
+ <p class="lead">Опыт Англии и США показал, что устойчивое государство нуждается не только в органах власти, но и в правовых ограничениях их полномочий.</p>
+ <div class="grid">
+  <div class="card"><h3 class="gold">Англия</h3><p>Продемонстрировала путь постепенного ограничения монархии, усиления парламента и развития прецедентного права.</p></div>
+  <div class="card"><h3 style="color:#8fb6e5">США</h3><p>Создали модель федеративной республики с писаной Конституцией, разделением властей и каталогом конституционных прав.</p></div>
+ </div>
+ <div class="quote" style="margin-top:24px">Главный итог Нового времени — переход от представления о власти как личном праве правителя к идее власти, ограниченной правом и подконтрольной установленным институтам.</div>
+ <h3 style="margin-top:32px;color:var(--gold)">Спасибо за внимание!</h3>
+ <div class="footer">Вопросы и обсуждение</div>
+</section>
+
+<section class="slide" data-no="ИСТОЧНИКИ">
+ <div class="kicker">Источниковая база</div><h2>Литература и официальные материалы</h2>
+ <ol class="refs">
+  <li>UK Parliament. <a href="https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/overview/billofrights/" target="_blank">The Convention and Bill of Rights (1689)</a>.</li>
+  <li>UK Parliament. <a href="https://www.parliament.uk/about/living-heritage/evolutionofparliament/houseofcommons/reformacts/overview/reformact1832/" target="_blank">The Reform Act 1832</a>.</li>
+  <li>UK Parliament. <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-10377/" target="_blank">Parliamentary sovereignty</a>.</li>
+  <li>National Archives (USA). <a href="https://www.archives.gov/milestone-documents/declaration-of-independence" target="_blank">Declaration of Independence (1776)</a>.</li>
+  <li>National Archives (USA). <a href="https://www.archives.gov/milestone-documents/constitution" target="_blank">Constitution of the United States (1787)</a>.</li>
+  <li>National Archives (USA). <a href="https://www.archives.gov/founding-docs/bill-of-rights/what-does-it-say" target="_blank">The Bill of Rights</a>.</li>
+  <li>National Archives (USA). <a href="https://www.archives.gov/milestone-documents/14th-amendment" target="_blank">14th Amendment to the U.S. Constitution (1868)</a>.</li>
+  <li>Courts and Tribunals Judiciary. <a href="https://www.judiciary.uk/about-the-judiciary/history-of-the-judiciary-in-england-and-wales/history-of-the-judiciary/" target="_blank">Overview of the judiciary</a>.</li>
+ </ol>
+ <p class="small" style="margin-top:22px">Материал подготовлен в учебных целях. Исторические даты и положения сверены с официальными материалами парламентов и национальных архивов.</p>
+ <div class="footer">Конец презентации</div>
+</section>
+</div>
+<div class="hint">← → / ПРОБЕЛ — ПЕРЕКЛЮЧЕНИЕ СЛАЙДОВ · F — ПОЛНЫЙ ЭКРАН</div>
+<div class="controls"><button id="prev" aria-label="Предыдущий слайд">‹</button><span class="counter" id="counter">01 / 14</span><button id="next" aria-label="Следующий слайд">›</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let index=0;
+const counter=document.getElementById('counter'),progress=document.getElementById('progress');
+function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');progress.style.width=((index+1)/slides.length*100)+'%';}
+document.getElementById('prev').onclick=()=>show(index-1);document.getElementById('next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='f'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}});
+let startX=0;document.addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>60)show(index+(dx<0?1:-1));},{passive:true});
+show(0);
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body></html>

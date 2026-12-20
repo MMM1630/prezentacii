@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сводный анализ · Google</title>
+<style>
+:root{
+  --paper:#f4f2ed; --ink:#111; --mut:#77746c; --line:rgba(17,17,17,.16);
+  --acc:#2b4cff; --up:#0a8f4e; --dn:#e5381d;
+  --mono:ui-monospace,"SF Mono",Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--ink);
+  font-family:"Helvetica Neue",Inter,"Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+@media(pointer:fine){body,a,button{cursor:none}}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ---------- cursor ---------- */
+#cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:200;border-radius:50%;mix-blend-mode:difference;background:#fff}
+#cd{width:8px;height:8px;margin:-4px 0 0 -4px}
+#cr{width:40px;height:40px;margin:-20px 0 0 -20px;background:transparent;border:1px solid #fff;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+#cr.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:#fff}
+@media(pointer:coarse){#cd,#cr{display:none}}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--ink);z-index:150;transition:width .8s var(--ease)}
+.top{position:fixed;left:0;right:0;top:0;padding:22px clamp(18px,4vw,56px);display:flex;justify-content:space-between;
+  font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;z-index:120;pointer-events:none}
+.top b{font-weight:700}
+.top span:last-child{color:var(--mut)}
+#nav{position:fixed;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);bottom:20px;display:flex;align-items:center;gap:18px;z-index:120}
+#nav .tick{flex:1;display:flex;gap:6px}
+#nav .tick i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;cursor:pointer;padding:8px 0;background-clip:content-box}
+#nav .tick i::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+#nav .tick i.on::after,#nav .tick i.done::after{transform:scaleX(1)}
+#nav button{all:unset;font:600 .78rem var(--mono);letter-spacing:.1em;padding:8px 4px;transition:opacity .2s,transform .3s var(--ease)}
+#nav button:hover{transform:translateY(-2px);color:var(--acc)}
+#curtain{position:fixed;inset:0;background:var(--ink);z-index:100;transform:translateY(101%);pointer-events:none}
+
+/* ---------- slide base ---------- */
+.slide{position:fixed;inset:0;display:flex;align-items:center;padding:86px clamp(18px,6vw,100px) 76px;
+  opacity:0;visibility:hidden;overflow-y:auto;overflow-x:hidden}
+.slide.active{opacity:1;visibility:visible}
+.wrap{width:100%;max-width:1240px;margin:auto;position:relative;z-index:2}
+.ghost{position:fixed;right:-1vw;bottom:-6vw;font-weight:900;font-size:clamp(180px,34vw,520px);line-height:.8;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(17,17,17,.1);z-index:1;pointer-events:none;
+  transform:translateY(30%);opacity:0}
+.active .ghost{animation:ghost 1.4s var(--ease) .3s forwards}
+@keyframes ghost{to{transform:none;opacity:1}}
+
+/* reveal */
+.m{display:block;overflow:hidden;padding-bottom:.08em}
+.m>span{display:block;transform:translateY(112%)}
+.active .m>span{animation:up 1s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes up{to{transform:none}}
+.r{opacity:0;transform:translateY(24px)}
+.active .r{animation:fade .9s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes fade{to{opacity:1;transform:none}}
+.ln{height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.active .ln{animation:draw 1.3s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{transform:none}}
+
+.lab{font:500 .72rem/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.lab::before{content:"";width:28px;height:1px;background:var(--ink)}
+h1{font-size:clamp(2.8rem,9.5vw,8.6rem);line-height:.92;letter-spacing:-.055em;font-weight:800}
+h2{font-size:clamp(2rem,5.2vw,4.4rem);line-height:.98;letter-spacing:-.045em;font-weight:800;margin-bottom:28px}
+h2 em,h1 em{font-style:normal;color:var(--acc)}
+h3{font-size:1.15rem;letter-spacing:-.02em;font-weight:700;margin-bottom:8px}
+p{line-height:1.55}
+.lead{font-size:clamp(1rem,1.5vw,1.28rem);color:var(--mut);max-width:760px;line-height:1.55;margin-bottom:30px}
+.mono{font-family:var(--mono)}
+.sm{font-size:.86rem}.mut{color:var(--mut)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+
+/* hairline grids */
+.hg{display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.hg>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px;position:relative;overflow:hidden;
+  transition:color .45s var(--ease)}
+.hg>*::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.hg>*:hover::before{transform:none}
+.hg>*:hover{color:var(--paper)}
+.hg>*:hover p,.hg>*:hover .mut,.hg>*:hover .n{color:rgba(244,242,237,.7)}
+.hg>*{isolation:isolate}
+.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.n{font:500 .74rem var(--mono);color:var(--mut);letter-spacing:.14em;display:block;margin-bottom:34px}
+.hg p{color:var(--mut);font-size:.93rem}
+.hg b{color:inherit}
+.fm{display:inline-block;margin-top:14px;font:500 .78rem var(--mono);border:1px solid currentColor;padding:5px 10px;border-radius:99px;opacity:.85}
+
+/* ---------- 1 hero ---------- */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center}
+.hero .sub{margin-top:30px;max-width:520px;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--mut);line-height:1.5}
+.ringbox{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.ringbox svg{width:100%;height:100%;overflow:visible}
+.ringbox circle{fill:none;stroke:var(--ink);stroke-width:1}
+.ringbox .c1{stroke-dasharray:1000;stroke-dashoffset:1000}
+.active .ringbox .c1{animation:rd 2.4s var(--ease) .3s forwards}
+.active .ringbox .c2{stroke-dasharray:6 8;animation:spin 40s linear infinite;transform-origin:50% 50%}
+.ringbox .c3{stroke:var(--acc);stroke-width:2;stroke-dasharray:60 900;transform-origin:50% 50%}
+.active .ringbox .c3{animation:spin 5s linear infinite}
+@keyframes rd{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ringbox .dot{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--acc)}
+.active .ringbox .dot{animation:breath 2.6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.9);opacity:.3}}
+.keys{margin-top:34px;font:500 .74rem var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+
+/* ---------- 2 concept ---------- */
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.big{font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.3;letter-spacing:-.025em;font-weight:500}
+.big b{font-weight:800;box-shadow:inset 0 -.38em 0 rgba(43,76,255,.18)}
+.conv{width:100%;aspect-ratio:1.15}
+.conv .src{fill:var(--ink)}
+.conv .fl{stroke:var(--ink);stroke-width:1;fill:none;stroke-dasharray:4 7;opacity:.5}
+.active .conv .fl{animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.conv .core{fill:var(--acc)}
+.active .conv .pulse{animation:pr 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pr{from{transform:scale(1);opacity:.5}to{transform:scale(3.2);opacity:0}}
+.conv text{font:500 9px var(--mono);letter-spacing:.1em;fill:var(--mut);text-transform:uppercase}
+
+/* ---------- 4 functions list ---------- */
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px 1fr 1.5fr;gap:18px;align-items:baseline;padding:20px 8px;border-bottom:1px solid var(--line);position:relative;transition:padding .45s var(--ease),color .3s}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .45s var(--ease)}
+.row:hover{padding-left:28px}
+.row:hover::before{width:6px}
+.row .n{margin:0}
+.row h3{margin:0;font-size:clamp(1.1rem,2vw,1.6rem)}
+.row p{color:var(--mut);font-size:.95rem}
+
+/* ---------- 6 steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;margin-top:50px}
+.steps .rail{position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.steps .rail i{display:block;height:1px;background:var(--ink);width:0}
+.active .steps .rail i{animation:rail 2s var(--ease) .5s forwards}
+@keyframes rail{to{width:100%}}
+.step .dt{width:19px;height:19px;border-radius:50%;background:var(--paper);border:1px solid var(--ink);position:relative;z-index:2;margin-bottom:22px;transition:.4s var(--ease)}
+.step:hover .dt{background:var(--acc);border-color:var(--acc);transform:scale(1.5)}
+.step .n{margin-bottom:10px}
+.step p{font-size:.88rem;color:var(--mut)}
+.foot3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:46px;padding-top:22px;border-top:1px solid var(--line)}
+.foot3 p{font-size:.9rem;color:var(--mut)}.foot3 b{color:var(--ink);display:block;margin-bottom:4px}
+
+/* ---------- 7 kpi ---------- */
+.kpi{padding:26px 24px 22px}
+.kpi .v{font-size:clamp(2rem,4.6vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:34px 0 10px;white-space:nowrap}
+.kpi .v small{font-size:.38em;font-weight:600;letter-spacing:0;margin-left:4px;color:var(--mut)}
+.kpi .l{font-size:.86rem;color:var(--mut)}
+.kpi .d{font:600 .78rem var(--mono);margin-top:10px}
+.hg>.kpi:hover .up,.hg>.kpi:hover .dn{color:#fff}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:34px}
+.sg h3{margin-bottom:4px}.sg p{font-size:.9rem;color:var(--mut)}
+.sg>div{border-top:1px solid var(--ink);padding-top:14px}
+
+/* ---------- 8 dynamics ---------- */
+.dyn{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.brow{padding:14px 0;border-bottom:1px solid var(--line)}
+.brow .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.92rem;margin-bottom:10px;flex-wrap:wrap}
+.brow .t span:last-child{font:500 .8rem var(--mono);color:var(--mut)}
+.brow .t b{color:var(--ink)}
+.tr{height:6px;margin-bottom:5px;background:transparent;position:relative}
+.tr i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.5s var(--ease) var(--dl,.4s)}
+.active .tr i{width:var(--w)}
+.tr .a{background:#bdb9ae}.tr .b{background:var(--ink)}
+.brow.acc .tr .b{background:var(--acc)}
+.brow:hover .tr{height:10px}
+.tr{transition:height .3s}
+.lg{display:flex;gap:22px;font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.lg s{display:inline-block;width:14px;height:6px;margin-right:8px;vertical-align:1px;text-decoration:none}
+.note{padding:18px 0;border-top:1px solid var(--ink)}
+.note+.note{margin-top:8px}
+.note p{font-size:.92rem;color:var(--mut)}.note b{color:var(--ink)}
+
+/* ---------- 9 structure ---------- */
+.stack{display:flex;height:clamp(54px,8vw,92px);width:100%;gap:3px;margin:8px 0 18px}
+.stack i{display:block;height:100%;width:0;position:relative;transition:width 1.6s var(--ease) var(--dl),filter .3s;transform-origin:left}
+.active .stack i{width:var(--w)}
+.stack i:hover{filter:brightness(1.25)}
+.sl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:34px}
+.sl div{font-size:.82rem;color:var(--mut);border-top:3px solid var(--c);padding-top:8px}
+.sl b{display:block;font-size:1.5rem;letter-spacing:-.04em;color:var(--ink);margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:13px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:700}
+tbody tr{transition:background .3s,padding .3s}
+tbody tr:hover{background:rgba(43,76,255,.08)}
+
+/* ---------- 10 swot ---------- */
+.sw p{display:none}
+.sw ul{list-style:none;margin-top:10px}
+.sw li{font-size:.9rem;color:var(--mut);padding:5px 0 5px 16px;position:relative;line-height:1.4}
+.sw li::before{content:"";position:absolute;left:0;top:.9em;width:7px;height:1px;background:currentColor}
+.hg>.sw:hover li{color:rgba(244,242,237,.78)}
+.sw h3{display:flex;justify-content:space-between}
+.sw h3 span{font:500 .72rem var(--mono);letter-spacing:.12em;color:var(--mut)}
+.verdict{margin-top:26px;font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.38;letter-spacing:-.02em;font-weight:500;max-width:1100px}
+.verdict b{font-weight:800;color:var(--acc)}
+.src{margin-top:16px;font:500 .68rem/1.5 var(--mono);color:var(--mut);letter-spacing:.04em}
+
+@media(max-width:900px){
+  .hero,.two,.dyn{grid-template-columns:1fr}
+  .c3,.c4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}.steps .rail{display:none}
+  .foot3,.sg{grid-template-columns:1fr}
+  .row{grid-template-columns:44px 1fr}.row p{grid-column:2}
+  .sl{grid-template-columns:repeat(2,1fr)}
+  .ringbox{max-width:260px}
+}
+@media(max-width:560px){.c2,.c3,.c4,.steps{grid-template-columns:1fr}.top span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="cd"></div><div id="cr"></div>
+<div id="bar"></div>
+<div class="top"><span><b>Сводный анализ</b> / Google</span><span id="ttl"></span></div>
+<div id="curtain"></div>
+
+<!-- 1 ТИТУЛ -->
+<section class="slide" data-t="Титул"><div class="ghost">00</div><div class="wrap hero">
+  <div>
+    <div class="lab r" style="--d:.1s">Аналитический обзор · 2026</div>
+    <h1><span class="m"><span style="--d:.2s">Сводный</span></span><span class="m"><span style="--d:.32s">анализ <em>и свод</em></span></span><span class="m"><span style="--d:.44s">Google.</span></span></h1>
+    <p class="sub r" style="--d:.9s">Понятие, виды, функции и методы — и применение на примере Alphabet Inc.</p>
+    <div class="keys r" style="--d:1.1s">← → / свайп · F — полный экран</div>
+  </div>
+  <div class="ringbox r" style="--d:.3s">
+    <svg viewBox="0 0 400 400"><circle class="c1" cx="200" cy="200" r="190"/><circle class="c2" cx="200" cy="200" r="140" style="opacity:.5"/><circle class="c3" cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="90" style="opacity:.25"/></svg>
+    <div class="dot"></div>
+  </div>
+</div></section>
+
+<!-- 2 ПОНЯТИЕ -->
+<section class="slide" data-t="Понятие"><div class="ghost">01</div><div class="wrap">
+  <div class="lab r">01 — Понятие</div>
+  <div class="two">
+    <div>
+      <h2><span class="m"><span style="--d:.1s">Что такое</span></span><span class="m"><span style="--d:.2s"><em>свод</em>?</span></span></h2>
+      <p class="big r" style="--d:.5s"><b>Сводный анализ</b> — метод, при котором разрозненные данные (по подразделениям, сегментам, периодам, источникам) объединяются в единую систему показателей и оцениваются как целое.</p>
+      <div class="ln" style="--d:.8s;margin:26px 0"></div>
+      <p class="r mut" style="--d:.9s;max-width:520px">Отдельные цифры мало что говорят. Выводы рождаются, когда их сопоставляют, группируют и сворачивают в одну картину.</p>
+      <div class="hg c2 r" style="--d:1s;margin-top:26px">
+        <div><span class="n" style="margin-bottom:14px">Объект</span><p>Компания, группа, отрасль, проект, бюджет, правовой массив.</p></div>
+        <div><span class="n" style="margin-bottom:14px">Результат</span><p>Целостная картина, тренды, риски и обоснованное решение.</p></div>
+      </div>
+    </div>
+    <svg class="conv r" style="--d:.4s" viewBox="0 0 400 350">
+      <g id="srcs"></g>
+      <circle class="core pulse" cx="270" cy="175" r="10" opacity=".4"/>
+      <circle class="core" cx="270" cy="175" r="10"/>
+      <line class="fl" x1="280" y1="175" x2="385" y2="175" style="stroke:var(--acc);opacity:1"/>
+      <text x="318" y="162">вывод</text>
+    </svg>
+  </div>
+</div></section>
+
+<!-- 3 ВИДЫ -->
+<section class="slide" data-t="Виды"><div class="ghost">02</div><div class="wrap">
+  <div class="lab r">02 — Виды</div>
+  <h2><span class="m"><span style="--d:.1s">Шесть оснований</span></span><span class="m"><span style="--d:.2s">для <em>классификации</em></span></span></h2>
+  <div class="hg c3 r" style="--d:.5s">
+    <div><span class="n">01 · ВРЕМЯ</span><h3>По времени</h3><p><b>Ретроспективный</b> (что было), <b>текущий</b> (что есть), <b>перспективный</b> (что будет).</p></div>
+    <div><span class="n">02 · ОХВАТ</span><h3>По охвату</h3><p><b>Комплексный</b> — вся деятельность; <b>тематический</b> — одно направление (ликвидность, затраты).</p></div>
+    <div><span class="n">03 · ОБЪЕКТ</span><h3>По объекту</h3><p><b>Внутрифирменный</b>, <b>консолидированный</b> (группа компаний), <b>отраслевой</b>, <b>макро</b>.</p></div>
+    <div><span class="n">04 · СУБЪЕКТ</span><h3>По субъекту</h3><p><b>Внутренний</b> (менеджмент) и <b>внешний</b> (инвесторы, банки, аудиторы, регуляторы).</p></div>
+    <div><span class="n">05 · ДАННЫЕ</span><h3>По содержанию</h3><p><b>Финансовый</b>, <b>управленческий</b>, <b>операционный</b>, <b>правовой</b> (свод норм и практики).</p></div>
+    <div><span class="n">06 · МЕТОД</span><h3>По методике</h3><p><b>Количественный</b> (цифры, коэффициенты) и <b>качественный</b> (SWOT, экспертные оценки).</p></div>
+  </div>
+</div></section>
+
+<!-- 4 ФУНКЦИИ -->
+<section class="slide" data-t="Функции"><div class="ghost">03</div><div class="wrap">
+  <div class="lab r">03 — Функции</div>
+  <h2><span class="m"><span style="--d:.1s">Шесть <em>функций</em>:</span></span><span class="m"><span style="--d:.2s">от фактов к решению</span></span></h2>
+  <div class="rows r" style="--d:.45s">
+    <div class="row"><span class="n">01</span><h3>Информационная</h3><p>Собирает и систематизирует разрозненные данные в единую базу сопоставимых показателей.</p></div>
+    <div class="row"><span class="n">02</span><h3>Диагностическая</h3><p>Выявляет узкие места, отклонения и скрытые зависимости между показателями.</p></div>
+    <div class="row"><span class="n">03</span><h3>Оценочная</h3><p>Измеряет эффективность и устойчивость относительно нормы, плана и конкурентов.</p></div>
+    <div class="row"><span class="n">04</span><h3>Прогностическая</h3><p>Строит сценарии развития на основе трендов и факторов роста.</p></div>
+    <div class="row"><span class="n">05</span><h3>Управленческая</h3><p>Обосновывает решения: куда инвестировать, что сокращать, какие риски принимать.</p></div>
+    <div class="row"><span class="n">06</span><h3>Контрольная</h3><p>Проверяет достоверность данных и соблюдение лимитов, планов и стандартов.</p></div>
+  </div>
+</div></section>
+
+<!-- 5 МЕТОДЫ -->
+<section class="slide" data-t="Методы"><div class="ghost">04</div><div class="wrap">
+  <div class="lab r">04 — Методы применения</div>
+  <h2><span class="m"><span style="--d:.1s">Шесть <em>инструментов</em></span></span><span class="m"><span style="--d:.2s">свода</span></span></h2>
+  <div class="hg c3 r" style="--d:.45s">
+    <div><span class="n">A</span><h3>Горизонтальный</h3><p>Сравнение с прошлым периодом: абсолютный и относительный рост.</p><span class="fm">Δ% = (X₁ − X₀) / X₀</span></div>
+    <div><span class="n">B</span><h3>Вертикальный</h3><p>Структура целого: доля каждой статьи в итоге — выручка, активы, затраты.</p><span class="fm">доля = часть / итог</span></div>
+    <div><span class="n">C</span><h3>Трендовый</h3><p>Динамика за ряд периодов: направление и скорость изменений.</p><span class="fm">CAGR = (Xₙ/X₀)^(1/n) − 1</span></div>
+    <div><span class="n">D</span><h3>Коэффициентный</h3><p>Рентабельность, ликвидность, оборачиваемость, долговая нагрузка.</p><span class="fm">маржа = прибыль / выручка</span></div>
+    <div><span class="n">E</span><h3>Факторный</h3><p>Вклад каждого фактора в изменение результата (модель Дюпона).</p><span class="fm">ROE = маржа × оборач. × леверидж</span></div>
+    <div><span class="n">F</span><h3>Сравнительный + SWOT</h3><p>Бенчмаркинг с конкурентами и качественная оценка сильных и слабых сторон.</p><span class="fm">S · W · O · T</span></div>
+  </div>
+</div></section>
+
+<!-- 6 АЛГОРИТМ -->
+<section class="slide" data-t="Алгоритм"><div class="ghost">05</div><div class="wrap">
+  <div class="lab r">05 — Алгоритм</div>
+  <h2><span class="m"><span style="--d:.1s">Как строится свод:</span></span><span class="m"><span style="--d:.2s"><em>пять шагов</em></span></span></h2>
+  <div class="steps">
+    <div class="rail"><i></i></div>
+    <div class="step r" style="--d:.6s"><div class="dt"></div><span class="n">01</span><h3>Цель</h3><p>Что и для кого оцениваем, какие решения последуют.</p></div>
+    <div class="step r" style="--d:.8s"><div class="dt"></div><span class="n">02</span><h3>Сбор данных</h3><p>Отчётность, сегменты, рынок, комментарии менеджмента.</p></div>
+    <div class="step r" style="--d:1s"><div class="dt"></div><span class="n">03</span><h3>Свёртка</h3><p>Сопоставимый вид, группировка, расчёт показателей.</p></div>
+    <div class="step r" style="--d:1.2s"><div class="dt"></div><span class="n">04</span><h3>Анализ</h3><p>Динамика, структура, коэффициенты, факторы, SWOT.</p></div>
+    <div class="step r" style="--d:1.4s"><div class="dt"></div><span class="n">05</span><h3>Вывод</h3><p>Оценка, риски, прогноз и рекомендации.</p></div>
+  </div>
+  <div class="foot3 r" style="--d:1.6s">
+    <p><b>Типичные ошибки</b>Несопоставимые периоды, разовые статьи в «чистой» прибыли, игнорирование структуры.</p>
+    <p><b>Принцип</b>Каждый вывод подкреплён цифрой, а каждая цифра — источником.</p>
+    <p><b>Итог</b>Не пересказ отчёта, а ответ на вопрос: что это значит для решения?</p>
+  </div>
+</div></section>
+
+<!-- 7 GOOGLE ПРОФИЛЬ -->
+<section class="slide" data-t="Google · профиль"><div class="ghost">06</div><div class="wrap">
+  <div class="lab r">06 — Свод: Google (Alphabet)</div>
+  <h2><span class="m"><span style="--d:.1s">Полтриллиона</span></span><span class="m"><span style="--d:.2s">долларов <em>в год</em></span></span></h2>
+  <p class="lead r" style="--d:.4s">Alphabet — материнская компания Google. CEO — Сундар Пичаи. Отчётный период — Q3 2026 (июль–сентябрь).</p>
+  <div class="hg c4 r" style="--d:.55s">
+    <div class="kpi"><span class="n" style="margin:0">ВЫРУЧКА Q3</span><div class="v">$<span data-count="127.6" data-dec="1">0</span><small>млрд</small></div><div class="l">консолидированная</div><div class="d up">▲ +25% г/г</div></div>
+    <div class="kpi"><span class="n" style="margin:0">ОПЕР. ПРИБЫЛЬ</span><div class="v">$<span data-count="40.6" data-dec="1">0</span><small>млрд</small></div><div class="l">маржа 31,8%</div><div class="d up">▲ +30% г/г</div></div>
+    <div class="kpi"><span class="n" style="margin:0">GOOGLE CLOUD</span><div class="v">$<span data-count="30.7" data-dec="1">0</span><small>млрд</small></div><div class="l">выручка сегмента</div><div class="d up">▲ +103% г/г</div></div>
+    <div class="kpi"><span class="n" style="margin:0">СОТРУДНИКИ</span><div class="v"><span data-count="204757" data-dec="0">0</span></div><div class="l">на 30.09.2026</div><div class="d up">▲ было 190 167</div></div>
+  </div>
+  <div class="sg r" style="--d:.8s">
+    <div><h3>Google Services</h3><p>Поиск, YouTube, Network, подписки, платформы и устройства.</p></div>
+    <div><h3>Google Cloud</h3><p>ИИ-инфраструктура и решения, облачные сервисы, продажи систем на TPU.</p></div>
+    <div><h3>Other Bets</h3><p>Долгосрочные проекты (Waymo): выручка $0,37 млрд, убыток $2,05 млрд.</p></div>
+  </div>
+</div></section>
+
+<!-- 8 ДИНАМИКА -->
+<section class="slide" data-t="Динамика"><div class="ghost">07</div><div class="wrap">
+  <div class="lab r">07 — Горизонтальный анализ</div>
+  <h2><span class="m"><span style="--d:.1s">Динамика:</span></span><span class="m"><span style="--d:.2s">Q3 2025 → <em>Q3 2026</em></span></span></h2>
+  <div class="dyn">
+    <div class="r" style="--d:.4s">
+      <div class="lg"><span><s style="background:#bdb9ae"></s>Q3 2025</span><span><s style="background:var(--ink)"></s>Q3 2026</span></div>
+      <div id="bars"></div>
+    </div>
+    <div class="r" style="--d:.6s">
+      <div class="note"><h3>Операционный рычаг</h3><p>Выручка <b>+25%</b>, операционная прибыль <b>+30%</b>. Это 13-й квартал подряд с двузначным ростом.</p></div>
+      <div class="note"><h3>Ножницы денег</h3><p>Капвложения выросли в <b>2,1×</b> и превысили операционный поток. Свободный денежный поток: <b class="dn">−$9,1 млрд</b>.</p></div>
+      <div class="note"><h3>Чистая прибыль ≠ эффективность</h3><p>Падение до $26,2 млрд (EPS $2,12 против $2,87) вызвано убытком от переоценки инвестиций — <b>не операционным</b> фактором.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9 СТРУКТУРА -->
+<section class="slide" data-t="Структура"><div class="ghost">08</div><div class="wrap">
+  <div class="lab r">08 — Вертикальный и сегментный анализ</div>
+  <h2><span class="m"><span style="--d:.1s">Кто <em>зарабатывает</em></span></span></h2>
+  <div class="r" style="--d:.35s"><div class="stack" id="stack"></div><div class="sl" id="sl"></div></div>
+  <div class="r" style="--d:.6s">
+    <table>
+      <thead><tr><th>Сегмент</th><th>Выручка</th><th>Опер. прибыль</th><th>Маржа</th></tr></thead>
+      <tbody>
+        <tr><td>Google Services</td><td>$96,3 млрд</td><td>$39,2 млрд</td><td class="up">40,7%</td></tr>
+        <tr><td>Google Cloud</td><td>$30,7 млрд</td><td>$11,1 млрд</td><td class="up">36,2%</td></tr>
+        <tr><td>Other Bets</td><td>$0,37 млрд</td><td class="dn">−$2,05 млрд</td><td class="dn">&lt; 0</td></tr>
+      </tbody>
+    </table>
+    <p class="sm mut" style="margin-top:14px">Маржа Cloud выросла с 23,7% до 36,2% за год. Поиск +12% до $63,4 млрд, но ниже ожиданий рынка; рост запросов — максимум за 5 лет. Реклама суммарно: $82,0 млрд против $74,2 млрд.</p>
+  </div>
+</div></section>
+
+<!-- 10 ВЫВОД -->
+<section class="slide" data-t="Вывод"><div class="ghost">09</div><div class="wrap">
+  <div class="lab r">09 — Итоговый свод</div>
+  <h2><span class="m"><span style="--d:.1s">SWOT и <em>вывод</em></span></span></h2>
+  <div class="hg c4 r" style="--d:.35s">
+    <div class="sw"><h3>Сильные <span>S</span></h3><ul><li>Полный ИИ-стек: Gemini + собственные TPU</li><li>Поиск и YouTube — огромная аудитория</li><li>Cloud: рост ×2, маржа 36%</li></ul></div>
+    <div class="sw"><h3>Слабые <span>W</span></h3><ul><li>≈65% выручки — реклама</li><li>Капзатраты выше операц. потока</li><li>Долг $125,1 млрд (было $46,5 млрд)</li></ul></div>
+    <div class="sw"><h3>Возможности <span>O</span></h3><ul><li>Спрос на ИИ-инфраструктуру и TPU</li><li>Монетизация Gemini и AI-поиска</li><li>Waymo и корпоративный ИИ</li></ul></div>
+    <div class="sw"><h3>Угрозы <span>T</span></h3><ul><li>Конкуренция в ИИ и облаке</li><li>Антимонопольное регулирование</li><li>Рост амортизации, волатильность инвестиций</li></ul></div>
+  </div>
+  <p class="verdict r" style="--d:.7s">Alphabet переходит от модели «реклама + свободная прибыль» к модели <b>«ИИ-инфраструктура + реклама»</b>. Результаты сильные, но компания сознательно сжигает свободный денежный поток ради ИИ-мощностей. Главный вопрос: <b>окупится ли рекордный капекс</b>.</p>
+  <p class="src r" style="--d:.9s">Источники: пресс-релизы Alphabet Q3 2026 (28.10.2026) и Q4 2025; 9to5Google, Verdict, Unite.AI, InvestingLive, Constellation Research. Не инвестиционная рекомендация.</p>
+</div></section>
+
+<div id="nav"><button id="prev">← НАЗАД</button><div class="tick" id="tick"></div><button id="next">ДАЛЕЕ →</button></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const tick=document.getElementById('tick'),bar=document.getElementById('bar'),ttl=document.getElementById('ttl'),curtain=document.getElementById('curtain');
+let cur=-1,busy=false;
+slides.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);tick.appendChild(d)});
+
+/* схема «источники → свод» */
+(function(){
+  const g=document.getElementById('srcs'),n=7,names=['отчётность','сегменты','периоды','рынок','риски','затраты','прогнозы'];
+  for(let i=0;i<n;i++){
+    const y=30+i*(290/(n-1));
+    g.insertAdjacentHTML('beforeend',`<circle class="src" cx="20" cy="${y}" r="4"/><text x="32" y="${y+3}">${names[i]}</text>
+    <path class="fl" d="M118 ${y} C 190 ${y}, 200 175, 260 175" style="animation-delay:${i*.18}s"/>`);
+  }
+})();
+
+/* графики */
+const bars=[['Выручка',102.3,127.6,0],['Операционная прибыль',31.2,40.6,0],['Выручка Google Cloud',15.2,30.7,1],['Капитальные затраты',24.0,51.4,0],['Операционный денежный поток',null,42.3,0]];
+const bx=document.getElementById('bars');
+bars.forEach(([n,a,b,ac],i)=>{
+  const mx=Math.max(a||0,b),g=a?Math.round((b/a-1)*100):null;
+  bx.insertAdjacentHTML('beforeend',`<div class="brow ${ac?'acc':''}"><div class="t"><b>${n}</b><span>${a?a.toFixed(1)+' → ':''}${b.toFixed(1)} $млрд${g?` · <b class="up">+${g}%</b>`:''}</span></div>
+  ${a?`<div class="tr"><i class="a" style="--w:${a/mx*100}%;--dl:${.5+i*.12}s"></i></div>`:''}
+  <div class="tr"><i class="b" style="--w:${b/mx*100}%;--dl:${.62+i*.12}s"></i></div></div>`);
+});
+const seg=[['Поиск',63.35,'#111'],['Cloud',30.71,'#2b4cff'],['Подписки и устройства',14.29,'#77746c'],['YouTube (реклама)',11.21,'#a8a49a'],['Network',7.46,'#d3cfc4']];
+const tot=seg.reduce((s,x)=>s+x[1],0);
+seg.forEach(([n,v,c],i)=>{
+  const p=v/tot*100;
+  document.getElementById('stack').insertAdjacentHTML('beforeend',`<i title="${n}" style="--w:${p}%;--dl:${.5+i*.15}s;background:${c}"></i>`);
+  document.getElementById('sl').insertAdjacentHTML('beforeend',`<div style="--c:${c}">${n}<b>${p.toFixed(1).replace('.',',')}%</b>$${v.toFixed(1).replace('.',',')} млрд</div>`);
+});
+
+function count(el){
+  const t=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,t0=performance.now(),dur=1800;
+  (function f(now){const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,4);
+    el.textContent=(t*e).toLocaleString('ru-RU',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    if(p<1)requestAnimationFrame(f)})(t0);
+}
+function show(i){
+  slides.forEach(s=>s.classList.remove('active'));
+  const s=slides[i];s.scrollTop=0;void s.offsetWidth;s.classList.add('active');
+  s.querySelectorAll('[data-count]').forEach(el=>{el.textContent='0';setTimeout(()=>count(el),700)});
+  cur=i;
+  [...tick.children].forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i)});
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  ttl.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+' — '+s.dataset.t;
+  history.replaceState(null,'','#'+(i+1));
+}
+function go(i){
+  if(busy||i<0||i>=slides.length||i===cur)return;
+  if(cur<0){show(i);return}
+  busy=true;const fwd=i>cur;
+  const o={duration:620,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};
+  curtain.style.transformOrigin=fwd?'bottom':'top';
+  curtain.animate([{transform:fwd?'translateY(101%)':'translateY(-101%)'},{transform:'translateY(0)'}],o).onfinish=()=>{
+    show(i);
+    curtain.animate([{transform:'translateY(0)'},{transform:fwd?'translateY(-101%)':'translateY(101%)'}],{...o,duration:700}).onfinish=()=>{busy=false};
+  };
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
+});
+let sx=null;
+addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));sx=null});
+let wl=0;addEventListener('wheel',e=>{
+  const now=Date.now();if(now-wl<1100||Math.abs(e.deltaY)<40)return;
+  const s=slides[cur];
+  if(s.scrollHeight>s.clientHeight+4&&((e.deltaY>0&&s.scrollTop+s.clientHeight<s.scrollHeight-4)||(e.deltaY<0&&s.scrollTop>0)))return;
+  wl=now;go(cur+(e.deltaY>0?1:-1));
+},{passive:true});
+
+/* курсор */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`translate(${mx}px,${my}px)`});
+(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})();
+document.addEventListener('mouseover',e=>{cr.classList.toggle('big',!!e.target.closest('.hg>*,.row,#nav button,.tick i,.stack i,tbody tr,.step'))});
+
+go(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

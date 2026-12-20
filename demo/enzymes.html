@@ -1,0 +1,785 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ферменты наглядно</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Одна колонка: у каждого вопроса заголовок, сцена-анимация, пояснение и список для самопроверки.
+   Палитра лабораторная: бирюзовый фермент, оранжевый субстрат, фиолетовый эффектор. */
+:root{
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --bg:#e8eef1; --surface:#f6f9fa; --fg:#13262e; --muted:#53686f; --line:#c3d1d7;
+  --enz:#1c7889; --on-enz:#ffffff;
+  --sub:#e2562c; --on-sub:#ffffff;
+  --eff:#6a4fc0; --good:#23935a; --bad:#cc3347; --prod:#c98f12;
+  --liquid:#cfe5eb; --glass:#8fb0bb; --bub:#ffffff;
+  --cell:#c9873f; --cell-core:#8a5420; --vessel:#f4d9dc;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c181e; --surface:#13242c; --fg:#e3eef2; --muted:#93a9b2; --line:#2a414b;
+    --enz:#4db3c6; --on-enz:#0c181e; --sub:#ff7d57; --on-sub:#1c0f0a;
+    --eff:#a891f2; --good:#4cc48a; --bad:#ff6b7d; --prod:#f2c14e;
+    --liquid:#1b3945; --glass:#5f8896; --bub:#a9d3df;
+    --cell:#e0a65c; --cell-core:#7a4a1c; --vessel:#3a2229;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c181e; --surface:#13242c; --fg:#e3eef2; --muted:#93a9b2; --line:#2a414b;
+  --enz:#4db3c6; --on-enz:#0c181e; --sub:#ff7d57; --on-sub:#1c0f0a;
+  --eff:#a891f2; --good:#4cc48a; --bad:#ff6b7d; --prod:#f2c14e;
+  --liquid:#1b3945; --glass:#5f8896; --bub:#a9d3df;
+  --cell:#e0a65c; --cell-core:#7a4a1c; --vessel:#3a2229;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1rem;line-height:1.55;
+  padding-inline:16px;padding-block:28px 64px;
+}
+main{max-width:720px;margin-inline:auto;min-width:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--enz);outline-offset:3px}
+
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,6.6vw,2.5rem);line-height:1.12;margin:.35em 0 .45em;text-wrap:balance;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.2rem,4.6vw,1.6rem);line-height:1.22;margin:.2em 0 .9em;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+.lead{max-width:54ch;color:var(--muted);margin:0 0 18px}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{font-size:.85rem;text-decoration:none;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.jump a:hover{border-color:var(--enz)}
+
+.topic{position:relative;margin-top:48px;padding-top:30px;border-top:1px solid var(--line)}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stage + .stage{margin-top:14px}
+.mini{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.text{color:var(--muted);font-size:.95rem;max-width:62ch;margin:14px 0 0}
+.text b{color:var(--fg);font-weight:600}
+.svg{display:block;width:100%;height:auto}
+.svg text{font-family:var(--body);fill:var(--fg)}
+
+.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:.92rem}
+.legend li{display:flex;gap:10px;align-items:baseline;min-width:0}
+.legend i{flex:none;width:12px;height:12px;border-radius:50%;transform:translateY(1px)}
+
+details.check{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+details.check summary{cursor:pointer;font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+details.check ol{margin:12px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:.95rem}
+
+/* ---------- Вопрос 2: банки и лента ---------- */
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jar-card{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.jar-card:not(:last-child)::after{content:"→";position:absolute;top:46px;right:-14px;width:14px;text-align:center;color:var(--muted);font-family:var(--mono)}
+.jar{position:relative;width:min(100%,92px);height:118px;border:3px solid var(--glass);border-top:0;border-radius:0 0 24px 24px;overflow:hidden}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:78%;background:var(--liquid)}
+.liquid i,.jar>i{display:block;position:absolute}
+.cell{width:15px;height:15px;border-radius:50%;background:var(--cell);left:var(--l);top:var(--t);animation:bob 2.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.cell::after{content:"";position:absolute;left:5px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--cell-core)}
+.cell.br{background:transparent;border:2px dashed var(--cell)}
+.cell.br::after{display:none}
+.frag{width:5px;height:5px;border-radius:1px;background:var(--cell);left:var(--l);top:var(--t);animation:jig 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.zy{width:6px;height:6px;border-radius:50%;background:var(--eff);left:var(--l);top:var(--t);animation:drift 3.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+.bub{width:var(--s);height:var(--s);border:1.5px solid var(--bub);border-radius:50%;left:var(--l);bottom:-8px;opacity:0;animation:rise var(--t) linear infinite;animation-delay:var(--d)}
+.pestle{left:50%;top:-4px;width:12px;height:74px;margin-left:-6px;border-radius:6px 6px 9px 9px;background:var(--fg);opacity:.7;transform-origin:50% 0;animation:grind 1.3s ease-in-out infinite}
+.jar-card figcaption{font-size:.82rem;line-height:1.35;color:var(--muted)}
+.jar-card figcaption b{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+
+.timeline{list-style:none;margin:22px 0 0;padding:0}
+.timeline li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.timeline li:last-child{border-bottom:1px solid var(--line)}
+.when{align-self:start;text-align:center;font-family:var(--mono);font-size:.78rem;padding:5px 6px;border:1px solid var(--line);border-radius:6px;animation:hop 10s infinite;animation-delay:calc(var(--i) * 2s)}
+.timeline b{font-weight:600}
+.timeline p{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+
+/* ---------- Вопрос 6: аллостерия ---------- */
+.sr{position:absolute;opacity:0;pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg label{cursor:pointer;font-size:.9rem;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);transition:background .2s,color .2s}
+#e0:checked ~ .seg label[for="e0"],
+#e1:checked ~ .seg label[for="e1"],
+#e2:checked ~ .seg label[for="e2"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#e0:focus-visible ~ .seg label[for="e0"],
+#e1:focus-visible ~ .seg label[for="e1"],
+#e2:focus-visible ~ .seg label[for="e2"]{outline:2px solid var(--enz);outline-offset:3px}
+
+.enz .jaw{fill:var(--enz)}
+.enz .notch{fill:var(--surface)}
+.enz .glow{fill:var(--good);opacity:0}
+.enz .jaw-r{transform-origin:332px 190px;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.enz .body-g{transform-origin:260px 300px;transition:transform .9s cubic-bezier(.3,.7,.3,1)}
+.enz .sub,.enz .prod,.enz .xmark{transform-box:fill-box;transform-origin:center}
+.enz .sub rect{fill:var(--sub)}
+.enz .prod rect{fill:var(--prod)}
+.enz .prod{opacity:0}
+.svg.enz-svg .sub text{fill:var(--on-sub);font-size:18px;font-weight:600}
+.svg.enz-svg .prod text{fill:#14201f;font-size:16px;font-weight:600}
+.svg.enz-svg .on-enz-t{fill:var(--on-enz);font-size:15px;font-weight:500}
+.enz .xmark{opacity:0;fill:none;stroke:var(--bad);stroke-width:4;stroke-linecap:round}
+.enz .eff{fill:var(--eff);opacity:0;transform:translate(530px,235px);transition:transform .9s cubic-bezier(.3,.7,.3,1),opacity .5s,fill .4s}
+.svg.enz-svg .eff-lbl{opacity:0;transition:opacity .6s .5s;font-size:15px;font-weight:600}
+.svg.enz-svg .side{font-size:15px;fill:var(--muted)}
+
+#e0:checked ~ .stage .sub{animation:sub-ok 4.6s ease-in-out infinite}
+#e0:checked ~ .stage .pa{animation:pa 4.6s ease-in-out infinite}
+#e0:checked ~ .stage .pb{animation:pb 4.6s ease-in-out infinite}
+
+#e1:checked ~ .stage .jaw-r{transform:rotate(-35deg)}
+#e1:checked ~ .stage .body-g{transform:scale(1.03,.95)}
+#e1:checked ~ .stage .eff{transform:translate(368px,235px);opacity:1;fill:var(--bad)}
+#e1:checked ~ .stage .glow{opacity:.35;fill:var(--bad)}
+#e1:checked ~ .stage .sub{animation:sub-no 4s ease-in-out infinite}
+#e1:checked ~ .stage .xmark{animation:xmark 4s linear infinite}
+#e1:checked ~ .stage .lbl-inh{opacity:1;fill:var(--bad)}
+
+#e2:checked ~ .stage .jaw-r{transform:rotate(8deg)}
+#e2:checked ~ .stage .eff{transform:translate(368px,235px);opacity:1;fill:var(--good)}
+#e2:checked ~ .stage .glow{animation:glowp 1.1s ease-in-out infinite alternate}
+#e2:checked ~ .stage .sub{animation:sub-ok 2.2s ease-in-out infinite}
+#e2:checked ~ .stage .pa{animation:pa 2.2s ease-in-out infinite}
+#e2:checked ~ .stage .pb{animation:pb 2.2s ease-in-out infinite}
+#e2:checked ~ .stage .lbl-act{opacity:1;fill:var(--good)}
+
+.cap{display:grid;margin-top:12px}
+.cap p{grid-area:1/1;margin:0;visibility:hidden;max-width:62ch}
+#e0:checked ~ .cap .c0,#e1:checked ~ .cap .c1,#e2:checked ~ .cap .c2{visibility:visible}
+
+.chain .bx{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.chain .lvl{fill:var(--sub);opacity:.45;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.5);animation:lvl 9s ease-in-out infinite}
+.chain .arr{stroke:var(--muted);stroke-width:2;fill:none}
+.chain .mk{fill:var(--muted)}
+.chain .tick{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:2 3}
+.chain .e{fill:var(--enz)}
+.chain .e1{animation:e1off 9s ease-in-out infinite}
+.svg.chain .et{fill:var(--on-enz);font-family:var(--mono);font-size:13px;font-weight:500}
+.svg.chain .bl{font-size:20px;font-weight:600}
+.chain .fb{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-dasharray:7 6;animation:fb 9s ease-in-out infinite,march13 .8s linear infinite}
+.chain .fbbar{stroke:var(--bad);stroke-width:3;stroke-linecap:round;animation:fb 9s ease-in-out infinite}
+.svg.chain .fbt{fill:var(--bad);font-size:14px;font-weight:600;animation:fb 9s ease-in-out infinite}
+.chain .dot{fill:var(--sub);animation:flow 9s linear infinite}
+
+/* ---------- Вопрос 10: Km ---------- */
+.chart .axes line{stroke:var(--muted);stroke-width:2}
+.chart .axes path{fill:var(--muted)}
+.chart .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5;opacity:.75}
+.chart .dash.kA{stroke:var(--enz);opacity:1}
+.chart .dash.kB{stroke:var(--eff);opacity:1}
+.chart .curve{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.chart .cA{stroke:var(--enz)}
+.chart .cB{stroke:var(--eff)}
+.chart .scan{stroke:var(--fg);stroke-width:1.5;opacity:.4;animation:scan 8s linear infinite}
+.chart .dA,.chart .dB{stroke:var(--surface);stroke-width:2.5}
+.chart .dA{fill:var(--enz);transform:translate(107px,165px);animation:dotA 8s linear infinite}
+.chart .dB{fill:var(--eff);transform:translate(248px,165px);animation:dotB 8s linear infinite}
+.chart .ring{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ringp 2.2s ease-out infinite}
+.chart .rA{stroke:var(--enz)}
+.chart .rB{stroke:var(--eff);animation-delay:.6s}
+.svg.chart .note{font-size:15px;fill:var(--muted)}
+.svg.chart .axl{font-size:17px;font-weight:600}
+.svg.chart .kl{font-size:16px;font-weight:600}
+.svg.chart .tA{fill:var(--enz)}
+.svg.chart .tB{fill:var(--eff)}
+.formula{font-family:var(--mono);font-size:.95rem;margin:16px 0 0;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;overflow-x:auto}
+.formula .pl{animation:fpulse 2.4s ease-in-out infinite}
+.formula .pl2{animation:fpulse 2.4s ease-in-out infinite;animation-delay:1.2s}
+
+/* ---------- Вопрос 14: изоферменты ---------- */
+.react{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:.92rem;color:var(--muted);margin-bottom:18px}
+.pillS,.pillP{display:inline-grid;place-items:center;width:30px;height:26px;border-radius:13px;font-weight:600;font-size:.85rem}
+.pillS{background:var(--sub);color:var(--on-sub)}
+.pillP{background:var(--prod);color:#14201f}
+.arrow{position:relative;width:48px;height:2px;background:var(--muted)}
+.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid var(--muted);border-right:0}
+.arrow i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--sub);animation:mv 1.6s linear infinite}
+
+.tets{--r:clamp(18px,5vw,30px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
+.tet{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cluster{position:relative;display:grid;grid-template-columns:repeat(2,var(--r));gap:4px;padding:6px;border-radius:50%}
+.cluster::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--line);animation:halo 3s ease-out infinite;animation-delay:var(--d)}
+.su{width:var(--r);height:var(--r);border-radius:50%;animation:su 3s ease-in-out infinite;animation-delay:var(--d)}
+.su:nth-child(2){animation-delay:calc(var(--d) + .2s)}
+.su:nth-child(3){animation-delay:calc(var(--d) + .4s)}
+.su:nth-child(4){animation-delay:calc(var(--d) + .6s)}
+.su.a{background:var(--enz)}
+.su.b{background:var(--eff)}
+.tl{font-family:var(--mono);font-size:.85rem;font-weight:500}
+.tl sub{font-size:.7em;line-height:0}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.kind{border-top:2px solid var(--muted);padding-top:6px;text-align:center;font-size:.8rem;color:var(--muted)}
+.kind.h1{grid-column:1}
+.kind.h2{grid-column:2 / 5}
+.kind.h3{grid-column:5}
+
+.diag .org{stroke-width:2}
+.diag .orgL{fill:var(--sub);fill-opacity:.16;stroke:var(--sub)}
+.diag .orgP{fill:var(--eff);fill-opacity:.16;stroke:var(--eff)}
+.diag .orgg{transform-box:fill-box;transform-origin:center}
+.diag .orgg.p{animation:orgp 1.6s ease-in-out infinite}
+.diag .vessel{fill:var(--vessel);stroke:var(--line);stroke-width:2}
+.diag .flow{stroke:var(--bad);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 16;opacity:.4;animation:march18 1s linear infinite}
+.diag .pt{transform:translate(var(--x),148px);animation:emit 4.2s linear infinite;animation-delay:var(--dl)}
+.diag .pt.pp{fill:var(--eff)}
+.diag .pt.pl{fill:var(--sub);animation-duration:7s}
+.diag .track{fill:var(--line)}
+.diag .gfill{fill:var(--eff);transform-box:fill-box;transform-origin:0 50%;transform:scaleX(.9);animation:gauge 7s ease-in-out infinite}
+.svg.diag .oname{font-size:16px;font-weight:600;text-anchor:middle}
+.svg.diag .otag{font-family:var(--mono);font-size:12.5px;text-anchor:middle;fill:var(--muted)}
+.svg.diag .gl{font-size:14px;fill:var(--muted)}
+.svg.diag .verdict{font-size:15px;font-weight:600;fill:var(--eff);animation:verdict 7s ease-in-out infinite}
+
+/* ---------- Keyframes ---------- */
+@keyframes bob{to{transform:translate(4px,-5px)}}
+@keyframes jig{from{transform:translate(0,0) rotate(0)}to{transform:translate(5px,-4px) rotate(90deg)}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(8px,-9px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-92px);opacity:0}}
+@keyframes grind{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(30px) rotate(8deg)}}
+@keyframes hop{
+  0%,18%{background:var(--enz);color:var(--on-enz);border-color:var(--enz)}
+  22%,100%{background:transparent;color:var(--fg);border-color:var(--line)}
+}
+
+@keyframes sub-ok{
+  0%{transform:translate(-140px,-90px);opacity:0}
+  12%{opacity:1}
+  34%,52%{transform:translate(0,0);opacity:1}
+  54%,100%{transform:translate(0,0);opacity:0}
+}
+@keyframes pa{
+  0%,52%{transform:translate(0,0);opacity:0}
+  55%{opacity:1}
+  92%,100%{transform:translate(-80px,-100px);opacity:0}
+}
+@keyframes pb{
+  0%,52%{transform:translate(0,0);opacity:0}
+  55%{opacity:1}
+  92%,100%{transform:translate(90px,-110px);opacity:0}
+}
+@keyframes sub-no{
+  0%{transform:translate(-140px,-150px);opacity:0}
+  14%{transform:translate(-60px,-110px);opacity:1}
+  34%{transform:translate(0,-72px);opacity:1}
+  42%{transform:translate(0,-66px) rotate(-6deg)}
+  50%{transform:translate(0,-72px) rotate(5deg)}
+  58%{transform:translate(0,-66px) rotate(-4deg)}
+  80%{transform:translate(70px,-130px) rotate(14deg);opacity:1}
+  100%{transform:translate(150px,-180px) rotate(20deg);opacity:0}
+}
+@keyframes xmark{0%,38%{opacity:0}42%,62%{opacity:1}68%,100%{opacity:0}}
+@keyframes glowp{from{opacity:.2}to{opacity:.65}}
+
+@keyframes march13{to{stroke-dashoffset:-13}}
+@keyframes march18{to{stroke-dashoffset:-18}}
+@keyframes flow{
+  0%{transform:translateX(0);opacity:0}
+  2%{opacity:1}
+  13%{transform:translateX(74px);opacity:1}
+  15%{transform:translateX(74px);opacity:0}
+  15.1%{transform:translateX(0);opacity:0}
+  17%{opacity:1}
+  28%{transform:translateX(74px);opacity:1}
+  30%{transform:translateX(74px);opacity:0}
+  30.1%{transform:translateX(0);opacity:0}
+  32%{opacity:1}
+  43%{transform:translateX(74px);opacity:1}
+  45%{transform:translateX(74px);opacity:0}
+  45.1%{transform:translateX(0);opacity:0}
+  47%{opacity:1}
+  58%{transform:translateX(74px);opacity:1}
+  60%,100%{transform:translateX(74px);opacity:0}
+}
+@keyframes lvl{0%{transform:scaleY(.12)}58%,90%{transform:scaleY(1)}100%{transform:scaleY(.12)}}
+@keyframes fb{0%,56%{opacity:0}64%,90%{opacity:1}97%,100%{opacity:0}}
+@keyframes e1off{0%,60%{fill:var(--enz)}66%,90%{fill:var(--bad)}97%,100%{fill:var(--enz)}}
+
+@keyframes scan{
+  0%{transform:translateX(0);opacity:.4}
+  84%{transform:translateX(470px);opacity:.4}
+  92%,100%{transform:translateX(470px);opacity:0}
+}
+@keyframes dotA{
+  0%{transform:translate(60px,280px);opacity:1}
+  4.2%{transform:translate(83.5px,203.3px)}
+  8.4%{transform:translate(107px,165px)}
+  12.6%{transform:translate(130.5px,142px)}
+  16.8%{transform:translate(154px,126.7px)}
+  21%{transform:translate(177.5px,115.7px)}
+  25.2%{transform:translate(201px,107.5px)}
+  33.6%{transform:translate(248px,96px)}
+  42%{transform:translate(295px,88.3px)}
+  50.4%{transform:translate(342px,82.9px)}
+  67.2%{transform:translate(436px,75.6px)}
+  84%{transform:translate(530px,70.9px);opacity:1}
+  92%,100%{transform:translate(530px,70.9px);opacity:0}
+}
+@keyframes dotB{
+  0%{transform:translate(60px,280px);opacity:1}
+  4.2%{transform:translate(83.5px,254.4px)}
+  8.4%{transform:translate(107px,234px)}
+  12.6%{transform:translate(130.5px,217.3px)}
+  16.8%{transform:translate(154px,203.3px)}
+  21%{transform:translate(177.5px,191.5px)}
+  25.2%{transform:translate(201px,181.4px)}
+  33.6%{transform:translate(248px,165px)}
+  42%{transform:translate(295px,152.2px)}
+  50.4%{transform:translate(342px,142px)}
+  67.2%{transform:translate(436px,126.7px)}
+  84%{transform:translate(530px,115.7px);opacity:1}
+  92%,100%{transform:translate(530px,115.7px);opacity:0}
+}
+@keyframes ringp{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes fpulse{0%,100%{color:var(--fg)}50%{color:var(--sub)}}
+
+@keyframes mv{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(38px);opacity:0}}
+@keyframes halo{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+@keyframes su{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes orgp{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes emit{
+  0%{transform:translate(var(--x),90px);opacity:0}
+  6%{opacity:1}
+  24%{transform:translate(var(--x),148px);opacity:1}
+  100%{transform:translate(calc(var(--x) + 80px),148px);opacity:0}
+}
+@keyframes gauge{0%{transform:scaleX(.12)}62%,92%{transform:scaleX(.92)}100%{transform:scaleX(.12)}}
+@keyframes verdict{0%,50%{opacity:.25}68%,92%{opacity:1}100%{opacity:.25}}
+
+@media (min-width:640px){
+  .stage{padding:20px}
+  .jar{width:100px;height:126px}
+  .jar-card:not(:last-child)::after{top:50px}
+  .tets{gap:10px}
+}
+
+/* ---------- Улучшение визуального качества: глубина, плавность и читаемость ---------- */
+.stage{position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(20,38,46,.06);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0%,rgba(255,255,255,.16) 42%,transparent 58%);transform:translateX(-120%);animation:sheen 8s ease-in-out infinite}
+.stage:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(20,38,46,.10);border-color:color-mix(in srgb,var(--enz) 45%,var(--line))}
+.jar{box-shadow:inset 8px 0 0 rgba(255,255,255,.18),inset -7px 0 0 rgba(20,38,46,.06),0 8px 18px rgba(20,38,46,.08)}
+.jar::after{content:"";position:absolute;left:8px;top:8px;width:5px;height:82%;border-radius:6px;background:rgba(255,255,255,.24);filter:blur(.4px);animation:glasslight 3.8s ease-in-out infinite}
+.liquid{animation:liquidwave 3.8s ease-in-out infinite}
+.enz .body-g{filter:drop-shadow(0 8px 7px rgba(20,38,46,.10))}
+.enz .eff{filter:drop-shadow(0 0 7px currentColor);animation:effpulse 1.8s ease-in-out infinite}
+.enz .sub rect{filter:drop-shadow(0 3px 4px rgba(20,38,46,.12))}
+.chart .curve{stroke-dasharray:900;stroke-dashoffset:900;animation:drawcurve 3.2s cubic-bezier(.4,0,.2,1) forwards,curveglow 3.2s ease-in-out infinite alternate}
+.chart .cB{animation-delay:.35s,.35s}
+.chart .dash.kA,.chart .dash.kB{animation:kmguide 2.8s ease-in-out infinite}
+.chart .dA,.chart .dB{filter:drop-shadow(0 0 5px currentColor)}
+.chain .e{filter:drop-shadow(0 0 5px currentColor)}
+.chain .bx{transition:transform .3s ease,stroke-width .3s ease}
+.chain .bx:hover{transform:translateY(-3px);stroke-width:3}
+.cluster{filter:drop-shadow(0 5px 7px rgba(20,38,46,.08))}
+.diag .vessel{box-shadow:0 0 0 1px var(--line)}
+.diag .gfill{filter:drop-shadow(0 0 5px currentColor)}
+.timeline li{transition:transform .3s ease,padding-left .3s ease}
+.timeline li:hover{transform:translateX(4px);padding-left:5px}
+.formula{background:color-mix(in srgb,var(--surface) 88%,var(--enz) 12%);box-shadow:inset 0 0 22px rgba(20,38,46,.035)}
+@keyframes sheen{0%,65%{transform:translateX(-120%)}82%,100%{transform:translateX(120%)}}
+@keyframes glasslight{0%,100%{opacity:.18;transform:translateY(0)}50%{opacity:.38;transform:translateY(4px)}}
+@keyframes liquidwave{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+@keyframes effpulse{0%,100%{opacity:.78}50%{opacity:1;transform:translate(368px,235px) scale(1.08)}}
+@keyframes drawcurve{to{stroke-dashoffset:0}}
+@keyframes curveglow{from{filter:drop-shadow(0 0 0 transparent)}to{filter:drop-shadow(0 0 3px currentColor)}}
+@keyframes kmguide{0%,100%{opacity:.45}50%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #e1:checked ~ .stage .sub{transform:translate(-20px,-72px)}
+  .chain .fb,.chain .fbbar,.chain .fbt{opacity:1}
+  .diag .pt{opacity:1}
+}
+</style>
+<style>
+  .topic > .stage .text + .text{margin-top:10px}
+  .topic > .stage{margin-top:14px}
+  .topic > .stage .text{max-width:68ch}
+  .topic > .text{max-width:68ch}
+  .topic .timeline + .stage{margin-top:16px}
+</style>
+
+<main>
+<header class="top">
+  <p class="eyebrow">Биохимия · ферменты</p>
+  <h1>Ферменты наглядно</h1>
+  <p class="lead">Четыре вопроса в виде анимаций. Сначала пойми схему, затем закрепи определение, механизм, медицинское значение и ответь на вопросы вслух.</p>
+  <p class="text"><b>Главная идея темы:</b> ферменты — биологические катализаторы. Они ускоряют химические реакции, не расходуясь в самой реакции. Для защиты важно не просто запомнить термин, а уметь объяснить: <b>что происходит → почему происходит → какое это имеет значение для организма и медицины.</b></p>
+  <nav class="jump" aria-label="Вопросы">
+    <a href="#q2">2 · История</a>
+    <a href="#q6">6 · Аллостерия</a>
+    <a href="#q10">10 · Km</a>
+    <a href="#q14">14 · Изоферменты</a>
+    <a href="#accuracy">Точность</a>
+  </nav>
+</header>
+
+<section class="topic" style="margin-top:28px">
+  <p class="eyebrow">Шпаргалка перед защитой</p>
+  <h2>Как отвечать на любой вопрос</h2>
+  <div class="stage">
+    <p class="text"><b>1. Дай определение.</b> Одним предложением скажи, что это такое.</p>
+    <p class="text"><b>2. Покажи механизм.</b> Объясни, какая молекула с чем связывается и что меняется.</p>
+    <p class="text"><b>3. Скажи результат.</b> Что происходит со скоростью реакции, продуктом или активностью фермента?</p>
+    <p class="text"><b>4. Добавь медицинское значение.</b> Зачем врачу или организму вообще нужна эта информация?</p>
+    <p class="text"><b>5. Приведи короткий пример.</b> Один хороший пример лучше пяти непонятных.</p>
+  </div>
+</section>
+
+<!-- ============ Вопрос 2 ============ -->
+<section class="topic" id="q2">
+  <p class="eyebrow">Вопрос 2</p>
+  <h2>История изучения ферментов</h2>
+
+  <div class="stage">
+    <div class="jars">
+      <figure class="jar-card">
+        <div class="jar"><div class="liquid">
+          <i class="cell" style="--l:10%;--t:40%;--d:0s"></i>
+          <i class="cell" style="--l:45%;--t:22%;--d:.4s"></i>
+          <i class="cell" style="--l:72%;--t:48%;--d:.8s"></i>
+          <i class="cell" style="--l:24%;--t:68%;--d:1.2s"></i>
+          <i class="cell" style="--l:58%;--t:72%;--d:.2s"></i>
+          <i class="cell" style="--l:78%;--t:18%;--d:1s"></i>
+          <i class="bub" style="--l:18%;--s:8px;--t:3.2s;--d:0s"></i>
+          <i class="bub" style="--l:38%;--s:6px;--t:2.6s;--d:.9s"></i>
+          <i class="bub" style="--l:55%;--s:9px;--t:3.6s;--d:1.7s"></i>
+          <i class="bub" style="--l:70%;--s:6px;--t:2.9s;--d:.4s"></i>
+          <i class="bub" style="--l:85%;--s:8px;--t:3.3s;--d:2.1s"></i>
+        </div></div>
+        <figcaption><b>Живые дрожжи</b>Пастер: брожение идёт, пока клетки живы</figcaption>
+      </figure>
+
+      <figure class="jar-card">
+        <div class="jar">
+          <i class="pestle"></i>
+          <div class="liquid">
+            <i class="cell br" style="--l:12%;--t:46%;--d:0s"></i>
+            <i class="cell br" style="--l:56%;--t:30%;--d:.5s"></i>
+            <i class="cell br" style="--l:68%;--t:64%;--d:.2s"></i>
+            <i class="cell br" style="--l:28%;--t:70%;--d:.9s"></i>
+            <i class="frag" style="--l:40%;--t:50%;--d:0s"></i>
+            <i class="frag" style="--l:22%;--t:30%;--d:.3s"></i>
+            <i class="frag" style="--l:80%;--t:44%;--d:.6s"></i>
+            <i class="frag" style="--l:48%;--t:80%;--d:.2s"></i>
+            <i class="frag" style="--l:84%;--t:75%;--d:.8s"></i>
+          </div>
+        </div>
+        <figcaption><b>Растёртые дрожжи</b>Бухнер растирает их с инфузорной землёй</figcaption>
+      </figure>
+
+      <figure class="jar-card">
+        <div class="jar"><div class="liquid">
+          <i class="zy" style="--l:12%;--t:30%;--d:0s"></i>
+          <i class="zy" style="--l:34%;--t:18%;--d:.5s"></i>
+          <i class="zy" style="--l:60%;--t:28%;--d:1s"></i>
+          <i class="zy" style="--l:80%;--t:42%;--d:.3s"></i>
+          <i class="zy" style="--l:20%;--t:55%;--d:.8s"></i>
+          <i class="zy" style="--l:46%;--t:50%;--d:1.3s"></i>
+          <i class="zy" style="--l:70%;--t:66%;--d:.2s"></i>
+          <i class="zy" style="--l:30%;--t:78%;--d:1.1s"></i>
+          <i class="zy" style="--l:56%;--t:82%;--d:.6s"></i>
+          <i class="bub" style="--l:16%;--s:8px;--t:3s;--d:.2s"></i>
+          <i class="bub" style="--l:36%;--s:6px;--t:2.5s;--d:1.1s"></i>
+          <i class="bub" style="--l:52%;--s:9px;--t:3.5s;--d:1.9s"></i>
+          <i class="bub" style="--l:68%;--s:6px;--t:2.8s;--d:.6s"></i>
+          <i class="bub" style="--l:84%;--s:8px;--t:3.2s;--d:2.3s"></i>
+        </div></div>
+        <figcaption><b>Бесклеточный сок</b>Зимаза бродит без живых клеток</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="stage">
+    <p class="text"><b>Что такое фермент?</b> Фермент — это биологический катализатор, который снижает энергию активации реакции и тем самым увеличивает её скорость. Большинство ферментов имеют белковую природу. Фермент не меняет общий энергетический итог реакции и после её завершения может участвовать в новом цикле.</p>
+    <p class="text"><b>Почему история важна?</b> Главный исторический вопрос был не только в том, что брожение происходит, а в том, <b>может ли химическое превращение идти без целой живой клетки</b>. Именно этот спор привёл к современному представлению о ферментах как о самостоятельных молекулярных катализаторах.</p>
+    <p class="text"><b>Точная формулировка для защиты:</b> Бухнер показал, что спиртовое брожение может происходить в бесклеточном экстракте дрожжей. Это стало прямым доказательством того, что для катализа не обязательна целая живая клетка: действуют растворимые компоненты, которые позже стали называть ферментами. При этом ферменты — не только белки: существуют каталитические РНК, называемые рибозимами.</p>
+  </div>
+
+  <ol class="timeline">
+    <li style="--i:0"><span class="when">XVII в.</span><div><b>Ван Гельмонт</b><p>Термин «фермент» (enzyme) ввёл немецкий физиолог Вильгельм Кюне в 1878 году. Слово происходит от греч. en zymē — «в закваске». Ранее использовалось понятие fermentum — «брожение/закваска».</p></div></li>
+    <li style="--i:1"><span class="when">XIX в.</span><div><b>Луи Пастер</b><p>Брожение идёт, только пока живы дрожжевые клетки. «Фермент» неотделим от живой клетки.</p></div></li>
+    <li style="--i:2"><span class="when">XIX в.</span><div><b>Юстас Либих</b><p>Возразил: брожение это химия. В дрожжах образуются растворимые ферменты, они и работают.</p></div></li>
+    <li style="--i:3"><span class="when">1897</span><div><b>Эдуард Бухнер</b><p>Растёр дрожжи с инфузорной землёй и получил бесклеточный препарат зимазу. Она вызвала спиртовое брожение, значит прав Либих. Нобелевская премия 1907.</p></div></li>
+    <li style="--i:4"><span class="when">1926–1930-е</span><div><b>Джеймс Самнер и Джон Нортроп</b><p>Самнер в 1926 году кристаллизовал уреазу. Позже Нортроп кристаллизовал пищеварительные ферменты, включая пепсин и трипсин. Эти работы подтвердили белковую природу ферментов. В 1946 году Самнер получил половину Нобелевской премии, Нортроп и Стэнли — другую половину.</p></div></li>
+  </ol>
+
+  <details class="check">
+    <summary>Проверь себя</summary>
+    <ol>
+      <li>Кто ввёл термин «фермент» и в каком году?</li>
+      <li>В чём суть спора между Пастером и Либихом?</li>
+      <li>Кто и как разрешил этот спор? Что такое «зимаза»?</li>
+      <li>Почему открытие Бухнера доказало правоту Либиха, а не Пастера?</li>
+      <li>Кто первым кристаллизовал фермент и какой именно фермент?</li>
+      <li>Что показали работы Самнера и Нортропа о природе ферментов?</li>
+      <li>В каком году Бухнер получил Нобелевскую премию? А Самнер и Нортроп?</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ Вопрос 6 ============ -->
+<section class="topic" id="q6">
+  <p class="eyebrow">Вопрос 6</p>
+  <h2>Аллостерический центр и регуляция</h2>
+
+  <input class="sr" type="radio" name="eff" id="e0" checked>
+  <input class="sr" type="radio" name="eff" id="e1">
+  <input class="sr" type="radio" name="eff" id="e2">
+  <div class="seg" role="group" aria-label="Эффектор">
+    <label for="e0">Без эффектора</label>
+    <label for="e1">Ингибитор</label>
+    <label for="e2">Активатор</label>
+  </div>
+
+  <div class="stage enz">
+    <svg class="svg enz-svg" viewBox="70 0 490 330" role="img" aria-label="Фермент с активным центром сверху и аллостерическим центром сбоку. Субстрат садится в активный центр, эффектор садится в боковой центр и меняет форму активного центра.">
+      <g class="body-g">
+        <rect class="jaw" x="160" y="100" width="55" height="90" rx="14"/>
+        <g class="jaw-r"><rect class="jaw" x="305" y="100" width="55" height="90" rx="14"/></g>
+        <rect class="jaw" x="160" y="170" width="200" height="130" rx="34"/>
+        <ellipse class="glow" cx="260" cy="168" rx="44" ry="8"/>
+        <circle class="notch" cx="360" cy="235" r="24"/>
+        <text class="on-enz-t" x="260" y="226" text-anchor="middle">▲ активный центр</text>
+      </g>
+      <g class="prod pa"><rect x="222" y="136" width="34" height="34" rx="8"/><text x="239" y="159" text-anchor="middle">P</text></g>
+      <g class="prod pb"><rect x="264" y="136" width="34" height="34" rx="8"/><text x="281" y="159" text-anchor="middle">P</text></g>
+      <g class="sub"><rect x="220" y="124" width="80" height="46" rx="12"/><text x="260" y="154" text-anchor="middle">S</text></g>
+      <g class="xmark"><path d="M229 143l14 14M243 143l-14 14"/></g>
+      <g class="eff"><rect x="-16" y="-16" width="32" height="32" rx="6" transform="rotate(45)"/></g>
+      <text class="eff-lbl lbl-inh" x="398" y="241">ингибитор</text>
+      <text class="eff-lbl lbl-act" x="398" y="241">активатор</text>
+      <text class="side" x="374" y="288">▲ аллостерический</text>
+      <text class="side" x="374" y="307">центр</text>
+    </svg>
+  </div>
+  <div class="cap" aria-live="polite">
+    <p class="c0"><b>Без эффектора.</b> Субстрат садится в активный центр и превращается в продукт.</p>
+    <p class="c1"><b>Ингибитор</b> садится на аллостерический центр, связывается с регуляторным участком, отличным от активного центра, и изменяет конформацию фермента. В результате меняется активность каталитического центра. В учебной схеме это показано как ухудшение связывания субстрата.</p>
+    <p class="c2"><b>Активатор</b> садится на аллостерический центр, стабилизируется более активное состояние фермента, поэтому каталитическая активность возрастает.</p>
+  </div>
+
+  <p class="mini">Зачем это нужно: обратная связь</p>
+  <div class="stage chain">
+    <svg class="svg chain" viewBox="10 0 505 190" role="img" aria-label="Цепочка А, Б, В, Г. Когда продукта Г много, он садится на аллостерический центр первого фермента и тормозит всю цепочку.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs>
+
+      <path class="fb" d="M469 114V24H124V64"/>
+      <line class="fbbar" x1="108" y1="64" x2="140" y2="64"/>
+      <text class="fbt" x="300" y="16" text-anchor="middle">продукт Г тормозит E1</text>
+
+      <line class="arr" x1="86" y1="140" x2="160" y2="140" marker-end="url(#ah)"/>
+      <line class="arr" x1="224" y1="140" x2="298" y2="140" marker-end="url(#ah)"/>
+      <line class="arr" x1="362" y1="140" x2="436" y2="140" marker-end="url(#ah)"/>
+
+      <line class="tick" x1="124" y1="101" x2="124" y2="136"/>
+      <line class="tick" x1="262" y1="101" x2="262" y2="136"/>
+      <line class="tick" x1="400" y1="101" x2="400" y2="136"/>
+      <circle class="e e1" cx="124" cy="84" r="17"/><text class="et" x="124" y="89" text-anchor="middle">E1</text>
+      <circle class="e" cx="262" cy="84" r="17"/><text class="et" x="262" y="89" text-anchor="middle">E2</text>
+      <circle class="e" cx="400" cy="84" r="17"/><text class="et" x="400" y="89" text-anchor="middle">E3</text>
+
+      <rect class="bx" x="24" y="118" width="62" height="44" rx="10"/><text class="bl" x="55" y="147" text-anchor="middle">А</text>
+      <rect class="bx" x="162" y="118" width="62" height="44" rx="10"/><text class="bl" x="193" y="147" text-anchor="middle">Б</text>
+      <rect class="bx" x="300" y="118" width="62" height="44" rx="10"/><text class="bl" x="331" y="147" text-anchor="middle">В</text>
+      <rect class="bx" x="438" y="118" width="62" height="44" rx="10"/>
+      <rect class="lvl" x="438" y="118" width="62" height="44" rx="10"/>
+      <text class="bl" x="469" y="147" text-anchor="middle">Г</text>
+
+      <circle class="dot" cx="86" cy="140" r="5"/>
+      <circle class="dot" cx="224" cy="140" r="5" style="animation-delay:.4s"/>
+      <circle class="dot" cx="362" cy="140" r="5" style="animation-delay:.8s"/>
+    </svg>
+  </div>
+  <p class="text"><b>Отрицательная обратная связь.</b> Когда Г накопилось, оно садится на аллостерический центр первого фермента, и вся цепочка замедляется. Это специфическая регуляция.</p>
+  <div class="stage"><p class="text"><b>Ключевые термины:</b> <b>активный (каталитический) центр</b> — участок, где связывается субстрат и происходит химическое превращение; <b>аллостерический/регуляторный центр</b> — отдельный участок, связывание эффектора с которым меняет активность фермента; <b>эффектор</b> — молекула, изменяющая активность белка. Эффектор может быть активатором или ингибитором.</p><p class="text"><b>Медицинский смысл:</b> аллостерические механизмы позволяют клетке быстро включать и выключать метаболические пути. Многие лекарственные вещества действуют на регуляторные участки белков, изменяя их активность.</p></div>
+  <div class="stage">
+    <p class="text"><b>Активный центр</b> — участок фермента, где связывается субстрат и непосредственно происходит каталитическое превращение.</p>
+    <p class="text"><b>Аллостерический центр</b> — отдельный регуляторный участок. Связывание эффектора в нём изменяет пространственную структуру фермента и, следовательно, активность его активного центра.</p>
+    <p class="text"><b>Эффектор</b> — молекула-регулятор, которая связывается с ферментом и изменяет его активность. Он может быть активатором или ингибитором.</p>
+    <p class="text"><b>Медицинский смысл:</b> аллостерическая регуляция позволяет клетке быстро подстраивать метаболические пути под потребности организма и не производить лишний продукт.</p>
+  </div>
+
+  <details class="check">
+    <summary>Проверь себя</summary>
+    <ol>
+      <li>Чем аллостерический центр отличается от активного?</li>
+      <li>Что такое эффектор? Чем он отличается от субстрата?</li>
+      <li>Что происходит с ферментом, когда эффектор садится на аллостерический центр?</li>
+      <li>Как ингибитор влияет на активный центр? А активатор?</li>
+      <li>Приведи пример обратной связи с участием аллостерического центра.</li>
+      <li>Какие ферменты называются аллостерическими?</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ Вопрос 10 ============ -->
+<section class="topic" id="q10">
+  <p class="eyebrow">Вопрос 10</p>
+  <h2>Константа Михаэлиса (Km)</h2>
+
+  <div class="stage chart">
+    <svg class="svg chart" viewBox="10 0 545 330" role="img" aria-label="График скорости реакции V от концентрации субстрата S для двух ферментов. У фермента А кривая выходит на плато быстрее, у Б медленнее.">
+      <g class="axes">
+        <line x1="60" y1="280" x2="536" y2="280"/>
+        <line x1="60" y1="280" x2="60" y2="34"/>
+        <path d="M544 280l-10-5v10z"/>
+        <path d="M60 26l-5 10h10z"/>
+      </g>
+      <line class="dash" x1="60" y1="50" x2="530" y2="50"/>
+      <line class="dash" x1="60" y1="165" x2="248" y2="165"/>
+      <line class="dash kA" x1="107" y1="165" x2="107" y2="280"/>
+      <line class="dash kB" x1="248" y1="165" x2="248" y2="280"/>
+
+      <polyline class="curve cA" points="60,280 71.8,234 83.5,203.3 95.3,181.4 107,165 118.8,152.2 130.5,142 142.3,133.6 154,126.7 177.5,115.7 201,107.5 224.5,101.1 248,96 295,88.3 342,82.9 389,78.8 436,75.6 483,73 530,70.9"/>
+      <polyline class="curve cB" points="60,280 83.5,254.4 107,234 130.5,217.3 154,203.3 177.5,191.5 201,181.4 248,165 295,152.2 342,142 389,133.6 436,126.7 483,120.8 530,115.7"/>
+
+      <circle class="ring rA" cx="107" cy="165" r="5"/>
+      <circle class="ring rB" cx="248" cy="165" r="5"/>
+      <circle cx="107" cy="165" r="5.5" fill="var(--enz)"/>
+      <circle cx="248" cy="165" r="5.5" fill="var(--eff)"/>
+
+      <line class="scan" x1="60" y1="40" x2="60" y2="280"/>
+      <circle class="dA" r="7" cx="0" cy="0"/>
+      <circle class="dB" r="7" cx="0" cy="0"/>
+
+      <text class="note" x="68" y="42">Vmax</text>
+      <text class="note" x="54" y="170" text-anchor="end">Vmax/2</text>
+      <text class="axl" x="70" y="26">V</text>
+      <text class="axl" x="540" y="310" text-anchor="end">[S]</text>
+      <text class="kl tA" x="107" y="303" text-anchor="middle">Km А</text>
+      <text class="kl tB" x="248" y="303" text-anchor="middle">Km Б</text>
+    </svg>
+  </div>
+
+  <ul class="legend">
+    <li><i style="background:var(--enz)"></i><span><b>Фермент А</b>: Km меньше, поэтому Vmax/2 достигается при меньшей [S]. В классической модели это соответствует большему кажущемуся сродству.</span></li>
+    <li><i style="background:var(--eff)"></i><span><b>Фермент Б</b>: Km больше, поэтому для достижения Vmax/2 требуется более высокая [S]. В классической модели это соответствует меньшему кажущемуся сродству.</span></li>
+  </ul>
+
+  <p class="formula">V = Vmax · <span class="pl">[S]</span> / (<span class="pl2">Km</span> + <span class="pl">[S]</span>)<br>[S] = Km → V = Vmax/2</p>
+  <p class="text">Km — это концентрация субстрата, при которой скорость реакции равна половине максимальной: <b>[S] = Km → V = Vmax/2.</b> Она показывает сродство фермента к субстрату, а не скорость самой реакции. Пример: Km 0,1 мМ у фермента А и 10 мМ у Б, значит при прочих равных фермент А достигает половины Vmax при значительно меньшей концентрации субстрата.</p>
+  <div class="stage">
+    <p class="text"><b>Как читать график:</b> сначала находишь Vmax — горизонтальное плато кривой. Затем берёшь Vmax/2 и проводишь мысленно горизонталь до кривой. От точки пересечения опускаешь линию на ось [S]. Полученная концентрация — Km.</p>
+    <p class="text"><b>Важно не перепутать:</b> маленькая Km обычно означает более высокое кажущееся сродство к субстрату, а большая Km — более низкое. Но сама Km не является прямой универсальной мерой силы связывания во всех условиях: её интерпретация зависит от модели реакции и экспериментальных условий.</p>
+    <p class="text"><b>Уравнение Михаэлиса–Ментен</b> показывает, как скорость зависит от концентрации субстрата. При низкой [S] скорость заметно растёт с увеличением субстрата; при высокой [S] активные центры постепенно насыщаются и скорость приближается к Vmax.</p>
+    <p class="text"><b>Условия применимости:</b> классическое уравнение Михаэлиса–Ментен описывает начальную скорость реакции в упрощённой системе, когда концентрация субстрата значительно выше концентрации фермента и выполняются соответствующие кинетические допущения. Для аллостерических ферментов и сложных механизмов одна гиперболическая модель может быть недостаточна.</p>
+    <p class="text"><b>Не путай параметры:</b> Km — концентрационный параметр; Vmax — максимальная скорость при насыщении субстратом для заданного количества фермента; kcat — число каталитических циклов на одну молекулу фермента в единицу времени при насыщении. Поэтому Km и Vmax отвечают на разные вопросы.</p>
+  </div>
+
+  <details class="check">
+    <summary>Проверь себя</summary>
+    <ol>
+      <li>Что такое Km? Дай определение.</li>
+      <li>Что показывает Km: скорость или сродство?</li>
+      <li>Если Km маленькая, что это значит для сродства?</li>
+      <li>Если Km большая, что это значит?</li>
+      <li>Как найти Km на графике зависимости V от [S]?</li>
+      <li>Напиши формулу скорости ферментативной реакции. Что будет, если [S] = Km?</li>
+      <li>Фермент А имеет Km = 0,1 мМ, фермент Б: Km = 10 мМ. Какой из них лучше связывает субстрат?</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ Вопрос 14 ============ -->
+<section class="topic" id="q14">
+  <p class="eyebrow">Вопрос 14</p>
+  <h2>Изоферменты</h2>
+
+  <div class="stage">
+    <div class="react">
+      <span>Все пять катализируют одну реакцию</span>
+      <span class="pillS">S</span><span class="arrow"><i></i></span><span class="pillP">P</span>
+    </div>
+
+    <div class="tets" role="img" aria-label="Пять изоферментов из четырёх субъединиц двух типов: два гомомультимера по краям и три гетеромультимера между ними.">
+      <div class="tet" style="--d:0s"><div class="cluster"><i class="su a"></i><i class="su a"></i><i class="su a"></i><i class="su a"></i></div><span class="tl">A<sub>4</sub></span></div>
+      <div class="tet" style="--d:.5s"><div class="cluster"><i class="su a"></i><i class="su a"></i><i class="su a"></i><i class="su b"></i></div><span class="tl">A<sub>3</sub>B</span></div>
+      <div class="tet" style="--d:1s"><div class="cluster"><i class="su a"></i><i class="su a"></i><i class="su b"></i><i class="su b"></i></div><span class="tl">A<sub>2</sub>B<sub>2</sub></span></div>
+      <div class="tet" style="--d:1.5s"><div class="cluster"><i class="su a"></i><i class="su b"></i><i class="su b"></i><i class="su b"></i></div><span class="tl">AB<sub>3</sub></span></div>
+      <div class="tet" style="--d:2s"><div class="cluster"><i class="su b"></i><i class="su b"></i><i class="su b"></i><i class="su b"></i></div><span class="tl">B<sub>4</sub></span></div>
+    </div>
+    <div class="kinds">
+      <span class="kind h1">гомо</span>
+      <span class="kind h2">гетеро</span>
+      <span class="kind h3">гомо</span>
+    </div>
+    <ul class="legend">
+      <li><i style="background:var(--enz)"></i><span>субъединица типа A</span></li>
+      <li><i style="background:var(--eff)"></i><span>субъединица типа B</span></li>
+    </ul>
+  </div>
+
+  <p class="text"><b>Изоферменты</b> — молекулярные формы одного фермента, которые катализируют одну и ту же реакцию, но отличаются структурой и физико-химическими свойствами. Из-за этого они могут иметь разное тканевое распределение, кинетические свойства, устойчивость и регуляцию.</p>
+  <p class="text"><b>Гомомультимеры</b> собраны из одинаковых субъединиц, <b>гетеромультимеры</b> — из разных. Изоферменты могут различаться по изоэлектрической точке (pI), молекулярной массе, электрическому заряду и сродству к субстратам или регуляторам.</p>
+  <div class="stage">
+    <p class="text"><b>Зачем организму несколько форм одного фермента?</b> Разные ткани работают в разных условиях и выполняют разные задачи. Поэтому одна и та же химическая реакция может требовать разных вариантов фермента. Такое распределение повышает точность регуляции обмена веществ.</p>
+    <p class="text"><b>Почему это важно для диагностики?</b> Если определённая форма фермента преимущественно связана с конкретной тканью, изменение её активности или концентрации в крови может дать врачу дополнительную информацию о повреждении этой ткани. На практике ферменты обычно оценивают <b>вместе с симптомами, другими анализами и клинической картиной</b>, а не изолированно.</p>
+  </div>
+
+  <p class="mini">Где используют: диагностика по крови</p>
+  <div class="stage">
+    <svg class="svg diag" viewBox="0 0 400 258" role="img" aria-label="Схематическая демонстрация тканевого происхождения ферментных маркеров. В реальной диагностике один фермент сам по себе не устанавливает диагноз.">
+      <g class="orgg l">
+        <rect class="org orgL" x="8" y="14" width="182" height="68" rx="32"/>
+        <text class="oname" x="99" y="43">Ткани</text>
+        <text class="otag" x="99" y="64">разные изоформы</text>
+      </g>
+      <g class="orgg p">
+        <rect class="org orgP" x="210" y="14" width="182" height="68" rx="32"/>
+        <text class="oname" x="301" y="43">LDH</text>
+        <text class="otag" x="301" y="64">LDH-1 … LDH-5</text>
+      </g>
+
+      <rect class="vessel" x="6" y="118" width="388" height="60" rx="30"/>
+      <line class="flow" x1="30" y1="148" x2="372" y2="148"/>
+
+      <circle class="pt pl" r="5" style="--x:70px;--dl:0s"/>
+      <circle class="pt pl" r="5" style="--x:140px;--dl:3.2s"/>
+      <circle class="pt pp" r="5" style="--x:236px;--dl:0s"/>
+      <circle class="pt pp" r="5" style="--x:262px;--dl:.7s"/>
+      <circle class="pt pp" r="5" style="--x:288px;--dl:1.4s"/>
+      <circle class="pt pp" r="5" style="--x:314px;--dl:2.1s"/>
+      <circle class="pt pp" r="5" style="--x:340px;--dl:2.8s"/>
+      <circle class="pt pp" r="5" style="--x:366px;--dl:3.5s"/>
+
+      <text class="gl" x="8" y="214">изоформы LDH в крови</text>
+      <rect class="track" x="8" y="224" width="268" height="14" rx="7"/>
+      <rect class="gfill" x="8" y="224" width="268" height="14" rx="7"/>
+      <text class="verdict" x="290" y="236">паттерн изоформ</text>
+    </svg>
+  </div>
+  <p class="text">По изменению отдельных изоформ в крови можно получить дополнительную информацию о происхождении повреждения ткани. <b>Классический пример — лактатдегидрогеназа (LDH):</b> это тетрамерный фермент, образованный субъединицами H и M; комбинации дают пять основных изоформ LDH-1–LDH-5 с разным тканевым распределением. В современной диагностике LDH-изоформы рассматривают вместе с общей LDH, другими анализами и клиническими данными.</p>
+  <div class="stage">
+    <p class="text"><b>Запомнить для защиты:</b> изоферменты полезны как маркеры потому, что разные ткани могут содержать разные молекулярные формы одного фермента. Если клетки повреждаются, внутриклеточные ферменты могут попадать в кровь, и их изменение становится лабораторным сигналом.</p>
+  <div class="stage"><p class="text"><b>Пример LDH:</b> LDH состоит из четырёх субъединиц двух типов — H и M. Возможны комбинации H₄, H₃M, H₂M₂, HM₃ и M₄, соответствующие LDH-1–LDH-5. Разный состав субъединиц изменяет физико-химические свойства и электрофоретическую подвижность изоформ.</p><p class="text"><b>Главная мысль:</b> изоферменты катализируют одну и ту же реакцию, но имеют разные молекулярные формы и тканевое распределение. Поэтому их можно использовать как дополнительный инструмент для оценки источника повреждения.</p></div>
+  </div>
+
+  <details class="check">
+    <summary>Проверь себя</summary>
+    <ol>
+      <li>Что такое изоферменты? Дай определение.</li>
+      <li>Чем изоферменты отличаются друг от друга, если реакцию катализируют одну и ту же?</li>
+      <li>Какие бывают изоферменты по структуре? Что такое гомомультимер и гетеромультимер?</li>
+      <li>Зачем организму нужны изоферменты?</li>
+      <li>Как изоферменты используют в медицине?</li>
+      <li>Приведи примеры изоферментов и органов, с которыми они связаны.</li>
+      <li>Если в крови повышена кислая фосфатаза, о каком органе может идти речь?</li>
+    </ol>
+  </details>
+</section>
+
+<section class="topic" id="accuracy">
+  <p class="eyebrow">Точность формулировок</p>
+  <h2>Что важно не сказать неправильно</h2>
+  <div class="stage">
+    <p class="text"><b>История:</b> термин «enzyme/фермент» связывают с Вильгельмом Кюне (1878); Бухнер в 1897 году доказал возможность бесклеточного брожения; Самнер кристаллизовал уреазу в 1926 году; Нобелевская премия за эти исследования была присуждена в 1946 году Самнеру, Нортропу и Стэнли.</p>
+    <p class="text"><b>Аллостерия:</b> регуляторный сайт отличается от активного; связывание эффектора изменяет состояние/конформацию белка и тем самым активность. Не следует утверждать, что любой аллостерический ингибитор просто «закрывает» активный центр.</p>
+    <p class="text"><b>Km:</b> точное определение — концентрация субстрата, при которой начальная скорость равна Vmax/2 в рамках модели Михаэлиса–Ментен. Низкая Km часто интерпретируется как более высокое кажущееся сродство, но Km не тождественна константе диссоциации во всех механизмах.</p>
+    <p class="text"><b>Изоферменты:</b> это разные молекулярные формы фермента, катализирующие одну и ту же реакцию. Классический учебный пример — пять изоформ LDH, образованных четырьмя субъединицами H/M.</p>
+  </div>
+</section>
+</main>
+
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body></html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Значение русского языка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1430; --navy2:#162052; --paper:#F1F4FB; --mist:#AAB5D8;
+  --blue:#5B7BFF; --blue2:#3550E6; --sky:#8FA5FF; --red:#E8445D;
+  --line:rgba(241,244,251,.18);
+  --display:'Unbounded','Arial Black','Segoe UI',sans-serif;
+  --serif:'PT Serif',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--navy);color:var(--paper);font-family:var(--serif);overflow:hidden;hyphens:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+
+/* ---------- каркас ---------- */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(72px,10vh,110px) clamp(22px,7vw,110px) clamp(36px,6vh,70px);
+  opacity:0;visibility:hidden;overflow-y:auto;
+  transition:opacity .55s ease,visibility 0s linear .55s;
+}
+.slide.active{opacity:1;visibility:visible;transition-delay:0s}
+
+.progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:20}
+.progress i{display:block;height:100%;transform-origin:left;transform:scaleX(.111);
+  background:linear-gradient(90deg,var(--paper),var(--blue),var(--red));transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+
+.hud{position:fixed;top:18px;left:clamp(22px,4vw,48px);right:clamp(22px,4vw,48px);z-index:15;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.cnt{font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--mist);letter-spacing:.04em}
+.hud nav{display:flex;gap:8px;pointer-events:auto}
+.hud button{width:40px;height:40px;display:grid;place-items:center;cursor:pointer;
+  background:rgba(13,20,48,.7);border:1px solid var(--line);transition:border-color .2s,background .2s}
+.hud button:hover{border-color:var(--sky);background:var(--navy2)}
+.hud svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- типографика ---------- */
+.big{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,8.4vw,7.2rem);line-height:1;letter-spacing:-.02em}
+.slide h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.6vw,3.1rem);line-height:1.1;
+  letter-spacing:-.01em;margin-bottom:clamp(1.2rem,4vh,2.4rem)}
+.lead{font-size:clamp(1.05rem,1.8vw,1.5rem);line-height:1.55;color:var(--mist);max-width:30em;margin-top:1.4rem}
+.hint{font-size:.95rem;color:var(--mist);margin-top:1.2rem}
+.t{display:block;overflow:hidden;padding-bottom:.14em}
+.t>span{display:block;transform:translateY(110%)}
+.a{opacity:0}
+
+/* ---------- анимации ---------- */
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes rowin{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes drawY{to{transform:scaleY(1)}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes word{from{opacity:0;filter:blur(10px);transform:translateY(.35em)}to{opacity:1;filter:none;transform:none}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes lit{0%{color:rgba(241,244,251,.1)}35%{color:var(--blue)}100%{color:rgba(241,244,251,.1)}}
+@keyframes litr{0%{color:rgba(241,244,251,.1)}35%{color:var(--red)}100%{color:rgba(241,244,251,.1)}}
+
+.slide.active .t>span{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*1s + .1s)}
+.slide.active .a{animation:fade .8s ease forwards;animation-delay:calc(var(--d,0)*1s + .3s)}
+
+/* уходящий слайд сохраняет итоговый вид, пока гаснет */
+.slide.leaving .t>span{animation:none;transform:none}
+.slide.leaving .a,.slide.leaving .rows li,.slide.leaving .ev,.slide.leaving .w{animation:none;opacity:1;transform:none;filter:none}
+.slide.leaving .ev::before{animation:none;transform:scale(1)}
+.slide.leaving .tl-line{animation:none;transform:none}
+.slide.leaving .alphabet span{animation:none}
+
+/* ---------- 1 и 9: алфавит ---------- */
+.alphabet{margin-top:auto;padding-top:2rem;display:grid;grid-template-columns:repeat(11,1fr);row-gap:.1em;
+  font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,5.4vw,5rem);line-height:1.1;user-select:none}
+.alphabet span{text-align:center;color:rgba(241,244,251,.1);transition:color .25s}
+.alphabet span:hover{color:var(--red)}
+.slide.active .alphabet span{animation:lit 1.3s ease backwards;animation-delay:calc(var(--i)*.07s + .7s)}
+.slide.active.s-end .alphabet span{animation-name:litr}
+@media(max-width:620px){
+  .alphabet{grid-template-columns:repeat(6,1fr);font-size:9vw}
+}
+
+/* ---------- 2: цифры ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(1.5rem,5vw,5rem)}
+.stat{border-top:1px solid var(--line);padding:1.1rem 0 1.6rem}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.05}
+.stat b small{font-size:.36em;font-weight:600;margin-left:.35em;color:var(--sky)}
+.stat p{color:var(--mist);margin-top:.5rem;font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.5;max-width:26em}
+@media(max-width:620px){.stats{grid-template-columns:1fr}}
+
+/* ---------- 3: статус ---------- */
+.rows{list-style:none;max-width:62rem}
+.rows li{display:grid;grid-template-columns:minmax(120px,11rem) 1fr;gap:1rem;align-items:baseline;
+  padding:.95rem 0;border-top:1px solid var(--line);opacity:0}
+.slide.active .rows li{animation:rowin .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.12s)}
+.rows strong{font-family:var(--display);font-weight:600;font-size:clamp(1rem,1.7vw,1.4rem)}
+.rows span{color:var(--mist);font-size:clamp(.95rem,1.35vw,1.2rem);line-height:1.45}
+.note{margin-top:1.4rem;font-style:italic;color:var(--sky);font-size:clamp(1rem,1.5vw,1.25rem)}
+@media(max-width:620px){.rows li{grid-template-columns:1fr;gap:.2rem}}
+
+/* ---------- 4: функции (карточки) ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{perspective:900px;background:none;border:0;cursor:pointer;height:clamp(200px,32vh,280px);text-align:left}
+.inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:16px 14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.front{background:var(--navy2)}
+.front i{font-style:normal;font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,4.4vw,3.8rem);line-height:1;color:var(--blue)}
+.front b{font-size:1.05rem;line-height:1.25;overflow-wrap:anywhere}
+.back{transform:rotateY(180deg);background:var(--blue2);border-color:var(--blue2);justify-content:center;
+  font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.5;color:#fff}
+.card:hover .front{border-color:var(--sky)}
+
+/* ---------- 5: таймлайн ---------- */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;
+  margin-top:clamp(1.5rem,5vh,3rem);padding-top:2rem}
+.tl-line{position:absolute;top:.45rem;left:0;right:0;height:2px;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--paper),var(--blue),var(--red))}
+.slide.active .tl-line{animation:draw 1.8s .4s cubic-bezier(.6,.1,.2,1) forwards}
+.ev{position:relative;opacity:0}
+.ev::before{content:"";position:absolute;top:-2rem;left:0;width:.9rem;height:.9rem;border-radius:50%;
+  background:var(--navy);border:2px solid var(--paper);transform:scale(0)}
+.slide.active .ev{animation:fade .7s ease forwards;animation-delay:calc(.5s + var(--i)*.32s)}
+.slide.active .ev::before{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.5s + var(--i)*.32s)}
+.ev time{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1.7vw,1.5rem);color:var(--sky);margin-bottom:.45rem}
+.ev p{font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.5;color:var(--paper)}
+@media(max-width:820px){
+  .tl{grid-template-columns:1fr;padding-top:0;padding-left:1.7rem;gap:1.5rem}
+  .tl-line{top:0;bottom:0;left:.4rem;right:auto;width:2px;height:auto;transform-origin:top;transform:scaleY(0)}
+  .slide.active .tl-line{animation-name:drawY}
+  .ev::before{top:.35rem;left:-1.7rem}
+}
+
+/* ---------- 6: цитата ---------- */
+.quote{font-size:clamp(1.35rem,3.1vw,2.7rem);line-height:1.4;font-style:italic;max-width:26em}
+.quote .w{display:inline-block;opacity:0;margin-right:.26em}
+.slide.active .quote .w{animation:word .7s ease forwards;animation-delay:calc(.3s + var(--i)*.09s)}
+.quote .hl{color:var(--sky)}
+.cite{margin-top:2rem;color:var(--mist);font-size:clamp(1rem,1.4vw,1.2rem)}
+
+/* ---------- 7: право ---------- */
+.law{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.principles{list-style:none}
+.principles li{border-top:1px solid var(--line);padding:1rem 0}
+.principles strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1rem,1.6vw,1.3rem);margin-bottom:.25rem}
+.principles span{color:var(--mist);font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.5}
+.demo{background:var(--navy2);border:1px solid var(--line);padding:clamp(1.2rem,3vw,2.2rem)}
+.phrase{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,2.1vw,1.9rem);line-height:1.35}
+.slot{display:inline-block;width:.55em;text-align:left;color:var(--red);font-weight:800}
+.slot::after{content:",";display:inline-block;opacity:0;transform:translateY(-.7em) scale(1.8);
+  transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.slot.on::after{opacity:1;transform:none}
+.verdict{margin:1.2rem 0 1.5rem;font-size:1.2rem;min-height:1.6em}
+.verdict b.no{color:var(--red)}
+.verdict b.yes{color:var(--sky)}
+.demo small{display:block;margin-top:1rem;color:var(--mist);font-size:.95rem}
+.btn{font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--navy);background:var(--paper);
+  border:0;padding:.9rem 1.3rem;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--sky)}
+.btn:active{transform:scale(.97)}
+@media(max-width:820px){.law{grid-template-columns:1fr}}
+
+/* ---------- 8: слова ---------- */
+.words{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.word{position:relative;width:100%;height:68px;cursor:pointer;background:var(--navy2);border:1px solid var(--line);
+  border-radius:999px;transition:background .3s,border-color .3s}
+.slide.active .word{animation:bob var(--t,3s) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.7s)}
+.word span{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s}
+.word .ru{font-family:var(--display);font-weight:600;font-size:1rem}
+.word .lat{opacity:0;font-style:italic;font-size:1.25rem;color:#fff}
+.word:hover,.word.on{background:var(--blue2);border-color:var(--blue2)}
+.word:hover .ru,.word.on .ru{opacity:0}
+.word:hover .lat,.word.on .lat{opacity:1}
+
+/* ---------- 9: финал ---------- */
+.end-list{list-style:none;max-width:44rem;margin-top:.4rem}
+.end-list li{border-left:3px solid var(--blue);padding:.2rem 0 .2rem 1rem;margin-bottom:.8rem;
+  font-size:clamp(1rem,1.7vw,1.4rem);line-height:1.45}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;
+    animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><i id="bar"></i></div>
+<header class="hud">
+  <span class="cnt" id="cnt">1 / 9</span>
+  <nav>
+    <button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 1. Титул -->
+  <section class="slide s-title active">
+    <h1 class="big">
+      <span class="t"><span style="--d:.1">Значение</span></span>
+      <span class="t"><span style="--d:.25">русского</span></span>
+      <span class="t"><span style="--d:.4">языка</span></span>
+    </h1>
+    <p class="lead a" style="--d:.8">Язык, на котором мы думаем, учимся, спорим и пишем законы.</p>
+    <p class="hint a" style="--d:1">Листайте стрелками, пробелом или свайпом</p>
+    <div class="alphabet" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. Цифры -->
+  <section class="slide">
+    <h2 class="t"><span>Русский язык в мире</span></h2>
+    <div class="stats">
+      <div class="stat a" style="--d:.3">
+        <b data-count="250" data-plus data-unit="млн">250+<small>млн</small></b>
+        <p>человек в мире говорят по-русски, включая тех, для кого он не родной.</p>
+      </div>
+      <div class="stat a" style="--d:.45">
+        <b data-count="6">6</b>
+        <p>официальных языков ООН. Русский — один из них.</p>
+      </div>
+      <div class="stat a" style="--d:.6">
+        <b data-count="33">33</b>
+        <p>буквы в русском алфавите: 10 гласных, 21 согласная и 2 знака.</p>
+      </div>
+      <div class="stat a" style="--d:.75">
+        <b data-count="200000">200 000</b>
+        <p>примерно столько слов описано в «Толковом словаре» В. И. Даля.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Статус -->
+  <section class="slide">
+    <h2 class="t"><span>Статус языка</span></h2>
+    <ul class="rows">
+      <li style="--i:0"><strong>Россия</strong><span>государственный язык на всей территории (Конституция РФ, ст. 68)</span></li>
+      <li style="--i:1"><strong>Беларусь</strong><span>государственный язык наряду с белорусским</span></li>
+      <li style="--i:2"><strong>Кыргызстан</strong><span>официальный язык (Конституция Кыргызской Республики)</span></li>
+      <li style="--i:3"><strong>Казахстан</strong><span>используется наравне с казахским в государственных организациях</span></li>
+      <li style="--i:4"><strong>ООН</strong><span>один из шести официальных и рабочих языков организации</span></li>
+    </ul>
+    <p class="note a" style="--d:1.1">Русский — язык межнационального общения на пространстве СНГ.</p>
+  </section>
+
+  <!-- 4. Функции -->
+  <section class="slide">
+    <h2 class="t"><span>Функции языка</span></h2>
+    <div class="cards">
+      <button class="card a" style="--d:.3"><span class="inner">
+        <span class="face front"><i>К</i><b>Коммуникативная</b></span>
+        <span class="face back">Главное средство общения: люди обмениваются мыслями, сведениями и договариваются.</span></span></button>
+      <button class="card a" style="--d:.42"><span class="inner">
+        <span class="face front"><i>П</i><b>Познавательная</b></span>
+        <span class="face back">Язык помогает мыслить, постигать мир и закреплять знания в понятиях.</span></span></button>
+      <button class="card a" style="--d:.54"><span class="inner">
+        <span class="face front"><i>Н</i><b>Накопительная</b></span>
+        <span class="face back">Язык хранит опыт, историю и культуру народа и передаёт их следующим поколениям.</span></span></button>
+      <button class="card a" style="--d:.66"><span class="inner">
+        <span class="face front"><i>Э</i><b>Эмоциональная</b></span>
+        <span class="face back">Через слова, интонацию и образы мы выражаем чувства и отношение к миру.</span></span></button>
+      <button class="card a" style="--d:.78"><span class="inner">
+        <span class="face front"><i>В</i><b>Волюнтативная</b></span>
+        <span class="face back">Слово побуждает к действию: просьба, приказ, убеждение, призыв.</span></span></button>
+    </div>
+    <p class="hint a" style="--d:1.1">Нажмите на карточку, чтобы перевернуть её</p>
+  </section>
+
+  <!-- 5. Наука и культура -->
+  <section class="slide">
+    <h2 class="t"><span>Язык науки и культуры</span></h2>
+    <div class="tl">
+      <div class="tl-line"></div>
+      <div class="ev" style="--i:0"><time>1755</time><p>М. В. Ломоносов издаёт «Российскую грамматику».</p></div>
+      <div class="ev" style="--i:1"><time>1830-е</time><p>А. С. Пушкин формирует современный литературный язык.</p></div>
+      <div class="ev" style="--i:2"><time>1863–1866</time><p>В. И. Даль выпускает «Толковый словарь живого великорусского языка».</p></div>
+      <div class="ev" style="--i:3"><time>1869</time><p>Д. И. Менделеев формулирует периодический закон.</p></div>
+      <div class="ev" style="--i:4"><time>1961</time><p>Первый полёт человека в космос. «Поехали!» — слово Гагарина.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Цитата -->
+  <section class="slide">
+    <p class="quote" id="quote" data-hl="великий,">Во дни сомнений, во дни тягостных раздумий о судьбах моей родины, — ты один мне поддержка и опора, о великий, могучий, правдивый и свободный русский язык!</p>
+    <p class="cite a" id="cite">И. С. Тургенев, «Русский язык», 1882</p>
+  </section>
+
+  <!-- 7. Язык и право -->
+  <section class="slide">
+    <h2 class="t"><span>Язык и право</span></h2>
+    <div class="law">
+      <ul class="principles">
+        <li class="a" style="--d:.3"><strong>Точность</strong><span>Каждое слово в законе имеет значение.</span></li>
+        <li class="a" style="--d:.45"><strong>Однозначность</strong><span>Норма должна допускать одно толкование.</span></li>
+        <li class="a" style="--d:.6"><strong>Понятность</strong><span>Закон пишется для людей, а не только для юристов.</span></li>
+      </ul>
+      <div class="demo a" style="--d:.7">
+        <p class="phrase">Казнить<span class="slot"></span>нельзя<span class="slot"></span>помиловать</p>
+        <p class="verdict" id="verdict"></p>
+        <button class="btn" id="comma">Переставить запятую</button>
+        <small>Одна запятая меняет смысл приговора.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Слова -->
+  <section class="slide">
+    <h2 class="t"><span>Русские слова в мире</span></h2>
+    <ul class="words">
+      <li class="a" style="--d:.3"><button class="word" style="--i:0;--t:3.1s"><span class="ru">спутник</span><span class="lat">sputnik</span></button></li>
+      <li class="a" style="--d:.4"><button class="word" style="--i:1;--t:3.6s"><span class="ru">степь</span><span class="lat">steppe</span></button></li>
+      <li class="a" style="--d:.5"><button class="word" style="--i:2;--t:2.9s"><span class="ru">тундра</span><span class="lat">tundra</span></button></li>
+      <li class="a" style="--d:.6"><button class="word" style="--i:3;--t:3.4s"><span class="ru">мамонт</span><span class="lat">mammoth</span></button></li>
+      <li class="a" style="--d:.7"><button class="word" style="--i:4;--t:3.8s"><span class="ru">перестройка</span><span class="lat">perestroika</span></button></li>
+      <li class="a" style="--d:.8"><button class="word" style="--i:5;--t:3s"><span class="ru">самовар</span><span class="lat">samovar</span></button></li>
+      <li class="a" style="--d:.9"><button class="word" style="--i:6;--t:3.5s"><span class="ru">водка</span><span class="lat">vodka</span></button></li>
+      <li class="a" style="--d:1"><button class="word" style="--i:7;--t:3.2s"><span class="ru">матрёшка</span><span class="lat">matryoshka</span></button></li>
+    </ul>
+    <p class="hint a" style="--d:1.3">Нажмите на слово, чтобы увидеть, как оно звучит в других языках</p>
+  </section>
+
+  <!-- 9. Финал -->
+  <section class="slide s-end">
+    <h2 class="big t" style="font-size:clamp(2rem,6.4vw,5.6rem);margin-bottom:1.2rem"><span>Спасибо за внимание!</span></h2>
+    <ul class="end-list">
+      <li class="a" style="--d:.5">Русский язык объединяет народы и поколения.</li>
+      <li class="a" style="--d:.65">Он лежит в основе науки, образования и права.</li>
+      <li class="a" style="--d:.8">Беречь его — значит говорить и писать грамотно.</li>
+    </ul>
+    <div class="alphabet" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.getElementById('bar'), cnt = document.getElementById('cnt');
+  let i = 0;
+
+  /* алфавит (33 буквы) для титула и финала */
+  const letters = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+  document.querySelectorAll('.alphabet').forEach(el => {
+    el.innerHTML = [...letters].map((c, k) => `<span style="--i:${k}">${c}</span>`).join('');
+  });
+
+  /* цитата по словам */
+  const q = document.getElementById('quote'), cite = document.getElementById('cite');
+  const words = q.textContent.trim().split(/\s+/);
+  const hlFrom = words.indexOf(q.dataset.hl);
+  q.innerHTML = words.map((w, k) =>
+    `<span class="w${k >= hlFrom ? ' hl' : ''}" style="--i:${k}">${w}</span>`).join(' ');
+  cite.style.setProperty('--d', (0.3 + words.length * 0.09 + 0.4).toFixed(2));
+
+  /* карточки и слова */
+  document.querySelectorAll('.card').forEach(c =>
+    c.addEventListener('click', () => c.classList.toggle('flip')));
+  document.querySelectorAll('.word').forEach(w =>
+    w.addEventListener('click', () => w.classList.toggle('on')));
+
+  /* запятая в приговоре */
+  const slots = [...document.querySelectorAll('.slot')], verdict = document.getElementById('verdict');
+  let comma = 0;
+  function setComma(n) {
+    comma = n;
+    slots.forEach((s, k) => s.classList.toggle('on', k === n));
+    verdict.innerHTML = n === 0
+      ? 'Приговор: <b class="no">казнить.</b>'
+      : 'Приговор: <b class="yes">помиловать.</b>';
+  }
+  document.getElementById('comma').addEventListener('click', () => setComma(1 - comma));
+  setComma(0);
+
+  /* счётчики */
+  function enter(s) {
+    s.querySelectorAll('.card.flip').forEach(c => c.classList.remove('flip'));
+    s.querySelectorAll('.word.on').forEach(w => w.classList.remove('on'));
+    if (s.querySelector('#comma')) setComma(0);
+    s.querySelectorAll('[data-count]').forEach(el => {
+      const end = +el.dataset.count, plus = el.hasAttribute('data-plus'), unit = el.dataset.unit;
+      const fmt = v => Math.round(v).toLocaleString('ru-RU') + (plus ? '+' : '') + (unit ? `<small>${unit}</small>` : '');
+      cancelAnimationFrame(el._r);
+      if (reduce) { el.innerHTML = fmt(end); return; }
+      el.innerHTML = fmt(0);
+      const t0 = performance.now() + 450, dur = 1700;
+      const tick = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        el.innerHTML = fmt(end * (1 - Math.pow(1 - p, 4)));
+        if (p < 1) el._r = requestAnimationFrame(tick);
+      };
+      el._r = requestAnimationFrame(tick);
+    });
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === i) return;
+    const old = slides[i];
+    old.classList.add('leaving');
+    old.classList.remove('active');
+    setTimeout(() => old.classList.remove('leaving'), 650);
+    i = n;
+    slides[i].classList.add('active');
+    slides[i].scrollTop = 0;
+    bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
+    cnt.textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+    enter(slides[i]);
+  }
+
+  /* старт с #N в адресе */
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start > 1 && start <= slides.length) {
+    slides[0].classList.remove('active');
+    i = start - 1;
+    slides[i].classList.add('active');
+    bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
+    cnt.textContent = `${i + 1} / ${slides.length}`;
+    enter(slides[i]);
+  } else {
+    bar.style.transform = `scaleX(${1 / slides.length})`;
+  }
+
+  /* управление */
+  document.getElementById('next').onclick = () => go(i + 1);
+  document.getElementById('prev').onclick = () => go(i - 1);
+  const toggleFs = () => document.fullscreenElement
+    ? document.exitFullscreen()
+    : document.documentElement.requestFullscreen?.();
+  document.getElementById('fs').onclick = toggleFs;
+
+  addEventListener('keydown', e => {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'а') toggleFs();
+  });
+
+  let sx = 0, sy = 0;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

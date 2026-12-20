@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADIDAS — SWOT Analysis</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --ink: #171426;
+    --plum: #302344;
+    --cream: #F5F0E8;
+    --coral: #FF735C;
+    --mint: #A7E8D2;
+    --lav: #B7A5F5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: Manrope, sans-serif;
+    overflow: hidden;
+}
+
+.deck {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    padding: 8vh 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(50px);
+    transition: .7s cubic-bezier(.2,.8,.2,1);
+    overflow: hidden;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+.ink { background: var(--ink); }
+.plum { background: var(--plum); }
+.light { background: var(--cream); color: var(--ink); }
+.coral { background: var(--coral); color: var(--ink); }
+
+h1, h2 {
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 110px);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(28px, 4.5vw, 70px);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: .8;
+}
+
+.accent { color: var(--coral); }
+.light .accent { color: var(--coral); }
+
+.eyebrow {
+    color: var(--coral);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.header {
+    position: absolute;
+    top: 25px;
+    left: 8vw;
+    right: 8vw;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    left: 8vw;
+    font-size: 10px;
+    opacity: .5;
+    letter-spacing: 2px;
+}
+
+.lead {
+    font-size: clamp(16px, 1.8vw, 26px);
+    max-width: 800px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.orbit {
+    width: 320px;
+    height: 320px;
+    border: 1px solid #ffffff35;
+    border-radius: 50%;
+    position: absolute;
+    animation: rotate 25s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    inset: 40px;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: 80px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+}
+
+.shoe {
+    width: 100%;
+    max-width: 400px;
+    z-index: 1;
+    filter: drop-shadow(0 20px 20px #0006);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-10deg); }
+    50% { transform: translateY(-15px) rotate(-7deg); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .8s ease;
+}
+
+.active .reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.active .reveal:nth-child(2) { transition-delay: .1s; }
+.active .reveal:nth-child(3) { transition-delay: .2s; }
+.active .reveal:nth-child(4) { transition-delay: .3s; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.card {
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 16px;
+    padding: 20px;
+    transition: .35s;
+}
+
+.light .card {
+    background: white;
+    border-color: #17142615;
+    box-shadow: 0 10px 30px #17142608;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--coral);
+}
+
+.card p {
+    font-size: 13px;
+}
+
+.tag {
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.light .tag { color: #7059C7; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.stat {
+    border-top: 2px solid var(--coral);
+    padding-top: 15px;
+}
+
+.stat strong {
+    display: block;
+    font: 700 clamp(24px, 3.5vw, 42px) "Space Grotesk";
+}
+
+.stat span {
+    font-size: 11px;
+    opacity: .6;
+}
+
+.swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.swot {
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 170px;
+    color: #171426;
+    transition: .4s;
+}
+
+.swot:hover {
+    transform: scale(1.02);
+}
+
+.swot h3 {
+    font-size: 22px;
+}
+
+.swot p {
+    font-size: 13px;
+}
+
+.s { background: var(--mint); }
+.w { background: var(--lav); }
+.o { background: #FFB69E; }
+.t { background: #F4D978; }
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.phase span {
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.phase h3 {
+    margin-top: 10px;
+}
+
+.bars {
+    max-width: 750px;
+    margin-top: 20px;
+}
+
+.bar-item {
+    margin-bottom: 18px;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.bar {
+    height: 8px;
+    background: #ffffff25;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--mint);
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.active .bar-fill {
+    width: var(--value);
+}
+
+.quote {
+    font: 700 clamp(24px, 4vw, 55px)/1.2 "Space Grotesk";
+    max-width: 1000px;
+}
+
+.navigation {
+    position: fixed;
+    right: 5vw;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.navigation button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffffff50;
+    border-radius: 50%;
+    background: #ffffff12;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.navigation button:hover {
+    background: var(--coral);
+    color: var(--ink);
+}
+
+.counter {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--coral);
+    width: 9%;
+    transition: .4s;
+    z-index: 20;
+}
+
+a {
+    color: #7059C7;
+    font-weight: 800;
+}
+
+/* СТИЛИ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ */
+@media(max-width: 850px) {
+    body {
+        overflow: auto; /* Разрешаем общую прокрутку если нужно */
+    }
+
+    .deck {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .slide {
+        position: relative;
+        inset: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 90px 6vw 80px 6vw;
+        transform: none !important;
+        display: none; /* Скрываем неактивные */
+    }
+
+    .slide.active {
+        display: flex;
+    }
+
+    .header {
+        top: 20px;
+        left: 6vw;
+        right: 6vw;
+    }
+
+    .footer {
+        left: 6vw;
+        bottom: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero-art {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .orbit {
+        width: 220px;
+        height: 220px;
+    }
+
+    .grid, .swot-grid, .timeline, .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .card, .swot {
+        padding: 16px;
+        min-height: auto;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+        font-size: 38px;
+    }
+
+    h2 {
+        letter-spacing: -1px;
+        font-size: 28px;
+    }
+
+    .lead {
+        font-size: 15px;
+    }
+
+    .navigation {
+        right: 6vw;
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="deck">
+
+<!-- 1. ОБЛОЖКА -->
+<section class="slide plum active">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>01 / 11</span>
+    </div>
+
+    <div class="hero">
+        <div>
+            <div class="eyebrow reveal">Программа личностного роста</div>
+
+            <h1 class="reveal">
+                РАСТИ.<br>
+                <span class="accent">ДВИГАТЬСЯ.</span><br>
+                ПОБЕЖДАТЬ.
+            </h1>
+
+            <p class="lead reveal">
+                SWOT-анализ компании adidas и стратегия
+                развития человеческого капитала.
+            </p>
+        </div>
+
+        <div class="hero-art">
+            <div class="orbit"></div>
+
+            <svg class="shoe" viewBox="0 0 520 300">
+                <path d="M35 194 C83 178 111 157 140 108
+                L184 54 C199 37 216 44 225 62
+                L268 131 C293 155 337 160 388 170
+                C442 181 479 207 491 235
+                C499 253 485 269 463 270
+                L71 270 C32 270 16 246 35 194Z"
+                fill="#F5F0E8" stroke="#171426" stroke-width="7"/>
+
+                <path d="M35 218 C135 236 274 231 491 245
+                L489 261 C481 272 471 270 451 270
+                L71 270 C39 270 24 251 35 218Z"
+                fill="#FF735C"/>
+
+                <path d="M173 76 L212 145 M197 65 L235 139
+                M221 78 L255 145"
+                stroke="#302344" stroke-width="10"
+                stroke-linecap="round"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="footer">БИЗНЕС · ЛЮДИ · РАЗВИТИЕ</div>
+</section>
+
+<!-- 2. КОМПАНИЯ -->
+<section class="slide ink">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>02 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">01 / Контекст</div>
+
+    <h2 class="reveal">
+        БОЛЬШЕ, ЧЕМ<br>
+        СПОРТИВНАЯ ОДЕЖДА
+    </h2>
+
+    <p class="lead reveal">
+        adidas — международная компания из Германии,
+        объединяющая спорт, технологии, дизайн и культуру.
+    </p>
+
+    <div class="stats reveal">
+        <div class="stat">
+            <strong>€24,8 млрд</strong>
+            <span>Выручка за 2025 год</span>
+        </div>
+
+        <div class="stat">
+            <strong>64 938</strong>
+            <span>Сотрудников</span>
+        </div>
+
+        <div class="stat">
+            <strong>1949</strong>
+            <span>Год основания</span>
+        </div>
+    </div>
+
+    <div class="footer">КОМПАНИЯ И ЕЁ МАСШТАБ</div>
+</section>
+
+<!-- 3. ЗНАЧЕНИЕ РАЗВИТИЯ -->
+<section class="slide light">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>03 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">02 / Человеческий капитал</div>
+
+    <h2 class="reveal">ПОЧЕМУ РОСТ<br>ВАЖЕН?</h2>
+
+    <div class="grid">
+        <div class="card reveal">
+            <span class="tag">01 · АДАПТИВНОСТЬ</span>
+            <h3>Быстрее реагировать</h3>
+            <p>Освоение технологий и адаптация к изменениям рынка.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">02 · ИННОВАЦИИ</span>
+            <h3>Создавать новое</h3>
+            <p>Развитие компетенций помогает улучшать продукты и сервис.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">03 · МОТИВАЦИЯ</span>
+            <h3>Удерживать таланты</h3>
+            <p>Карьерные перспективы повышают вовлечённость сотрудников.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">04 · РЕЗУЛЬТАТ</span>
+            <h3>Повышать качество</h3>
+            <p>Компетентная команда улучшает клиентский опыт.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 4. ЦЕЛИ -->
+<section class="slide plum">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>04 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">03 / Цели программы</div>
+
+    <h2 class="reveal">РАЗВИТИЕ — ЭТО<br>СИСТЕМА</h2>
+
+    <p class="lead reveal">
+        Сформировать среду, где каждый сотрудник понимает
+        свои сильные стороны и видит следующий карьерный шаг.
+    </p>
+
+    <div class="grid">
+        <div class="card reveal">
+            <h3>01. Осознать</h3>
+            <p>Оценить навыки, интересы и зоны роста.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>02. Поставить цель</h3>
+            <p>Определить измеримый результат развития.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>03. Действовать</h3>
+            <p>Обучаться, практиковаться и получать обратную связь.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>04. Оценить</h3>
+            <p>Проверить прогресс и скорректировать план.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. STRENGTHS -->
+<section class="slide ink">
+    <div class="header">
+        <span>/// adidas / SWOT</span>
+        <span>05 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">04 / Внутренняя среда</div>
+
+    <h2 class="reveal">S — СИЛЬНЫЕ СТОРОНЫ</h2>
+
+    <div class="grid">
+        <div class="card reveal">
+            <span class="tag">01 · БРЕНД</span>
+            <h3>Узнаваемость</h3>
+            <p>Сильная репутация и эмоциональная связь с потребителями.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">02 · МАСШТАБ</span>
+            <h3>Глобальная сеть</h3>
+            <p>Международное присутствие и партнёрства со спортсменами.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">03 · ЭКСПЕРТИЗА</span>
+            <h3>Опыт и технологии</h3>
+            <p>Развитые знания в спортивных технологиях и дизайне.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">04 · ПОРТФЕЛЬ</span>
+            <h3>Разные направления</h3>
+            <p>Сочетание спортивных и повседневных коллекций.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 6. WEAKNESSES -->
+<section class="slide ink">
+    <div class="header">
+        <span>/// adidas / SWOT</span>
+        <span>06 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">05 / Внутренняя среда</div>
+
+    <h2 class="reveal">W — СЛАБЫЕ СТОРОНЫ</h2>
+
+    <div class="grid">
+        <div class="card reveal">
+            <span class="tag">01 · ПРОИЗВОДСТВО</span>
+            <h3>Зависимость от подрядчиков</h3>
+            <p>Значительная часть продукции производится независимыми партнёрами.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">02 · УПРАВЛЕНИЕ</span>
+            <h3>Сложная координация</h3>
+            <p>Международная сеть требует сложных процессов управления.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">03 · СПРОС</span>
+            <h3>Риски прогнозирования</h3>
+            <p>Ошибки оценки трендов могут привести к избытку запасов.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">04 · РЕПУТАЦИЯ</span>
+            <h3>Высокие ожидания</h3>
+            <p>Ошибки крупного бренда становятся особенно заметными.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 7. OPPORTUNITIES / THREATS -->
+<section class="slide plum">
+    <div class="header">
+        <span>/// adidas / SWOT</span>
+        <span>07 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">06 / Внешняя среда</div>
+
+    <h2 class="reveal">O + T — ВОЗМОЖНОСТИ<br>И УГРОЗЫ</h2>
+
+    <div class="swot-grid">
+        <div class="swot o reveal">
+            <h3>O / Возможности</h3>
+            <p>
+                • Рост онлайн-продаж<br>
+                • Персонализация продуктов<br>
+                • Экологичные материалы<br>
+                • Новые рынки и аудитории
+            </p>
+        </div>
+
+        <div class="swot t reveal">
+            <h3>T / Угрозы</h3>
+            <p>
+                • Жёсткая конкуренция<br>
+                • Изменение моды<br>
+                • Логистические риски<br>
+                • Рост производственных затрат
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 8. ПРОГРАММА -->
+<section class="slide light">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>08 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">07 / Практическая программа</div>
+
+    <h2 class="reveal">ПЛАН РОСТА<br>СОТРУДНИКА</h2>
+
+    <p class="lead reveal">
+        Программа на 12 месяцев: обучение, практика и сопровождение.
+    </p>
+
+    <div class="timeline">
+        <div class="card reveal">
+            <span class="tag">МЕСЯЦЫ 1–3</span>
+            <h3>Фундамент</h3>
+            <p>Оценка компетенций, план, постановка целей.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">МЕСЯЦЫ 4–8</span>
+            <h3>Практика</h3>
+            <p>Работа над проектом, наставничество, навыки.</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="tag">МЕСЯЦЫ 9–12</span>
+            <h3>Результат</h3>
+            <p>Оценка прогресса и презентация проекта.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 9. KPI -->
+<section class="slide ink">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>09 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">08 / Измерение результата</div>
+
+    <h2 class="reveal">КАК ПОНЯТЬ,<br>ЧТО ПРОГРАММА РАБОТАЕТ?</h2>
+
+    <div class="bars reveal">
+        <div class="bar-item">
+            <div class="bar-label">
+                <span>Завершение планов развития</span>
+                <b>90%</b>
+            </div>
+            <div class="bar">
+                <div class="bar-fill" style="--value:90%"></div>
+            </div>
+        </div>
+
+        <div class="bar-item">
+            <div class="bar-label">
+                <span>Участие в обучении</span>
+                <b>85%</b>
+            </div>
+            <div class="bar">
+                <div class="bar-fill" style="--value:85%"></div>
+            </div>
+        </div>
+
+        <div class="bar-item">
+            <div class="bar-label">
+                <span>Рост компетенций</span>
+                <b>20%</b>
+            </div>
+            <div class="bar">
+                <div class="bar-fill" style="--value:70%"></div>
+            </div>
+        </div>
+
+        <div class="bar-item">
+            <div class="bar-label">
+                <span>Карьерные переходы</span>
+                <b>15%</b>
+            </div>
+            <div class="bar">
+                <div class="bar-fill" style="--value:55%"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. ЗАКЛЮЧЕНИЕ -->
+<section class="slide coral">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>10 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">09 / Вывод</div>
+
+    <div class="quote reveal">
+        СИЛЬНЫЙ БРЕНД СОЗДАЮТ<br>
+        НЕ ТОЛЬКО ПРОДУКТЫ.<br>
+        <span style="color:white">ЕГО СОЗДАЮТ ЛЮДИ.</span>
+    </div>
+
+    <p class="lead reveal" style="margin-top:20px">
+        Конкурентоспособность adidas зависит от инноваций и способности развивать сотрудников.
+    </p>
+
+    <h3 class="reveal" style="margin-top:25px">СПАСИБО ЗА ВНИМАНИЕ!</h3>
+</section>
+
+<!-- ИСТОЧНИКИ -->
+<section class="slide light">
+    <div class="header">
+        <span>/// adidas</span>
+        <span>11 / 11</span>
+    </div>
+
+    <div class="eyebrow reveal">Дополнение</div>
+
+    <h2 class="reveal">ИСТОЧНИКИ<br>ИНФОРМАЦИИ</h2>
+
+    <div class="grid">
+        <div class="card reveal">
+            <h3>Годовой отчёт adidas</h3>
+            <p>Финансовые показатели, стратегия и риски.</p>
+            <a href="https://report.adidas-group.com/2025/en/" target="_blank">Открыть отчёт ↗</a>
+        </div>
+
+        <div class="card reveal">
+            <h3>Официальный сайт</h3>
+            <p>Информация о компании и её деятельности.</p>
+            <a href="https://www.adidas-group.com/en/about" target="_blank">О компании ↗</a>
+        </div>
+    </div>
+</section>
+
+</div>
+
+<!-- НАВИГАЦИЯ -->
+<div class="navigation">
+    <button onclick="previousSlide()">‹</button>
+    <span class="counter" id="counter">01 / 11</span>
+    <button onclick="nextSlide()">›</button>
+    <button onclick="toggleFullscreen()">⛶</button>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+
+let current = 0;
+
+function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+
+    // Прокрутка окна вверх при смене слайда на мобильном
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    counter.textContent =
+        String(current + 1).padStart(2, '0') +
+        ' / ' +
+        String(slides.length).padStart(2, '0');
+
+    progress.style.width =
+        ((current + 1) / slides.length * 100) + '%';
+}
+
+function nextSlide() {
+    showSlide(current + 1);
+}
+
+function previousSlide() {
+    showSlide(current - 1);
+}
+
+function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+    } else {
+        document.exitFullscreen?.();
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+    if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault();
+        nextSlide();
+    }
+    if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+        previousSlide();
+    }
+    if (event.key === 'Home') showSlide(0);
+    if (event.key === 'End') showSlide(slides.length - 1);
+});
+
+// Свайпы на телефоне
+let touchStart = 0;
+document.addEventListener('touchstart', event => {
+    touchStart = event.changedTouches[0].screenX;
+}, { passive: true });
+
+document.addEventListener('touchend', event => {
+    const difference = event.changedTouches[0].screenX - touchStart;
+    if (Math.abs(difference) > 50) {
+        difference < 0 ? nextSlide() : previousSlide();
+    }
+}, { passive: true });
+
+showSlide(0);
+</script>
+
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

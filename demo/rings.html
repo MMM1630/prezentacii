@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экологические законы: кольца права</title>
+<meta name="claude:search" content="Презентация об экологических законах: международные договоры и законы Кыргызстана. Ствол дерева, где каждое кольцо — один год.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+:root{--ink:#EAF3EA;--mut:#A9BFB0;--dim:#7B9484;--line:#CFE6D4;--amber:#F2B04A;--amber2:#FFD890;--fd:'Literata',Georgia,'Times New Roman',serif;--fu:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;--bar:56px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050E0A;color:var(--ink);font-family:var(--fu);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.deck{position:relative;height:100%;overflow:hidden;background:radial-gradient(95% 85% at 69% 46%,#102E21 0%,#08170F 52%,#040B08 100%)}
+.deck::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,11,8,.92) 0%,rgba(4,11,8,.66) 34%,rgba(4,11,8,0) 60%)}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#rings{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+
+/* slides */
+.slide{position:absolute;inset:0;z-index:3;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto;column-gap:clamp(24px,5vw,80px);align-content:stretch;align-items:center;padding:clamp(14px,3vh,48px) clamp(18px,5.5vw,96px) calc(var(--bar) + 52px);visibility:hidden;opacity:0;transition:opacity .6s ease,visibility 0s linear .6s;overflow-y:auto;scrollbar-width:none;pointer-events:none}
+.slide::-webkit-scrollbar{display:none}
+.slide.active{visibility:visible;opacity:1;transition:opacity .6s ease}
+.slide>*{pointer-events:auto}
+.col{grid-column:1;grid-row:1;min-width:0}
+.panel{grid-column:2;grid-row:1;background:rgba(5,16,11,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(207,230,212,.16);border-radius:14px;padding:clamp(18px,2.2vw,30px)}
+
+/* the year: an outline that fills with amber like sap rising */
+.yr{font-family:var(--fd);font-weight:800;font-size:clamp(54px,min(8vw,12.5vh),136px);line-height:.88;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;color:transparent;-webkit-text-stroke:1.4px rgba(207,230,212,.5);background:linear-gradient(to top,var(--amber) var(--p),transparent var(--p));-webkit-background-clip:text;background-clip:text;transition:--p 2s cubic-bezier(.3,.6,.2,1) .25s;margin-bottom:.16em}
+.yr.sm{font-size:clamp(40px,min(5.4vw,8.5vh),84px)}
+.slide.active .yr{--p:100%}
+h1,h2{font-family:var(--fd);font-weight:700;letter-spacing:-.015em;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(42px,min(6.8vw,12vh),108px);font-weight:800;line-height:1.02}
+h2{font-size:clamp(22px,min(2.7vw,4.6vh),44px)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .16em;margin:-.04em 0 -.16em}
+.w i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--n)*55ms)}
+.slide.active .w i{transform:none}
+.lead{font-family:var(--fd);font-size:clamp(14px,min(1.25vw,2.4vh),19px);line-height:1.55;color:var(--mut);max-width:34em;margin-top:clamp(8px,1.6vh,18px)}
+.lead b{color:var(--ink);font-weight:600}
+.facts{margin-top:clamp(10px,2vh,24px);max-width:37em}
+.facts>div{display:grid;grid-template-columns:7.4em 1fr;gap:16px;padding:clamp(5px,1.05vh,12px) 0;border-top:1px solid rgba(207,230,212,.16);transition:background .25s}
+.facts dt{font-family:var(--fu);font-size:13px;color:var(--amber);line-height:1.55;padding-top:1px}
+.facts dd{font-family:var(--fd);font-size:clamp(13px,min(1.05vw,2.05vh),16.5px);line-height:1.5;color:var(--ink)}
+.facts.rows>div{cursor:default}
+.facts.rows>div:hover,.facts.rows>div:focus-within{background:linear-gradient(90deg,rgba(242,176,74,.1),transparent 80%)}
+.facts.rows>div:hover dt{color:var(--amber2)}
+.facts.tight>div{padding:clamp(5px,1vh,9px) 0}
+.facts.tight dd small{display:block;font-family:var(--fu);font-size:12px;color:var(--dim);margin-top:2px}
+.src{grid-column:1/-1;grid-row:2;margin-top:clamp(8px,1.6vh,16px);max-width:min(680px,62vw);font-size:11.5px;line-height:1.5;color:var(--dim)}
+.src a{text-decoration:underline;text-decoration-color:rgba(207,230,212,.3);text-underline-offset:2px}
+
+/* title */
+.cta{margin-top:clamp(18px,3.4vh,34px);display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border:1.5px solid var(--amber);border-radius:999px;color:var(--amber2);font-weight:500;font-size:16px;transition:background .25s,color .25s,gap .25s}
+.cta:hover{background:var(--amber);color:#1a1205;gap:18px}
+.hint{margin-top:18px;font-size:12.5px;line-height:1.55;color:var(--dim);max-width:30em}
+
+/* sources */
+.panel.srcs{max-height:calc(100vh - 210px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(207,230,212,.3) transparent}
+.panel.srcs ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.panel.srcs li{padding:6px 0;border-top:1px solid rgba(207,230,212,.14);font-size:12.5px;line-height:1.45;color:var(--mut)}
+.panel.srcs li b{display:block;color:var(--amber);font-weight:500;font-size:12px;margin-bottom:2px}
+.panel.srcs a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(242,176,74,.5);text-underline-offset:2px}
+.panel.srcs a:hover{color:var(--amber2)}
+.take{margin-top:clamp(14px,2.6vh,26px);list-style:none;max-width:34em}
+.take li{font-family:var(--fd);font-size:clamp(14.5px,1.2vw,18px);line-height:1.5;padding:10px 0 10px 18px;border-top:1px solid rgba(207,230,212,.16);position:relative}
+.take li::before{content:"";position:absolute;left:0;top:1.05em;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+
+/* time rail + controls */
+.rail{position:absolute;z-index:6;left:clamp(18px,5.5vw,96px);bottom:30px;width:min(760px,56vw);height:30px}
+.rail .base{position:absolute;left:0;right:0;top:11px;height:1px;background:rgba(207,230,212,.25)}
+.rail .fill{position:absolute;left:0;top:10px;height:3px;border-radius:2px;background:var(--amber);width:0;transition:width .9s cubic-bezier(.3,.6,.2,1);box-shadow:0 0 10px rgba(242,176,74,.6)}
+.rail .tick{position:absolute;top:18px;transform:translateX(-50%);font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}
+.rail .tick::before{content:"";position:absolute;left:50%;top:-8px;height:4px;width:1px;background:rgba(207,230,212,.35)}
+.mk{position:absolute;top:6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;border:1.5px solid rgba(207,230,212,.7);background:#08170F;padding:0;transition:transform .2s,background .3s,border-color .3s}
+.mk::after{content:attr(data-t);position:absolute;bottom:20px;left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;padding:5px 9px;border-radius:6px;background:rgba(5,16,11,.95);border:1px solid rgba(207,230,212,.2);font-size:12px;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.mk:hover::after,.mk:focus-visible::after{opacity:1;transform:translateX(-50%)}
+.mk:hover{transform:scale(1.35)}
+.mk.el::after{left:-6px;transform:translateY(4px)}
+.mk.er::after{left:auto;right:-6px;transform:translateY(4px)}
+.mk.el:hover::after,.mk.el:focus-visible::after,.mk.er:hover::after,.mk.er:focus-visible::after{transform:none}
+.mk.seen{background:rgba(207,230,212,.85);border-color:transparent}
+.mk.cur{background:var(--amber);border-color:var(--amber2);transform:scale(1.5);box-shadow:0 0 0 4px rgba(242,176,74,.22)}
+.mk.ex{border-radius:2px}
+.ctl{position:absolute;z-index:6;right:clamp(18px,3vw,48px);bottom:20px;display:flex;align-items:center;gap:10px}
+.ctl button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(207,230,212,.3);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ctl button:hover{background:rgba(242,176,74,.15);border-color:var(--amber)}
+.ctl svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pos{font-size:13px;color:var(--mut);min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+
+.facts.wide>div{grid-template-columns:12.5em 1fr}
+.facts.laws>div{grid-template-columns:9.4em 1fr}
+.facts.laws dt{font-variant-numeric:tabular-nums}
+.lg{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin:0 5px 0 12px}
+.lg:first-child{margin-left:0}
+.lg-w{border:1.5px solid rgba(207,230,212,.85)}
+.lg-k{background:var(--amber)}
+.panel h3{font-family:var(--fd);font-size:clamp(17px,1.5vw,22px);font-weight:700;margin-bottom:6px}
+.panel .facts{margin-top:0}
+.panel h3~h3{margin-top:20px}
+.panel .note{margin-top:12px;font-size:11.5px;line-height:1.5;color:var(--dim)}
+@media (max-height:700px) and (min-width:901px){
+  .slide{padding-top:12px;padding-bottom:calc(var(--bar) + 44px)}
+  .yr{font-size:clamp(40px,min(6.4vw,10vh),100px)}
+  .yr.sm{font-size:clamp(34px,6.6vh,64px)}
+  h2{font-size:clamp(20px,min(2.4vw,4.2vh),32px)}
+  .lead{font-size:13.5px;line-height:1.5;margin-top:6px}
+  .facts{margin-top:8px}
+  .facts>div{padding:4px 0}
+  .facts dd{font-size:12.8px;line-height:1.42}
+  .facts dt{font-size:12.5px}
+  .src{margin-top:6px;font-size:11px}
+  .panel{padding:16px 22px}
+}
+@media (max-width:900px){
+  .facts.wide>div,.facts.laws>div{grid-template-columns:1fr;gap:2px}
+  .deck::before{background:linear-gradient(180deg,rgba(4,11,8,0) 0%,rgba(4,11,8,.6) 28%,rgba(4,11,8,.94) 46%)}
+  .slide{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;padding-top:42vh;padding-bottom:calc(var(--bar) + 84px)}
+  .col,.panel,.src{grid-column:1;grid-row:auto}
+  .deck::after{content:"";position:absolute;left:0;right:0;bottom:0;height:128px;z-index:5;pointer-events:none;background:linear-gradient(180deg,rgba(5,14,10,0),rgba(5,14,10,.95) 58%)}
+  .panel.srcs ul{grid-template-columns:1fr}
+  .src{max-width:none;margin-top:16px}
+  .rail .tick{display:none}
+  .rail{width:calc(100% - 36px);left:18px;bottom:68px}
+  .ctl{right:18px;left:18px;bottom:12px;justify-content:space-between}
+  .yr{font-size:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  .w i{transform:none;transition:none}
+  .yr{transition:none;--p:100%}
+  .slide,.slide.active{transition:none}
+  .rail .fill{transition:none}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<canvas id="rings" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 0 · начало -->
+<section class="slide active" id="s0" aria-label="Начало">
+  <div class="col">
+    <h1 data-split>Закон растёт кольцами</h1>
+    <p class="lead">Экологическое право: от лондонского смога 1952 года до климатического закона Кыргызстана 2026 года. Каждое кольцо на стволе — один год. Новое кольцо закона появляется там, где мир столкнулся с бедой.</p>
+    <button class="cta" type="button" data-go="1">Отмотать время назад</button>
+    <p class="hint">Листайте стрелками или свайпом. Точки на стволе — события: <span class="lg lg-w"></span>мир, <span class="lg lg-k"></span>Кыргызстан. Нажмите на точку, чтобы перейти к ней.</p>
+  </div>
+</section>
+
+<!-- 1 · 1956 -->
+<section class="slide" id="s1" aria-label="1956">
+  <div class="col">
+    <div class="yr">1956</div>
+    <h2 data-split>Смог 1952 года: закон о чистом воздухе</h2>
+    <p class="lead">5–9 декабря 1952 года над Лондоном стоял угольный смог. Сначала насчитали около 4&nbsp;000 смертей, позднее оценка выросла до <b>12&nbsp;000</b>.</p>
+    <dl class="facts rows">
+      <div><dt>Причина</dt><dd>Антициклон удержал над городом дым угольных печей и заводов.</dd></div>
+      <div><dt>Реакция</dt><dd>Правительство создало комитет сэра Хью Бивера. Он рекомендовал сделать чистый воздух частью топливной политики.</dd></div>
+      <div><dt>Закон</dt><dd>Закон о чистом воздухе 1956 года ограничил сжигание угля в городах и позволил местным советам вводить бездымные зоны.</dd></div>
+      <div><dt>Срок</dt><dd>От трагедии до закона прошло четыре года.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://londonmuseum.org.uk/collections/london-stories/the-great-smog-of-1952" target="_blank" rel="noopener noreferrer">London Museum</a>, <a href="https://blog.nationalarchives.gov.uk/the-great-smog-of-1952/" target="_blank" rel="noopener noreferrer">The National Archives</a>, <a href="https://www.history.com/news/the-killer-fog-that-blanketed-london-60-years-ago" target="_blank" rel="noopener noreferrer">History.com</a></p>
+</section>
+
+<!-- 2 · 1972 -->
+<section class="slide" id="s2" aria-label="1972">
+  <div class="col">
+    <div class="yr">1972</div>
+    <h2 data-split>Стокгольм: среда становится мировой повесткой</h2>
+    <p class="lead">5–16 июня 1972 года в Стокгольме прошла первая всемирная конференция ООН, которая сделала окружающую среду одним из главных вопросов международной политики.</p>
+    <dl class="facts rows">
+      <div><dt>Документы</dt><dd>Декларация из 26 принципов и План действий со 109 рекомендациями.</dd></div>
+      <div><dt>Институт</dt><dd>Создана Программа ООН по окружающей среде — ЮНЕП.</dd></div>
+      <div><dt>Идея</dt><dd>Защищать и улучшать среду для нынешнего и будущих поколений — «императивная цель человечества».</dd></div>
+      <div><dt>Сила</dt><dd>Декларация не договор. Это «мягкое право»: обязывающей силы у неё нет, но принципы потом вошли в договоры.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://www.un.org/ht/node/88967" target="_blank" rel="noopener noreferrer">ООН, конференция в Стокгольме</a>, <a href="https://hrlibrary.umn.edu/instree/humanenvironment.html" target="_blank" rel="noopener noreferrer">текст Декларации</a></p>
+</section>
+
+<!-- 3 · 1987 -->
+<section class="slide" id="s3" aria-label="1987">
+  <div class="col">
+    <div class="yr">1987</div>
+    <h2 data-split>Монреаль: договор, который сработал</h2>
+    <p class="lead">Протокол подписан в сентябре 1987 года. Он регулирует почти 100 искусственных веществ, разрушающих озоновый слой.</p>
+    <dl class="facts rows">
+      <div><dt>Участники</dt><dd>198 сторон: договор ратифицировали все.</dd></div>
+      <div><dt>Результат</dt><dd>Около 99% запрещённых веществ выведено из оборота.</dd></div>
+      <div><dt>Прогноз</dt><dd>Озоновый слой восстановится над Антарктикой около 2066 года, над Арктикой к 2045-му, на остальной планете к 2040-му.</dd></div>
+      <div><dt>Поправка</dt><dd>Кигалийская поправка добавила 18 гидрофторуглеродов — сильных парниковых газов.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://ozone.unep.org/node/4056" target="_blank" rel="noopener noreferrer">Секретариат по озону ЮНЕП</a>, <a href="https://news.un.org/en/story/2023/01/1132277" target="_blank" rel="noopener noreferrer">UN News</a></p>
+</section>
+
+<!-- 4 · 1992 -->
+<section class="slide" id="s4" aria-label="1992">
+  <div class="col">
+    <div class="yr">1992</div>
+    <h2 data-split>Рио: принципы, которые повторяют законы</h2>
+    <p class="lead">3–14 июня 1992 года конференция в Рио-де-Жанейро приняла Декларацию из 27 принципов. Тогда же для подписания открыли Рамочную конвенцию об изменении климата и Конвенцию о биоразнообразии.</p>
+    <dl class="facts rows wide">
+      <div><dt>Принцип 10</dt><dd>Участие граждан, доступ к информации и к правосудию.</dd></div>
+      <div><dt>Принцип 11</dt><dd>Государства принимают эффективное экологическое законодательство.</dd></div>
+      <div><dt>Принцип 15</dt><dd>Предосторожность: нехватка научной определённости не повод откладывать меры.</dd></div>
+      <div><dt>Принцип 16</dt><dd>Загрязнитель в принципе несёт расходы на загрязнение.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://www.cbd.int/doc/ref/rio-declaration.shtml" target="_blank" rel="noopener noreferrer">Декларация Рио, текст</a>, <a href="https://sustainabledevelopment.un.org/content/documents/1127rioprinciples.pdf" target="_blank" rel="noopener noreferrer">ООН, принципы Рио</a></p>
+</section>
+
+<!-- 5 · 1998 -->
+<section class="slide" id="s5" aria-label="1998">
+  <div class="col">
+    <div class="yr">1998</div>
+    <h2 data-split>Орхус: принцип 10 становится договором</h2>
+    <p class="lead">Конвенция принята 25 июня 1998 года в датском Орхусе, действует с 30 октября 2001 года. Она превращает принцип 10 из Рио в обязательства государств.</p>
+    <dl class="facts rows">
+      <div><dt>Три права</dt><dd>Доступ к экологической информации, участие в принятии решений, доступ к правосудию.</dd></div>
+      <div><dt>Участники</dt><dd>Около 48 сторон, включая Европейский союз.</dd></div>
+      <div><dt>Кыргызстан</dt><dd>Присоединился 1 мая 2001 года.</dd></div>
+      <div><dt>В нашем праве</dt><dd>Вступившие в силу договоры — «составная часть правовой системы» КР (Конституция, ст. 6, ч. 3).</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXVII/XXVII-13.en.pdf" target="_blank" rel="noopener noreferrer">Договорная коллекция ООН</a>, <a href="https://www.wipo.int/wipolex/en/treaties/parties/261" target="_blank" rel="noopener noreferrer">WIPO Lex</a>, <a href="https://www.shailoo.gov.kg/media/ruslan_pressa/2021/08/28/dtmvnt.pdf" target="_blank" rel="noopener noreferrer">Конституция КР</a></p>
+</section>
+
+<!-- 6 · 2008 -->
+<section class="slide" id="s6" aria-label="2008">
+  <div class="col">
+    <div class="yr">2008</div>
+    <h2 data-split>Эквадор: у природы есть права</h2>
+    <p class="lead">Конституция Эквадора 2008 года первой закрепила права природы — Пачамамы. Идея пошла по миру: от конституций до решений об отдельных реках.</p>
+    <dl class="facts rows">
+      <div><dt>Статья 71</dt><dd>Природа вправе требовать уважения к своему существованию, поддержанию и восстановлению жизненных циклов.</dd></div>
+      <div><dt>Кто защищает</dt><dd>Любой гражданин может обратиться в суд от имени природы.</dd></div>
+      <div><dt>2017 год</dt><dd>Новая Зеландия: закон Те Ава Тупуа сделал реку Фангануи юридическим лицом, у реки есть опекуны.</dd></div>
+      <div><dt>Практика</dt><dd>Суды Эквадора применяли права природы не менее 55 раз. Исполнять их непросто: экономика страны зависит от добычи.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://openrivers.lib.umn.edu/article/when-a-river-is-a-person-from-ecuador-to-new-zealand-nature-gets-its-day-in-court/" target="_blank" rel="noopener noreferrer">Open Rivers, UMN</a>, <a href="https://naturerecovery.ox.ac.uk/?p=3855" target="_blank" rel="noopener noreferrer">Oxford LCNR</a>, <a href="https://cambridge.org/core/journals/transnational-environmental-law/article/abs/how-ecuadors-courts-are-giving-form-and-force-to-rights-of-nature-norms/186BBD0B99125ED2BAB3FE752C386FEA" target="_blank" rel="noopener noreferrer">Transnational Environmental Law</a></p>
+</section>
+
+<!-- 7 · 2015 -->
+<section class="slide" id="s7" aria-label="2015">
+  <div class="col">
+    <div class="yr">2015</div>
+    <h2 data-split>Париж: обязательства берёт каждая страна</h2>
+    <p class="lead">Соглашение принято в 2015 году 195 сторонами. Цель — удержать потепление значительно ниже 2&nbsp;°C. Механизм — национальные вклады (NDC): каждая страна определяет и обновляет их сама.</p>
+    <dl class="facts rows">
+      <div><dt>Сила</dt><dd>Жёсткого принуждения и автоматических санкций нет: рамка добровольная.</dd></div>
+      <div><dt>Выход</dt><dd>Статья 28: выход вступает в силу через год после уведомления.</dd></div>
+      <div><dt>США</dt><dd>Вышли 27 января 2026 года — второй раз. Вне соглашения теперь ещё Иран, Ливия и Йемен.</dd></div>
+      <div><dt>Кыргызстан</dt><dd>Ратифицировал соглашение в 2019 году.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://www.cfr.org/backgrounder/paris-global-climate-change-agreements" target="_blank" rel="noopener noreferrer">CFR</a>, <a href="https://eelp.law.harvard.edu/tracker/paris-climate-agreement" target="_blank" rel="noopener noreferrer">Harvard EELP</a>, <a href="https://climatepromise.undp.org/what-we-do/where-we-work/kyrgyz-republic" target="_blank" rel="noopener noreferrer">UNDP</a></p>
+</section>
+
+<!-- 8 · 2022 -->
+<section class="slide" id="s8" aria-label="2022">
+  <div class="col">
+    <div class="yr">2022</div>
+    <h2 data-split>ООН: здоровая среда — право человека</h2>
+    <p class="lead">28 июля 2022 года Генеральная Ассамблея приняла резолюцию 76/300 о праве на чистую, здоровую и устойчивую среду. Годом раньше то же решение принял Совет ООН по правам человека.</p>
+    <dl class="facts rows">
+      <div><dt>Голосование</dt><dd>161 «за», 0 «против», 8 воздержались.</dd></div>
+      <div><dt>Воздержались</dt><dd>Беларусь, Камбоджа, Китай, Эфиопия, Иран, <b>Кыргызстан</b>, Россия, Сирия.</dd></div>
+      <div><dt>Сила</dt><dd>Резолюция рекомендательная. Делегации спорили, что именно входит в содержание и объём этого права.</dd></div>
+      <div><dt>В Конституции КР</dt><dd>Ст. 49, ч. 1: «Каждый имеет право на благоприятную для жизни и здоровья экологическую среду.»</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://news.un.org/en/story/2022/07/1123482" target="_blank" rel="noopener noreferrer">UN News</a>, <a href="https://digitallibrary.un.org/record/3982659" target="_blank" rel="noopener noreferrer">запись голосования, UN Digital Library</a>, <a href="https://sdg.iisd.org/?p=726204" target="_blank" rel="noopener noreferrer">IISD</a></p>
+</section>
+
+<!-- 9 · 2019–2025 -->
+<section class="slide" id="s9" aria-label="2019–2025">
+  <div class="col">
+    <div class="yr sm">2019–2025</div>
+    <h2 data-split>Суды проверяют климатические обязательства</h2>
+    <p class="lead">Три решения за шесть лет: национальный суд, региональный суд по правам человека и Международный суд ООН.</p>
+    <dl class="facts rows laws">
+      <div><dt>20.12.2019, Нидерланды</dt><dd>Верховный суд подтвердил: государство обязано сократить выбросы минимум на 25% к концу 2020 года от уровня 1990-го. Основание — статьи 2 и 8 Европейской конвенции по правам человека.</dd></div>
+      <div><dt>09.04.2024, ЕСПЧ</dt><dd>«КлимаСениорин против Швейцарии»: нарушены статья 8 и статья 6 §1. Два других климатических дела — против Португалии и Франции — неприемлемы.</dd></div>
+      <div><dt>23.07.2025, Международный суд ООН</dt><dd>Единогласное консультативное заключение: государства обязаны предотвращать значительный вред среде и добросовестно сотрудничать. Эти обязательства из обычного права действуют и вне климатических договоров.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://hogeraad.nl/actueel/nieuwsoverzicht/2019/december/dutch-state-case-reduce-greenhouse-gas-emissions" target="_blank" rel="noopener noreferrer">Hoge Raad</a>, <a href="https://coe.int/be/web/portal/-/three-climate-change-rulings-from-the-european-court-of-human-rights" target="_blank" rel="noopener noreferrer">Совет Европы</a>, <a href="https://enb.iisd.org/international-court-justice-advisory-opinion-climate-change-briefing-note" target="_blank" rel="noopener noreferrer">ENB</a>, <a href="https://icj-cij.org/case/187/summaries" target="_blank" rel="noopener noreferrer">ICJ</a></p>
+</section>
+
+<!-- 10 · 2026 мир -->
+<section class="slide" id="s10" aria-label="2026, мир">
+  <div class="col">
+    <div class="yr">2026</div>
+    <h2 data-split>Новые кольца: что вступило в силу, а что застряло</h2>
+    <p class="lead">Закон растёт неровно. Договор о морях заработал, договор о пластике стоит на месте.</p>
+    <dl class="facts rows">
+      <div><dt>17 января</dt><dd>Договор о биоразнообразии открытого моря (BBNJ) вступил в силу после 60 ратификаций. Первая конференция сторон — в течение года.</dd></div>
+      <div><dt>27 января</dt><dd>США вышли из Парижского соглашения. 7 января объявили о выходе из Рамочной конвенции ООН: он вступит в силу после годичного ожидания.</dd></div>
+      <div><dt>Пластик</dt><dd>Переговоры в Женеве в августе 2025 года закончились без текста. В феврале 2026 года избран новый председатель — Хулио Кордано (Чили). Формальные переговоры возобновят не раньше 2027 года.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://news.un.org/en/story/2025/09/1165901" target="_blank" rel="noopener noreferrer">UN News</a>, <a href="https://oceans-and-fisheries.ec.europa.eu/news/high-seas-treaty-enters-force-milestone-ocean-conservation-2026-01-16_en" target="_blank" rel="noopener noreferrer">Европейская комиссия</a>, <a href="https://www.cfr.org/backgrounder/paris-global-climate-change-agreements" target="_blank" rel="noopener noreferrer">CFR</a>, <a href="https://news.mongabay.com/2026/06/with-plastic-treaty-in-limbo-mongabay-speaks-to-top-negotiator-julio-cordano/" target="_blank" rel="noopener noreferrer">Mongabay</a></p>
+</section>
+
+<!-- 11 · КР: основа -->
+<section class="slide" id="s11" aria-label="Кыргызстан: Конституция и законы">
+  <div class="col">
+    <div class="yr sm">2021</div>
+    <h2 data-split>Кыргызстан: право на среду в Конституции</h2>
+    <p class="lead">Конституция 2021 года закрепляет и право, и обязанность. Под ней стоит набор базовых законов.</p>
+    <dl class="facts rows">
+      <div><dt>Ст. 49, ч. 1</dt><dd>Право на благоприятную для жизни и здоровья экологическую среду.</dd></div>
+      <div><dt>Ст. 49, ч. 3</dt><dd>Обязанность охранять окружающую природную среду и бережно к ней относиться.</dd></div>
+      <div><dt>Ст. 16, ч. 2</dt><dd>Земля и природные ресурсы находятся под особой охраной государства.</dd></div>
+      <div><dt>Ст. 6, ч. 3</dt><dd>Вступившие в силу международные договоры — «составная часть правовой системы».</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <h3>Базовые акты</h3>
+    <dl class="facts rows laws tight">
+      <div><dt>25.03.1999, № 33</dt><dd>«О питьевой воде»</dd></div>
+      <div><dt>02.06.1999, № 45</dt><dd>Земельный кодекс</dd></div>
+      <div><dt>09.06.1999, № 48</dt><dd>«О биосферных территориях»</dd></div>
+      <div><dt>12.06.1999, № 51</dt><dd>«Об охране атмосферного воздуха»</dd></div>
+      <div><dt>16.06.1999, № 53</dt><dd>«Об охране окружающей среды» — основной закон, менялся до 2024 года</dd></div>
+      <div><dt>17.06.1999, № 58</dt><dd>«О радиационной безопасности населения»</dd></div>
+      <div><dt>17.06.1999, № 59</dt><dd>«О животном мире»</dd></div>
+      <div><dt>08.05.2009, № 151</dt><dd>Общий технический регламент по обеспечению экологической безопасности</dd></div>
+    </dl>
+    <p class="note">Закон «Об особо охраняемых природных территориях» — 28.05.1994, № 1561-XII. Даты и номера — по базам законодательства КР и FAOLEX; перед цитированием сверяйте с действующей редакцией.</p>
+  </div>
+  <p class="src">Источники: <a href="https://www.shailoo.gov.kg/media/ruslan_pressa/2021/08/28/dtmvnt.pdf" target="_blank" rel="noopener noreferrer">Конституция КР</a>, база законодательства КР (cbd.minjust.gov.kg), FAOLEX</p>
+</section>
+
+<!-- 12 · КР: договоры и 2026 -->
+<section class="slide" id="s12" aria-label="Кыргызстан: договоры и климатический закон">
+  <div class="col">
+    <div class="yr sm">2026</div>
+    <h2 data-split>Кыргызстан: договоры и климатический закон</h2>
+    <p class="lead">Страна участвует в международных кольцах и в 2026 году добавила своё.</p>
+    <dl class="facts rows">
+      <div><dt>2001</dt><dd>Присоединение к Орхусской конвенции, 1 мая.</dd></div>
+      <div><dt>2019</dt><dd>Ратификация Парижского соглашения.</dd></div>
+      <div><dt>Октябрь 2025</dt><dd>NDC 3.0: безусловные цели −18% к 2030 году и −16% к 2035-му от сценария «как обычно»; с международной поддержкой −30% и −39%.</dd></div>
+    </dl>
+  </div>
+  <div class="panel">
+    <h3>Закон «О климатической деятельности», № 104</h3>
+    <dl class="facts rows tight">
+      <div><dt>Путь</dt><dd>Жогорку Кенеш принял закон в мае 2026 года, Президент подписал в июле.</dd></div>
+      <div><dt>Срок</dt><dd>Большинство норм вступает в силу с 1 января 2027 года.</dd></div>
+      <div><dt>Что вводит</dt><dd>Кадастр выбросов и поглотителей парниковых газов, углеродные единицы, местные климатические планы, обязательные мониторинг, отчётность и верификацию выбросов для крупных субъектов, принципы ESG.</dd></div>
+      <div><dt>Оценка</dt><dd>Минприроды называет его первым рамочным климатическим законом в Центральной Азии.</dd></div>
+    </dl>
+    <h3>На обсуждении</h3>
+    <dl class="facts rows tight">
+      <div><dt>2 июня</dt><dd>Проект поправок: обязательная госэкспертиза добычи песка и гравия в руслах рек, экопаспорта, общественные слушания с согласием местного сообщества.</dd></div>
+      <div><dt>9 ноября</dt><dd>Законопроект Минприроды об «экологическом каркасе» — единой сети заповедников и национальных парков.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: <a href="https://faolex.fao.org/ru/documents/LEX-FAOC247379/law-no-104-on-climate-activity-kgz-2026" target="_blank" rel="noopener noreferrer">FAOLEX</a>, <a href="https://economist.kg/biznes/2026/07/10/kyrgyzstan-klimaticheskaya-reforma-biznes-banki-investory/" target="_blank" rel="noopener noreferrer">Economist.kg</a>, <a href="https://www.trend.az/business/4205664.html" target="_blank" rel="noopener noreferrer">Trend</a>, <a href="https://24.kg/obschestvo/376267_vkyirgyizstane_dobyichu_peska_igraviya_vruslah_rek_hotyat_ujestochit/" target="_blank" rel="noopener noreferrer">24.kg</a>, <a href="https://climatepromise.undp.org/what-we-do/where-we-work/kyrgyz-republic" target="_blank" rel="noopener noreferrer">UNDP</a></p>
+</section>
+
+<!-- 13 · принципы -->
+<section class="slide" id="s13" aria-label="Что повторяется">
+  <div class="col">
+    <h2 data-split>Что повторяется в каждом кольце</h2>
+    <p class="lead">Договоры меняются, ядро остаётся. Одни и те же идеи встречаются в Стокгольме, Рио, Орхусе, решениях судов и конституциях.</p>
+  </div>
+  <div class="panel">
+    <dl class="facts rows wide">
+      <div><dt>Предосторожность</dt><dd>Рио, принцип 15: нехватка научной определённости не повод откладывать меры.</dd></div>
+      <div><dt>Загрязнитель платит</dt><dd>Рио, принцип 16: расходы на загрязнение несёт тот, кто загрязняет.</dd></div>
+      <div><dt>Участие и доступ к суду</dt><dd>Рио, принцип 10, и Орхусская конвенция 1998 года.</dd></div>
+      <div><dt>Предотвращение вреда</dt><dd>Заключение Международного суда ООН 2025 года: предотвращать значительный вред среде и сотрудничать.</dd></div>
+      <div><dt>Общая, но разная ответственность</dt><dd>Рио, принцип 7: ответственность общая, вклад у стран разный.</dd></div>
+      <div><dt>Будущие поколения</dt><dd>Стокгольм, 1972: защищать среду для нынешнего и будущих поколений.</dd></div>
+    </dl>
+  </div>
+  <p class="src">Источники: тексты деклараций и решений, ссылки — на следующем слайде.</p>
+</section>
+
+<!-- 14 · источники -->
+<section class="slide" id="s14" aria-label="Источники">
+  <div class="col">
+    <h2 data-split>Источники и что проверить</h2>
+    <p class="lead">Факты собраны из первоисточников и профильной прессы. Перед докладом проверьте четыре места.</p>
+    <ul class="take">
+      <li>Номера и даты актов КР сверяйте с действующей редакцией в базе законодательства.</li>
+      <li>Цифры NDC 3.0 взяты из материалов ПРООН. Точные значения — в тексте NDC на сайте РКИК ООН.</li>
+      <li>Статус единого Экологического кодекса КР в 2026 году подтвердить не удалось.</li>
+      <li>Статусы законопроектов 2026 года могли измениться после публикаций.</li>
+    </ul>
+  </div>
+  <div class="panel srcs">
+    <ul>
+      <li><b>1956, Лондон</b><a href="https://londonmuseum.org.uk/collections/london-stories/the-great-smog-of-1952" target="_blank" rel="noopener noreferrer">London Museum</a>, <a href="https://blog.nationalarchives.gov.uk/the-great-smog-of-1952/" target="_blank" rel="noopener noreferrer">National Archives</a>, <a href="https://www.history.com/news/the-killer-fog-that-blanketed-london-60-years-ago" target="_blank" rel="noopener noreferrer">History.com</a></li>
+      <li><b>1972, Стокгольм</b><a href="https://www.un.org/ht/node/88967" target="_blank" rel="noopener noreferrer">ООН</a>, <a href="https://hrlibrary.umn.edu/instree/humanenvironment.html" target="_blank" rel="noopener noreferrer">текст Декларации</a></li>
+      <li><b>1987, Монреаль</b><a href="https://ozone.unep.org/node/4056" target="_blank" rel="noopener noreferrer">Секретариат по озону</a>, <a href="https://news.un.org/en/story/2023/01/1132277" target="_blank" rel="noopener noreferrer">UN News</a></li>
+      <li><b>1992, Рио</b><a href="https://www.cbd.int/doc/ref/rio-declaration.shtml" target="_blank" rel="noopener noreferrer">Декларация Рио</a>, <a href="https://sustainabledevelopment.un.org/content/documents/1127rioprinciples.pdf" target="_blank" rel="noopener noreferrer">ООН</a></li>
+      <li><b>1998, Орхус</b><a href="https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXVII/XXVII-13.en.pdf" target="_blank" rel="noopener noreferrer">Договорная коллекция ООН</a>, <a href="https://www.wipo.int/wipolex/en/treaties/parties/261" target="_blank" rel="noopener noreferrer">WIPO Lex</a></li>
+      <li><b>2008, права природы</b><a href="https://openrivers.lib.umn.edu/article/when-a-river-is-a-person-from-ecuador-to-new-zealand-nature-gets-its-day-in-court/" target="_blank" rel="noopener noreferrer">Open Rivers</a>, <a href="https://naturerecovery.ox.ac.uk/?p=3855" target="_blank" rel="noopener noreferrer">Oxford LCNR</a></li>
+      <li><b>2015, Париж</b><a href="https://www.cfr.org/backgrounder/paris-global-climate-change-agreements" target="_blank" rel="noopener noreferrer">CFR</a>, <a href="https://eelp.law.harvard.edu/tracker/paris-climate-agreement" target="_blank" rel="noopener noreferrer">Harvard EELP</a></li>
+      <li><b>2022, ГА ООН</b><a href="https://news.un.org/en/story/2022/07/1123482" target="_blank" rel="noopener noreferrer">UN News</a>, <a href="https://digitallibrary.un.org/record/3982659" target="_blank" rel="noopener noreferrer">UN Digital Library</a>, <a href="https://sdg.iisd.org/?p=726204" target="_blank" rel="noopener noreferrer">IISD</a></li>
+      <li><b>2019–2025, суды</b><a href="https://hogeraad.nl/actueel/nieuwsoverzicht/2019/december/dutch-state-case-reduce-greenhouse-gas-emissions" target="_blank" rel="noopener noreferrer">Hoge Raad</a>, <a href="https://coe.int/be/web/portal/-/three-climate-change-rulings-from-the-european-court-of-human-rights" target="_blank" rel="noopener noreferrer">Совет Европы</a>, <a href="https://enb.iisd.org/international-court-justice-advisory-opinion-climate-change-briefing-note" target="_blank" rel="noopener noreferrer">ENB</a>, <a href="https://icj-cij.org/case/187/summaries" target="_blank" rel="noopener noreferrer">ICJ</a></li>
+      <li><b>2026, мир</b><a href="https://news.un.org/en/story/2025/09/1165901" target="_blank" rel="noopener noreferrer">UN News, BBNJ</a>, <a href="https://www.unep.org/en/news-and-stories/press-release/talks-global-plastic-pollution-treaty-adjourn-without-consensus" target="_blank" rel="noopener noreferrer">ЮНЕП, пластик</a>, <a href="https://enb.iisd.org/plastic-pollution-marine-environment-negotiating-committee-inc5.3-07Feb2026" target="_blank" rel="noopener noreferrer">ENB, INC-5.3</a>, <a href="https://news.mongabay.com/2026/06/with-plastic-treaty-in-limbo-mongabay-speaks-to-top-negotiator-julio-cordano/" target="_blank" rel="noopener noreferrer">Mongabay</a></li>
+      <li><b>Кыргызстан, право</b><a href="https://www.shailoo.gov.kg/media/ruslan_pressa/2021/08/28/dtmvnt.pdf" target="_blank" rel="noopener noreferrer">Конституция</a>, <a href="https://faolex.fao.org/ru/documents/LEX-FAOC247379/law-no-104-on-climate-activity-kgz-2026" target="_blank" rel="noopener noreferrer">FAOLEX, закон № 104</a>, <a href="https://climatepromise.undp.org/what-we-do/where-we-work/kyrgyz-republic" target="_blank" rel="noopener noreferrer">UNDP</a></li>
+      <li><b>Кыргызстан, новости</b><a href="https://economist.kg/biznes/2026/07/10/kyrgyzstan-klimaticheskaya-reforma-biznes-banki-investory/" target="_blank" rel="noopener noreferrer">Economist.kg</a>, <a href="https://www.trend.az/business/4205664.html" target="_blank" rel="noopener noreferrer">Trend</a>, <a href="https://24.kg/obschestvo/376267_vkyirgyizstane_dobyichu_peska_igraviya_vruslah_rek_hotyat_ujestochit/" target="_blank" rel="noopener noreferrer">24.kg</a>, <a href="https://economist.kg/agriculture/2026/11/09/minprirody-predlozhilo-obedinit-zapovedniki-kyrgyzstana-v-ekologicheskii-karkas/" target="_blank" rel="noopener noreferrer">Economist.kg, каркас</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- шкала времени и управление -->
+<nav class="rail" id="rail" aria-label="Слайды">
+  <div class="base"></div>
+  <div class="fill" id="fill"></div>
+</nav>
+<div class="ctl">
+  <button type="button" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="pos" aria-live="polite">1 / 15</span>
+  <button type="button" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" id="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+function lerp(a,b,t){return a+(b-a)*t}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function easeOut(t){return 1-Math.pow(1-t,3)}
+var REDUCE=false;
+try{REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+/* ---------- данные ---------- */
+// y — год кольца, которое подсвечивает слайд; v — вид камеры; kr — слайд про Кыргызстан
+var SL=[
+ {y:2026,v:'hero',t:'Начало',r:''},
+ {y:1956,v:'main',t:'1956 · Закон о чистом воздухе',r:'1956'},
+ {y:1972,v:'main',t:'1972 · Стокгольм',r:'1972'},
+ {y:1987,v:'main',t:'1987 · Монреальский протокол',r:'1987'},
+ {y:1992,v:'main',t:'1992 · Рио',r:'1992'},
+ {y:1998,v:'main',t:'1998 · Орхусская конвенция',r:'1998'},
+ {y:2008,v:'main',t:'2008 · Права природы',r:'2008'},
+ {y:2015,v:'main',t:'2015 · Парижское соглашение',r:'2015'},
+ {y:2022,v:'main',t:'2022 · Право на здоровую среду',r:'2022'},
+ {y:2025,v:'main',t:'2019–2025 · Суды',r:'2025'},
+ {y:2026,v:'main',t:'2026 · Новые кольца',r:'2026'},
+ {y:2021,v:'bg',kr:1,t:'Кыргызстан · Конституция и законы',r:'КР'},
+ {y:2026,v:'bg',kr:1,t:'Кыргызстан · Договоры и климатический закон',r:'КР'},
+ {y:2026,v:'bg',t:'Что повторяется в каждом кольце',r:'итоги'},
+ {y:2026,v:'bg',t:'Источники',r:'ссылки'}
+];
+// события на стволе: s — слайд, kr — Кыргызстан, a — угол на кольце
+var EV=[
+ {y:1956,a:-1.00,s:1,kr:0,l:'Закон о чистом воздухе, Великобритания'},
+ {y:1972,a:1.40,s:2,kr:0,l:'Стокгольмская декларация'},
+ {y:1987,a:-2.48,s:3,kr:0,l:'Монреальский протокол'},
+ {y:1992,a:-0.08,s:4,kr:0,l:'Декларация Рио'},
+ {y:1998,a:2.32,s:5,kr:0,l:'Орхусская конвенция'},
+ {y:1999,a:-1.56,s:11,kr:1,l:'КР: закон «Об охране окружающей среды»'},
+ {y:2001,a:0.83,s:12,kr:1,l:'КР присоединилась к Орхусской конвенции'},
+ {y:2008,a:-3.05,s:6,kr:0,l:'Права природы в Конституции Эквадора'},
+ {y:2015,a:-0.65,s:7,kr:0,l:'Парижское соглашение'},
+ {y:2019,a:1.75,s:9,kr:0,l:'Urgenda, Верховный суд Нидерландов'},
+ {y:2019,a:-2.13,s:12,kr:1,l:'КР ратифицировала Парижское соглашение'},
+ {y:2021,a:0.27,s:11,kr:1,l:'Конституция КР, статья 49'},
+ {y:2022,a:2.67,s:8,kr:0,l:'Резолюция ГА ООН 76/300'},
+ {y:2024,a:-1.21,s:9,kr:0,l:'КлимаСениорин, ЕСПЧ'},
+ {y:2025,a:1.20,s:9,kr:0,l:'Заключение Международного суда ООН'},
+ {y:2026,a:-2.68,s:10,kr:0,l:'Договор об открытом море вступил в силу'},
+ {y:2026,a:-0.28,s:12,kr:1,l:'КР: закон «О климатической деятельности»'}
+];
+EV.forEach(function(e){e.txt=e.y+' · '+e.l});
+
+/* ---------- ствол ---------- */
+var Trunk=(function(){
+  var cv=$('#rings'), ctx=cv&&cv.getContext&&cv.getContext('2d');
+  if(!ctx) return {to:function(){},init:function(){},onPick:null};
+  var Y0=1940, YMAX=2026, N=YMAX-Y0+1, K=256, TAU=Math.PI*2;
+  var W=1,H=1,dpr=1,mobile=false,ready=false,pending=0;
+  var COS,SIN,WOB,RA,CR;
+  var st={Y:2026,vx:.7,vy:.5,vr:.47,t0:0,dur:1,sw0:-1e9,slide:0,hov:-1,last:0,dirty:true,hits:[]};
+  st.f={Y:2026,vx:.7,vy:.5,vr:.47}; st.g={Y:2026,vx:.7,vy:.5,vr:.47};
+  var api={onPick:null};
+
+  function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+  function build(){
+    COS=new Float32Array(K+1); SIN=new Float32Array(K+1);
+    for(var k=0;k<=K;k++){COS[k]=Math.cos(TAU*k/K);SIN[k]=Math.sin(TAU*k/K)}
+    var rnd=mul(1952);
+    WOB=new Float32Array(N*(K+1)); RA=new Float32Array(N);
+    var p1=2.1,p2=.7,p3=4,p4=1.3;
+    for(var i=0;i<N;i++){
+      p1+=.05+rnd()*.02; p2-=.07+rnd()*.03; p3+=.10+rnd()*.04; p4+=.17;
+      var amp=.008+.007*Math.min(1,i/30);
+      for(k=0;k<=K;k++){
+        var th=TAU*k/K;
+        WOB[i*(K+1)+k]=amp*(.9*Math.sin(2*th+p1)+.55*Math.sin(3*th+p2)+.28*Math.sin(5*th+p3))+.0013*Math.sin(11*th+p4*3)+.0009*Math.sin(17*th+p4*7);
+      }
+      var q=rnd(); RA[i]=.13+.32*q*q; if((Y0+i)%10===0) RA[i]+=.22;
+    }
+    CR=[{a:2.8,i0:2,i1:44,j:[]},{a:-1.85,i0:14,i1:60,j:[]}];
+    CR.forEach(function(c){for(var j=0;j<=12;j++)c.j.push((rnd()-.5)*.05)});
+  }
+
+  function vw(kind){
+    if(mobile) return {x:.5,y:.2,r:.19};
+    if(kind==='hero') return {x:.7,y:.5,r:.47};
+    if(kind==='bg') return {x:.5,y:.5,r:.95};
+    return {x:.7,y:.5,r:.42};
+  }
+
+  function to(n,instant){
+    pending=n;
+    if(!ready) return;
+    var s=SL[n], v=vw(s.v), now=performance.now();
+    st.slide=n;
+    st.f={Y:st.Y,vx:st.vx,vy:st.vy,vr:st.vr};
+    st.g={Y:s.y,vx:v.x,vy:v.y,vr:v.r};
+    var dY=Math.abs(s.y-st.Y), dV=Math.abs(v.r-st.vr);
+    st.dur=(REDUCE||instant)?1:Math.min(2800,800+dY*38+dV*500);
+    st.t0=instant?now-10:now;
+    st.sw0=instant?-1e9:now+st.dur*.8;
+    st.dirty=true;
+  }
+
+  function resize(){
+    var rc=cv.getBoundingClientRect();
+    W=Math.max(1,rc.width); H=Math.max(1,rc.height);
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    mobile=W<900;
+    if(ready){var keep=st.sw0; to(st.slide,true); st.sw0=keep}
+  }
+
+  function Rpx(){
+    var cx=st.vx*W, R=st.vr*H;
+    if(mobile) return Math.min(R,.44*W);
+    var lim=W-cx-16, t=clamp((st.vr-.5)/.2,0,1); t=t*t*(3-2*t);
+    return R*t+Math.min(R,lim)*(1-t);
+  }
+
+  function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+  function label(x,y,a,txt,amber,minX){
+    ctx.font='600 13.5px Literata,Georgia,serif';
+    var w=Math.ceil(ctx.measureText(txt).width)+22, h=28;
+    var c=Math.cos(a), s=Math.sin(a);
+    var lx=x+c*22+(c<0?-w:0), ly=y+s*22-h/2;
+    var maxX=Math.max(minX,W-12-w);
+    lx=clamp(lx,minX,maxX); ly=clamp(ly,12,Math.max(12,H-100-h));
+    var px=clamp(x,lx,lx+w), py=clamp(y,ly,ly+h);
+    ctx.lineWidth=1; ctx.strokeStyle=amber?'rgba(242,176,74,.7)':'rgba(207,230,212,.45)';
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(px,py); ctx.stroke();
+    rrect(lx,ly,w,h,8); ctx.fillStyle='rgba(5,16,11,.93)'; ctx.fill();
+    ctx.strokeStyle=amber?'rgba(242,176,74,.75)':'rgba(207,230,212,.35)'; ctx.stroke();
+    ctx.fillStyle='#EAF3EA'; ctx.textBaseline='middle'; ctx.textAlign='left';
+    ctx.fillText(txt,lx+11,ly+h/2+.5);
+  }
+
+  function draw(now){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var Yc=st.Y, span=Math.max(8,Yc-Y0), R=Rpx(), cx=st.vx*W, cy=st.vy*H;
+    var scale=R/Math.sqrt(span), sh=.07, ux=Math.cos(-.55)*sh, uy=Math.sin(-.55)*sh;
+    var dx=Math.max(cx,W-cx), dyy=Math.max(cy,H-cy), maxR=Math.sqrt(dx*dx+dyy*dyy)*1.08;
+    var cur=st.slide, curY=SL[cur].y, hlI=curY-Y0;
+    var sp=REDUCE?1:easeOut(clamp((now-st.sw0)/1500,0,1));
+    var pul=REDUCE?.4:(now/1700)%1;
+    var i,k,r,a,g,y;
+    ctx.lineJoin='round'; ctx.lineCap='round';
+
+    // сердцевина
+    var pr=Math.max(18,R*.07), gr=ctx.createRadialGradient(cx,cy,0,cx,cy,pr);
+    gr.addColorStop(0,'rgba(242,176,74,.34)'); gr.addColorStop(1,'rgba(242,176,74,0)');
+    ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(cx,cy,pr,0,TAU); ctx.fill();
+
+    // кольца
+    var decs=[];
+    ctx.lineWidth=.8;
+    for(i=1;i<N;i++){
+      r=scale*Math.sqrt(i); if(r>maxR) break;
+      y=Y0+i; g=clamp(Yc-y+1,0,1);
+      if(g<=0){a=.06*(1-clamp((r-R)/(R*.75),0,1)); if(a<.004) continue}
+      else a=lerp(.06,RA[i],easeOut(g));
+      if(g>0&&g<1) ctx.strokeStyle='rgba(242,176,74,'+Math.min(.8,a*1.7).toFixed(3)+')';
+      else ctx.strokeStyle='rgba(207,230,212,'+a.toFixed(3)+')';
+      ctx.lineWidth=(y%10===0&&g>=1)?1.25:.8;
+      var step=r<24?8:(r<70?4:(r<200?2:1)), base=i*(K+1), sx=cx+r*ux, sy=cy+r*uy;
+      ctx.beginPath();
+      for(k=0;k<=K;k+=step){
+        var rr=r*(1+WOB[base+k]);
+        if(k===0) ctx.moveTo(sx+rr*COS[k],sy+rr*SIN[k]); else ctx.lineTo(sx+rr*COS[k],sy+rr*SIN[k]);
+      }
+      ctx.closePath(); ctx.stroke();
+      if(y%10===0&&g>=1&&r>=36) decs.push({i:i,r:r,y:y});
+    }
+
+    // трещины в старой древесине
+    ctx.lineWidth=2.1; ctx.strokeStyle='rgba(3,9,6,.92)';
+    CR.forEach(function(c){
+      ctx.beginPath(); var started=false;
+      for(var j=0;j<=12;j++){
+        var ii=lerp(c.i0,c.i1,j/12), rc=scale*Math.sqrt(ii); if(rc>R) break;
+        var ang=c.a+c.j[j], px=cx+rc*ux+rc*Math.cos(ang), py=cy+rc*uy+rc*Math.sin(ang);
+        if(!started){ctx.moveTo(px,py);started=true}else ctx.lineTo(px,py);
+      }
+      if(started) ctx.stroke();
+    });
+
+    // линейка десятилетий вдоль луча
+    var kd=Math.round(.55/TAU*K);
+    ctx.font='500 10.5px Onest,system-ui,sans-serif'; ctx.textBaseline='middle'; ctx.textAlign='left';
+    var lastR=-99;
+    for(var d=0;d<decs.length&&st.vr<.6;d++){
+      var q=decs[d]; if(q.r-lastR<17) continue; lastR=q.r;
+      var rq=q.r*(1+WOB[q.i*(K+1)+kd]), lx=cx+q.r*ux+rq*COS[kd]+7, ly=cy+q.r*uy+rq*SIN[kd]+1;
+      ctx.lineWidth=3; ctx.strokeStyle='rgba(5,14,10,.9)'; ctx.strokeText(String(q.y),lx,ly);
+      ctx.fillStyle='rgba(207,230,212,.62)'; ctx.fillText(String(q.y),lx,ly);
+    }
+
+    // кольцо текущего слайда
+    if(hlI>=1&&hlI<N){
+      r=scale*Math.sqrt(hlI); g=clamp(Yc-curY+1,0,1);
+      var b2=hlI*(K+1), sx2=cx+r*ux, sy2=cy+r*uy;
+      if(g>0){
+        ctx.lineWidth=1.5; ctx.strokeStyle='rgba(207,230,212,.88)';
+        ctx.beginPath();
+        for(k=0;k<=K;k++){var r2=r*(1+WOB[b2+k]); if(k===0) ctx.moveTo(sx2+r2*COS[k],sy2+r2*SIN[k]); else ctx.lineTo(sx2+r2*COS[k],sy2+r2*SIN[k])}
+        ctx.closePath(); ctx.stroke();
+      }
+      if(sp>0){
+        var m=Math.max(2,Math.floor(sp*K)), k0=Math.round(.75*K);
+        ctx.save();
+        ctx.shadowColor='rgba(242,176,74,.95)'; ctx.shadowBlur=16; ctx.lineWidth=2.8; ctx.strokeStyle='#F2B04A';
+        ctx.beginPath();
+        for(var j2=0;j2<=m;j2++){
+          k=(k0+j2)%K; var r3=r*(1+WOB[b2+k]), x3=sx2+r3*COS[k], y3=sy2+r3*SIN[k];
+          if(j2===0) ctx.moveTo(x3,y3); else ctx.lineTo(x3,y3);
+        }
+        ctx.stroke(); ctx.restore();
+      }
+    }
+
+    // точки-события
+    var hits=[], labels=[];
+    for(var e=0;e<EV.length;e++){
+      var ev=EV[e], ge=clamp(Yc-ev.y+1,0,1); if(ge<=0) continue;
+      var ie=ev.y-Y0, re=scale*Math.sqrt(ie);
+      var kk=Math.round((((ev.a%TAU)+TAU)%TAU)/TAU*K)%K, rr2=re*(1+WOB[ie*(K+1)+kk]);
+      var x=cx+re*ux+rr2*COS[kk], yy=cy+re*uy+rr2*SIN[kk];
+      if(x<-20||x>W+20||yy<-20||yy>H+20) continue;
+      var isCur=(ev.s===cur), isHov=(st.hov===e), rd=isCur?6.8:4.5; if(isHov) rd+=1.6;
+      ctx.globalAlpha=ge;
+      if(isCur){
+        ctx.lineWidth=1.5; ctx.strokeStyle='rgba(242,176,74,'+(.55*(1-pul)).toFixed(3)+')';
+        ctx.beginPath(); ctx.arc(x,yy,rd+3+pul*13,0,TAU); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(x,yy,rd,0,TAU);
+      if(ev.kr||isCur){ctx.fillStyle='#F2B04A'; ctx.fill(); ctx.lineWidth=1.6; ctx.strokeStyle='#08170F'; ctx.stroke()}
+      else{ctx.fillStyle='#08170F'; ctx.fill(); ctx.lineWidth=1.7; ctx.strokeStyle='rgba(207,230,212,.92)'; ctx.stroke()}
+      ctx.globalAlpha=1;
+      hits.push({x:x,y:yy,e:e,r:rd+8});
+      if((isCur||isHov)&&ge>=1&&st.vr<.6) labels.push({x:x,y:yy,a:ev.a,t:ev.txt,am:isCur});
+    }
+    st.hits=hits;
+    var minX=mobile?10:W*.46;
+    for(var L=0;L<labels.length;L++) label(labels[L].x,labels[L].y,labels[L].a,labels[L].t,labels[L].am,minX);
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!ready||document.hidden) return;
+    var p=REDUCE?1:clamp((now-st.t0)/st.dur,0,1), e=ease(p), f=st.f, g=st.g;
+    st.Y=lerp(f.Y,g.Y,e); st.vx=lerp(f.vx,g.vx,e); st.vy=lerp(f.vy,g.vy,e); st.vr=lerp(f.vr,g.vr,e);
+    var sweeping=!REDUCE&&(now-st.sw0)<1700;
+    var busy=p<1||sweeping||st.dirty;
+    if(!busy){
+      if(REDUCE||st.vr>.6) return;
+      if(now-st.last<32) return;
+    }
+    st.last=now; st.dirty=false;
+    draw(now);
+  }
+
+  function pick(ev){
+    var rc=cv.getBoundingClientRect(), x=ev.clientX-rc.left, y=ev.clientY-rc.top, best=-1, bd=1e9;
+    for(var i=0;i<st.hits.length;i++){var h=st.hits[i], d=Math.hypot(h.x-x,h.y-y); if(d<h.r&&d<bd){bd=d;best=h.e}}
+    return best;
+  }
+  cv.addEventListener('pointermove',function(ev){
+    var b=pick(ev);
+    if(b!==st.hov){st.hov=b; cv.style.cursor=b>=0?'pointer':'default'; st.dirty=true}
+  });
+  cv.addEventListener('pointerleave',function(){if(st.hov!==-1){st.hov=-1; cv.style.cursor='default'; st.dirty=true}});
+  cv.addEventListener('click',function(ev){
+    var b=pick(ev);
+    if(b>=0&&api.onPick) api.onPick(EV[b].s);
+  });
+  var rt=0;
+  window.addEventListener('resize',function(){cancelAnimationFrame(rt); rt=requestAnimationFrame(function(){if(ready) resize()})});
+
+  api.to=to;
+  api.init=function(){
+    build(); ready=true; resize();
+    to(pending,true); st.sw0=performance.now()+450; st.dirty=true;
+    requestAnimationFrame(frame);
+  };
+  return api;
+})();
+
+/* ---------- слайды ---------- */
+var slides=$$('.slide'), total=slides.length, cur=-1;
+var rail=$('#rail'), fill=$('#fill'), pos=$('#pos'), deck=$('#deck');
+
+// заголовки по словам
+$$('[data-split]').forEach(function(h){
+  var words=h.textContent.trim().split(/\s+/); h.textContent='';
+  words.forEach(function(w,i){
+    var s=document.createElement('span'); s.className='w';
+    var t=document.createElement('i'); t.style.setProperty('--n',i); t.textContent=w;
+    s.appendChild(t); h.appendChild(s); h.appendChild(document.createTextNode(' '));
+  });
+});
+
+// шкала
+var mk=[];
+SL.forEach(function(s,i){
+  var left=(i/(total-1)*100)+'%';
+  var b=document.createElement('button');
+  b.type='button'; b.className='mk'+(s.kr?' ex':'')+(i<3?' el':'')+(i>total-4?' er':''); b.style.left=left;
+  b.setAttribute('data-t',s.t); b.setAttribute('aria-label',s.t);
+  b.addEventListener('click',function(){go(i)});
+  rail.appendChild(b); mk.push(b);
+  if(s.r){var t=document.createElement('span'); t.className='tick'; t.style.left=left; t.textContent=s.r; rail.appendChild(t)}
+});
+
+function go(n,noHash){
+  n=Math.max(0,Math.min(total-1,n|0));
+  if(n===cur) return;
+  cur=n;
+  slides.forEach(function(s,i){
+    s.classList.toggle('active',i===n);
+    s.setAttribute('aria-hidden',i===n?'false':'true');
+    if(i===n) s.removeAttribute('inert'); else s.setAttribute('inert','');
+  });
+  mk.forEach(function(b,i){b.classList.toggle('cur',i===n); b.classList.toggle('seen',i<n)});
+  fill.style.width=(n/(total-1)*100)+'%';
+  pos.textContent=(n+1)+' / '+total;
+  slides[n].scrollTop=0;
+  if(!noHash){try{history.replaceState(null,'','#s'+n)}catch(e){}}
+  Trunk.to(n);
+}
+Trunk.onPick=function(n){go(n)};
+
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-go'))})});
+$('#prev').addEventListener('click',function(){go(cur-1)});
+$('#next').addEventListener('click',function(){go(cur+1)});
+function fs(){
+  try{
+    var el=document.documentElement, p;
+    if(!document.fullscreenElement){p=el.requestFullscreen&&el.requestFullscreen()}
+    else{p=document.exitFullscreen&&document.exitFullscreen()}
+    if(p&&p.catch) p.catch(function(){});
+  }catch(e){}
+}
+$('#fs').addEventListener('click',fs);
+
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  var k=e.key, tg=e.target&&e.target.tagName, onBtn=(tg==='BUTTON'||tg==='A');
+  if(k==='ArrowRight'||k==='PageDown'||k==='ArrowDown'&&!onBtn){e.preventDefault();go(cur+1)}
+  else if(k===' '&&!onBtn){e.preventDefault();go(cur+1)}
+  else if(k==='Enter'&&!onBtn){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'&&!onBtn){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){e.preventDefault();go(0)}
+  else if(k==='End'){e.preventDefault();go(total-1)}
+  else if(k==='f'||k==='F'||k==='а'||k==='А'){fs()}
+});
+var tx=0,ty=0;
+deck.addEventListener('touchstart',function(e){var t=e.changedTouches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+deck.addEventListener('touchend',function(e){
+  var t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5) go(cur+(dx<0?1:-1));
+},{passive:true});
+window.addEventListener('hashchange',function(){
+  var m=/^#s(\d+)$/.exec(location.hash||''); if(m) go(+m[1],true);
+});
+
+var m0=/^#s(\d+)$/.exec(location.hash||'');
+go(m0?+m0[1]:0,true);
+// тяжёлое — после первой отрисовки; шрифты подключаются без блокировки показа
+requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){
+  try{
+    var fl=document.createElement('link'); fl.rel='stylesheet';
+    fl.href='https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700;800&family=Onest:wght@400;500;600&display=swap';
+    document.head.appendChild(fl);
+  }catch(e){}
+  Trunk.init();
+},0)})});
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

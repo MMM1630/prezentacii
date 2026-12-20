@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Органы управления лесным хозяйством КР · 60 слайдов</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif; }
+
+  :root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  body {
+    background: #f3ede4;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    min-height: 100vh; padding: 1.5rem;
+  }
+
+  .presentation-container {
+    width: 100%; max-width: 1380px;
+    background: #efe6d9;
+    border-radius: 3.5rem 3.5rem 2rem 2rem;
+    box-shadow: 0 30px 50px -10px rgba(90, 60, 30, 0.3), inset 0 1px 4px #fff9ee;
+    overflow: hidden; padding: 1.8rem 2rem 2rem;
+    position: relative; border: 1px solid #d9c8b2;
+  }
+
+  .presentation-container::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+    background: linear-gradient(90deg, #b68b5c, #c9a87c, #a78b6e, #8b7a5d, #c2a27e);
+  }
+
+  .slide-viewport {
+    background: #fcf8f0; border-radius: 2rem;
+    box-shadow: inset 0 0 0 1px #e7d9c8, 0 15px 25px -8px rgba(100, 70, 40, 0.2);
+    padding: 1.5rem 2rem 1.8rem; margin-bottom: 1.8rem; min-height: 680px;
+    display: flex; flex-direction: column; border: 1px solid #e6d8c5;
+  }
+
+  .slide-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 1rem; border-bottom: 2px dashed #dac09a;
+    margin-bottom: 1.2rem; font-weight: 500;
+  }
+
+  .slide-counter {
+    background: #c0a07b; color: #fefaf2; padding: 0.3rem 1.3rem;
+    border-radius: 40px; font-size: 0.9rem; letter-spacing: 0.5px;
+    font-weight: 600; box-shadow: 0 4px 10px rgba(150, 120, 80, 0.2);
+    border: 1px solid #b18f68;
+  }
+
+  .slide-title-badge {
+    color: #6f4e2e; background: #f0e4d2; padding: 0.3rem 1.2rem;
+    border-radius: 40px; font-size: 0.9rem; font-weight: 600;
+    border: 1px solid #cfbc9f; display: flex; align-items: center; gap: 8px;
+  }
+
+  .slide-title-badge i { color: #7f6b4c; }
+
+  .slide-content {
+    flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
+    overflow-y: auto; max-height: 580px; padding-right: 6px;
+  }
+
+  .slide-content::-webkit-scrollbar { width: 6px; }
+  .slide-content::-webkit-scrollbar-track { background: #e7d9c8; border-radius: 10px; }
+  .slide-content::-webkit-scrollbar-thumb { background: #b68b5c; border-radius: 10px; }
+
+  /* -------- ПЛАВНЫЕ БАЗОВЫЕ АНИМАЦИИ -------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .slide-content > * {
+    animation: fadeUp 0.7s var(--ease-out-expo) both;
+  }
+  .slide-content > *:nth-child(1) { animation-delay: 0.05s; }
+  .slide-content > *:nth-child(2) { animation-delay: 0.12s; }
+  .slide-content > *:nth-child(3) { animation-delay: 0.19s; }
+  .slide-content > *:nth-child(4) { animation-delay: 0.26s; }
+  .slide-content > *:nth-child(5) { animation-delay: 0.33s; }
+  .slide-content > *:nth-child(6) { animation-delay: 0.40s; }
+  .slide-content > *:nth-child(7) { animation-delay: 0.47s; }
+  .slide-content > *:nth-child(8) { animation-delay: 0.54s; }
+
+  /* Титульный */
+  .title-slide {
+    text-align: center; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; height: 100%; padding: 0.5rem 0;
+  }
+  .title-slide h1 {
+    font-size: 2.5rem; color: #4b3a24; letter-spacing: -0.5px; font-weight: 700;
+    text-shadow: 2px 2px 0 #f0e0ce; margin-bottom: 0.4rem; line-height: 1.2;
+    border-bottom: 5px solid #b68b5c; display: inline-block; padding-bottom: 0.4rem;
+  }
+  .title-slide h2 { font-size: 1.35rem; color: #7f6240; font-weight: 400; margin: 0.8rem 0 1rem; }
+
+  .univ-info {
+    background: #e7d9c7; border-radius: 40px; padding: 1rem 2rem;
+    margin: 0.5rem 0; color: #4b3a24; font-weight: 500;
+    border: 1px solid #cbb69b; box-shadow: 0 8px 18px -8px #bba98b;
+    max-width: 90%; font-size: 0.95rem;
+  }
+  .univ-info p { margin: 0.3rem 0; }
+
+  .student-list {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem 1.5rem;
+    margin: 1.2rem 0 0.8rem; color: #5b422b; font-weight: 500;
+  }
+  .student-list span {
+    background: #f2e8db; padding: 0.35rem 1.5rem; border-radius: 30px;
+    border: 1px solid #d2bea3; font-size: 1rem;
+    transition: transform 0.4s var(--ease-out-expo), background 0.3s;
+  }
+  .student-list span:hover { transform: translateY(-3px) scale(1.03); background: #efe2d2; }
+
+  .teacher {
+    color: #7b5d3c; font-size: 1rem; background: #ebddcc;
+    display: inline-block; padding: 0.5rem 2rem; border-radius: 30px;
+    margin-top: 0.4rem; border: 1px solid #d7c0a6;
+  }
+  .city-date { margin-top: 1rem; font-size: 1.1rem; color: #8a6e4e; letter-spacing: 1px; }
+
+  /* Текст и списки */
+  h2 {
+    color: #5d432b; margin-bottom: 0.8rem; font-size: 1.55rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h3 { color: #6f4e2e; margin: 0.9rem 0 0.5rem; font-size: 1.1rem; }
+
+  .body-text {
+    color: #4b3a24; line-height: 1.65; font-size: 0.93rem;
+    margin-bottom: 0.7rem; text-align: justify;
+  }
+
+  .content-list { list-style: none; margin: 0.3rem 0; }
+  .content-list li {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    padding: 0.6rem 0.9rem; margin: 0.4rem 0;
+    background: #f6efe5; border-radius: 1rem; border-left: 5px solid #b68b5c;
+    box-shadow: 0 3px 8px rgba(140, 110, 70, 0.08);
+    font-size: 0.93rem; color: #3f3222; line-height: 1.5;
+    transition: transform 0.45s var(--ease-out-expo), background 0.3s, border-left-color 0.3s;
+    animation: fadeUp 0.7s var(--ease-out-expo) both;
+  }
+  .content-list li:nth-child(1) { animation-delay: 0.10s; }
+  .content-list li:nth-child(2) { animation-delay: 0.18s; }
+  .content-list li:nth-child(3) { animation-delay: 0.26s; }
+  .content-list li:nth-child(4) { animation-delay: 0.34s; }
+  .content-list li:nth-child(5) { animation-delay: 0.42s; }
+  .content-list li:nth-child(6) { animation-delay: 0.50s; }
+  .content-list li:nth-child(7) { animation-delay: 0.58s; }
+
+  .content-list li i { color: #a8865b; font-size: 1.2rem; min-width: 1.6rem; text-align: center; margin-top: 0.15rem; }
+  .content-list li:hover { background: #efe2d2; transform: translateX(6px); border-left-color: #9f7a50; }
+
+  .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.6rem; }
+
+  .card-small {
+    background: #f9f2e9; padding: 0.9rem 1.1rem; border-radius: 1.2rem;
+    border: 1px solid #e0cfbb; box-shadow: 0 6px 12px -6px #d9c6b0;
+    font-size: 0.9rem; color: #3f3222; line-height: 1.5;
+    animation: fadeInScale 0.8s var(--ease-out-expo) both;
+    transition: transform 0.4s var(--ease-out-expo), box-shadow 0.3s;
+  }
+  .card-small:nth-child(1) { animation-delay: 0.12s; }
+  .card-small:nth-child(2) { animation-delay: 0.22s; }
+  .card-small:nth-child(3) { animation-delay: 0.32s; }
+  .card-small:nth-child(4) { animation-delay: 0.42s; }
+  .card-small:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -8px #c9b39a; }
+
+  .card-small h4 { color: #624b2e; margin-bottom: 0.4rem; font-size: 1rem; display: flex; align-items: center; gap: 6px; }
+
+  /* Схемы */
+  .org-scheme { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.8rem 0; }
+  .org-level {
+    display: flex; align-items: center; gap: 1rem;
+    background: #f9f2e9; padding: 0.7rem 1.2rem; border-radius: 1rem;
+    border: 1px solid #dac09a;
+    animation: fadeInScale 0.8s var(--ease-out-expo) both;
+  }
+  .org-level:nth-child(1) { animation-delay: 0.10s; }
+  .org-level:nth-child(3) { animation-delay: 0.25s; }
+  .org-level:nth-child(5) { animation-delay: 0.40s; }
+  .org-level:nth-child(7) { animation-delay: 0.55s; }
+
+  .org-level .level-badge {
+    background: #b68b5c; color: #fff8ed; padding: 0.3rem 0.9rem;
+    border-radius: 30px; font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+  }
+  .org-level .level-text { font-size: 0.9rem; color: #3f3222; line-height: 1.45; }
+
+  .arrow-down {
+    text-align: center; color: #b68b5c; font-size: 1.2rem;
+    animation: bounceSmooth 2s ease-in-out infinite;
+  }
+  @keyframes bounceSmooth {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  .highlight-box {
+    background: #efe2d2; border-radius: 1rem; padding: 0.8rem 1.2rem;
+    margin: 0.6rem 0; border-left: 5px solid #9f7a50;
+    font-size: 0.9rem; line-height: 1.55; color: #3f3222;
+    animation: fadeUp 0.8s var(--ease-out-expo) both; animation-delay: 0.2s;
+  }
+
+  .split-scheme { display: flex; gap: 1rem; margin: 0.8rem 0; flex-wrap: wrap; }
+  .split-block {
+    flex: 1; min-width: 200px; background: #f9f2e9; border-radius: 1.2rem;
+    padding: 1rem; border: 2px solid #dac09a; text-align: center;
+    animation: fadeUp 0.9s var(--ease-out-expo) both;
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.4s;
+  }
+  .split-block:nth-child(1) { animation-delay: 0.10s; }
+  .split-block:nth-child(2) { animation-delay: 0.30s; }
+  .split-block:hover { transform: translateY(-5px); box-shadow: 0 14px 24px -10px #c9b39a; }
+
+  .split-block .split-icon {
+    font-size: 2rem; color: #8f7a5c; margin-bottom: 0.4rem;
+    animation: pulseSmooth 3s ease-in-out infinite;
+  }
+  @keyframes pulseSmooth {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+  .split-block h4 { color: #5d432b; font-size: 1rem; margin-bottom: 0.3rem; }
+  .split-block p { font-size: 0.85rem; color: #4b3a24; line-height: 1.45; }
+
+  /* Графики */
+  .chart-block {
+    background: #f9f2e9; border-radius: 1.4rem; padding: 1rem 1.2rem;
+    border: 1px solid #e0cfbb; margin: 0.6rem 0;
+    animation: fadeUp 0.9s var(--ease-out-expo) both;
+  }
+  .chart-block h4 {
+    color: #5d432b; font-size: 0.95rem; margin-bottom: 0.6rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .bar-chart {
+    display: flex; align-items: flex-end; gap: 1rem;
+    height: 140px; padding: 0.4rem 0.2rem 0; border-bottom: 2px solid #cbb69b;
+  }
+  .bar-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .bar-fill {
+    width: 100%; max-width: 50px;
+    background: linear-gradient(180deg, #c9a87c, #8f6e47);
+    border-radius: 8px 8px 0 0; height: 0;
+    animation: growBar 1.8s var(--ease-out-expo) forwards;
+    animation-delay: var(--delay);
+    box-shadow: 0 -2px 6px rgba(140, 110, 70, 0.2);
+  }
+  @keyframes growBar { from { height: 0; } to { height: var(--h); } }
+  .bar-label { font-size: 0.7rem; color: #6f4e2e; text-align: center; line-height: 1.2; }
+
+  .pie-wrap { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+  .pie {
+    width: 130px; height: 130px; border-radius: 50%;
+    background: conic-gradient(#b68b5c 0deg var(--angle), #dac09a var(--angle) 360deg);
+    box-shadow: 0 8px 18px -8px #b8a086;
+    animation: pieReveal 2s var(--ease-out-expo) forwards;
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  @keyframes pieReveal {
+    from { background: conic-gradient(#b68b5c 0deg 0deg, #dac09a 0deg 360deg); }
+    to   { background: conic-gradient(#b68b5c 0deg var(--angle), #dac09a var(--angle) 360deg); }
+  }
+  .pie::after {
+    content: attr(data-label); position: absolute; font-size: 0.9rem; font-weight: 700;
+    color: #4b3a24; background: #fcf8f0; width: 70px; height: 70px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 2px #e7d9c8;
+  }
+  .pie-legend { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8rem; color: #4b3a24; }
+  .pie-legend span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  .line-chart { width: 100%; height: 130px; }
+  .line-chart svg { width: 100%; height: 100%; overflow: visible; }
+  .line-path {
+    fill: none; stroke: #b68b5c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 600; stroke-dashoffset: 600;
+    animation: drawLine 2.6s var(--ease-out-expo) 0.3s forwards;
+  }
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+  .line-area { opacity: 0; animation: fadeArea 1.8s ease 1.2s forwards; }
+  @keyframes fadeArea { to { opacity: 0.4; } }
+
+  .counter-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0.6rem 0; }
+  .counter-card {
+    flex: 1; min-width: 130px; background: #f9f2e9; border-radius: 1.2rem;
+    padding: 0.9rem; border: 1px solid #e0cfbb; text-align: center;
+    animation: fadeInScale 0.9s var(--ease-out-expo) both;
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .counter-card:nth-child(1) { animation-delay: 0.10s; }
+  .counter-card:nth-child(2) { animation-delay: 0.22s; }
+  .counter-card:nth-child(3) { animation-delay: 0.34s; }
+  .counter-card:hover { transform: translateY(-3px); }
+  .counter-number { font-size: 1.6rem; font-weight: 800; color: #8f6e47; letter-spacing: -0.5px; }
+  .counter-label { font-size: 0.75rem; color: #6f4e2e; margin-top: 0.2rem; line-height: 1.3; }
+
+  .pulse-dot {
+    display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: #b68b5c; margin-right: 6px; animation: pulseDot 2s infinite;
+  }
+  @keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(182, 139, 92, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(182, 139, 92, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(182, 139, 92, 0); }
+  }
+
+  /* Источники */
+  .source-list { list-style: none; margin-top: 0.5rem; }
+  .source-list li {
+    padding: 0.5rem 0.8rem; margin: 0.35rem 0; background: #f6efe5;
+    border-radius: 0.8rem; font-size: 0.85rem; color: #3f3222;
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    border: 1px solid #e0cfbb; line-height: 1.45;
+  }
+  .source-list li i { color: #8f7a5c; margin-top: 0.15rem; min-width: 1.2rem; }
+
+  /* Навигация */
+  .nav-controls { display: flex; justify-content: center; align-items: center; gap: 2rem; margin-top: 0.8rem; }
+  .nav-btn {
+    background: #d9c3a9; border: none; border-radius: 60px; color: #3e2e1b;
+    font-size: 1.2rem; padding: 0.7rem 1.6rem; cursor: pointer; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 12px -6px #b8a086, 0 0 0 1px #f3ede4, 0 0 0 2px #c8b298;
+    transition: transform 0.4s var(--ease-out-expo), background 0.3s;
+  }
+  .nav-btn:hover:not(:disabled) { background: #ccb395; transform: scale(1.04); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .slide-number-indicator {
+    font-size: 1.1rem; background: #e2d0bb; padding: 0.45rem 1.2rem;
+    border-radius: 40px; color: #4b3924; font-weight: 600;
+    border: 1px solid #cbb69b; min-width: 110px; text-align: center;
+  }
+  .progress-container {
+    width: 100%; height: 8px; background: #decfbc; border-radius: 20px;
+    margin: 1rem 0 0.5rem; overflow: hidden; box-shadow: inset 0 1px 4px #c2b09b;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #b28b5e, #dbbd92, #a58253);
+    width: 0%; border-radius: 20px; transition: width 0.5s var(--ease-out-expo);
+  }
+
+  @media (max-width: 800px) {
+    .presentation-container { padding: 1rem; }
+    .slide-viewport { padding: 1rem; min-height: 620px; }
+    .slide-content { max-height: 540px; }
+    .title-slide h1 { font-size: 1.7rem; }
+    .grid-2col { grid-template-columns: 1fr; }
+    .nav-btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .split-scheme { flex-direction: column; }
+  }
+
+  /* ===== WOW-СЛОЙ ===== */
+  #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .presentation-container { z-index: 1; }
+  .slide-viewport { position: relative; overflow: hidden; }
+  .fx { position: absolute; inset: 0; z-index: 15; pointer-events: none; }
+  .wipe { position: absolute; inset: 0; z-index: 20; pointer-events: none; transform: translateX(-105%);
+    background: linear-gradient(100deg, #7a9a4f, #4f6b3a 60%, #3b5230); display: flex; align-items: center; justify-content: center;
+    color: rgba(233,243,216,.9); font-size: 5rem; }
+  .wipe.go { animation: wipe .75s cubic-bezier(.77,0,.18,1); }
+  @keyframes wipe { 0% { transform: translateX(-105%); } 45%, 55% { transform: translateX(0); } 100% { transform: translateX(105%); } }
+
+  .rv { opacity: 0; transform: translateY(30px) scale(.97); filter: blur(6px); animation: none !important;
+    transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo), filter .8s; }
+  .rv.in { opacity: 1; transform: none; filter: none; }
+  .rv:not(.in) * { animation-play-state: paused !important; }
+  .rv.done { transition: transform .35s var(--ease-out-expo), background .3s, box-shadow .3s; }
+  .rv.in i.fas:not(.big) { animation: iconPop .8s .15s both cubic-bezier(.34,1.56,.64,1); }
+  @keyframes iconPop { from { transform: scale(0) rotate(-120deg); } to { transform: none; } }
+
+  .w { display: inline-block; opacity: 0; animation: wIn .8s calc(.25s + var(--i) * 55ms) var(--ease-out-expo) forwards; }
+  @keyframes wIn { from { opacity: 0; transform: translateY(.7em) rotate(5deg); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+  .slide-content > h2 { position: relative; padding-bottom: .5rem; }
+  .slide-content > h2::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px;
+    background: linear-gradient(90deg, #b68b5c, #7a9a4f); animation: ul 1.1s .5s var(--ease-out-expo) forwards; }
+  @keyframes ul { to { width: min(100%, 280px); } }
+  .slide-content > h2 > i { animation: iconPop .9s .2s both cubic-bezier(.34,1.56,.64,1); }
+
+  .highlight-box { position: relative; overflow: hidden; }
+  .highlight-box::after { content: ""; position: absolute; top: 0; left: -60%; width: 35%; height: 100%; transform: skewX(-20deg);
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.6), transparent); animation: shine 4.5s 1.5s infinite; }
+  @keyframes shine { 0% { left: -60%; } 35%, 100% { left: 130%; } }
+
+  .org-level { transition: transform .5s var(--ease-out-expo), box-shadow .5s, background .5s; }
+  .org-level.active { background: #efe0c8; transform: scale(1.015); box-shadow: 0 0 0 2px #b68b5c, 0 12px 26px -8px rgba(143,110,71,.5); }
+  .org-level.active .level-badge { background: #6f8f4e; animation: pulseDot 1.3s; }
+  .org-scheme .arrow-down { opacity: 0; transition: font-size .4s, color .4s, text-shadow .4s;
+    animation: bounceSmooth 2s ease-in-out infinite, arrIn .6s forwards; }
+  .org-scheme .arrow-down:nth-child(2) { animation-delay: 0s, .3s; } .org-scheme .arrow-down:nth-child(4) { animation-delay: 0s, .55s; }
+  .org-scheme .arrow-down:nth-child(6) { animation-delay: 0s, .8s; }
+  @keyframes arrIn { to { opacity: 1; } }
+  .arrow-down.flow { color: #4f7a35; text-shadow: 0 0 14px #8fbf63; font-size: 1.8rem; }
+
+  .counter-card { position: relative; overflow: hidden; }
+  .counter-card::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: linear-gradient(90deg, #b68b5c, #7a9a4f);
+    transform: scaleX(0); transform-origin: left; transition: transform 1.6s .3s var(--ease-out-expo); }
+  .counter-card.in::before { transform: scaleX(1); }
+  .bar-fill { position: relative; overflow: hidden; }
+  .bar-fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.35), transparent 40%, rgba(255,255,255,.15) 70%, transparent);
+    background-size: 100% 300%; animation: bar 2.4s linear infinite; }
+  @keyframes bar { from { background-position: 0 0; } to { background-position: 0 300%; } }
+
+  .more { position: absolute; bottom: 14px; left: 0; right: 0; margin: auto; width: max-content; background: #b68b5c; color: #fff; padding: .3rem 1rem;
+    border-radius: 30px; font-size: .8rem; opacity: 0; pointer-events: none; transition: opacity .4s; z-index: 12; animation: bounceSmooth 1.6s infinite; }
+  .more.on { opacity: .95; }
+
+  /* титульный слайд */
+  .title-slide { position: relative; min-height: 540px; overflow: hidden; border-radius: 1.5rem; }
+  .title-slide > * { position: relative; z-index: 1; }
+  .title-slide > .hero { position: absolute; left: 0; right: 0; bottom: 0; height: 64%; z-index: 0; pointer-events: none; }
+  .hero svg { width: 100%; height: 100%; }
+  .city-date { background: rgba(252,248,240,.85); padding: .2rem 1.1rem; border-radius: 20px; }
+  .pg { transform-box: fill-box; transform-origin: 50% 100%; animation: pgrow 1s var(--d) both cubic-bezier(.34,1.56,.64,1), sw 5s calc(var(--d) + 1s) ease-in-out infinite alternate; }
+  @keyframes pgrow { from { transform: scale(0); } }
+  @keyframes sw { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  .rays { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+  .bird { fill: none; stroke: #6f4e2e; stroke-width: 2; stroke-linecap: round; animation: fly 16s linear infinite; animation-delay: var(--d); transform: translateX(-60px); }
+  .cloud { fill: #fffaf0; opacity: .85; animation: drift 40s linear infinite alternate; }
+  @keyframes fly { to { transform: translate(900px, -50px); } }
+  @keyframes drift { to { transform: translateX(90px); } }
+
+  /* виджеты */
+  .wgt h4 i { color: #6f8f4e; }
+  .wnote { margin-top: .6rem; font-size: .85rem; color: #5d432b; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .b { background: #d9c3a9; border: 0; border-radius: 30px; padding: .35rem 1rem; cursor: pointer; font-weight: 600; color: #3e2e1b; transition: .3s; }
+  .b:hover { background: #c9ad8a; transform: scale(1.05); }
+  .lnk { cursor: pointer; text-decoration: underline; color: #8f6e47; }
+  .plant { position: relative; height: 170px; border-radius: 14px; overflow: hidden; cursor: crosshair;
+    background: radial-gradient(120% 70% at 50% 125%, #a9bf7a 0 55%, transparent 56%), linear-gradient(#f9ecc9, #e8f0d2); }
+  .plant .hint { position: absolute; top: 8px; left: 12px; font-size: .75rem; color: #7b6a4a; animation: pulseSmooth 2.5s infinite; }
+  .tr { position: absolute; transform-origin: 50% 100%; color: #6f8f4e; animation: grow 1s cubic-bezier(.34,1.56,.64,1) both; }
+  .tr.fa-tree { animation: grow 1s cubic-bezier(.34,1.56,.64,1) both, sway 4s 1s ease-in-out infinite alternate; }
+  @keyframes grow { from { transform: scale(0); } }
+  @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  .fire { width: 100%; height: auto; border-radius: 12px; cursor: crosshair; display: block; }
+  .radar-w { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .rl { display: flex; flex-direction: column; gap: .6rem; font-size: .9rem; color: #4b3a24; }
+  .radar { position: relative; width: 170px; height: 170px; border-radius: 50%; flex: none; overflow: hidden; background: repeating-radial-gradient(circle, transparent 0 27px, rgba(111,143,78,.45) 28px 29px), #1f3322; box-shadow: 0 0 0 3px #b68b5c, 0 10px 24px -8px #2d4a2a; }
+  .radar::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49.6%, rgba(111,143,78,.5) 50%, transparent 50.4%), linear-gradient(transparent 49.6%, rgba(111,143,78,.5) 50%, transparent 50.4%); }
+  .sw2 { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, rgba(143,215,96,.7) 360deg); animation: spin 3s linear infinite; }
+  .bl { position: absolute; width: 9px; height: 9px; margin: -4px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px #ff8c1a; opacity: .15; animation: blip 3s infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes blip { 0% { opacity: 1; transform: scale(1.8); } 35%, 100% { opacity: .15; transform: scale(1); } }
+  .carbon { position: relative; height: 150px; overflow: hidden; }
+  .carbon .big { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 6rem; color: #5f8a3f; animation: pulseSmooth 3s infinite; }
+  .cb { position: absolute; top: var(--y); font-weight: 700; font-size: .85rem; color: #7b6a4a; opacity: 0; animation: cin 3.4s linear infinite; }
+  .cb.o { color: #3f8f3a; animation-name: cout; }
+  @keyframes cin { 0% { left: 2%; opacity: 0; } 15%, 75% { opacity: 1; } 100% { left: 42%; opacity: 0; } }
+  @keyframes cout { 0% { left: 56%; opacity: 0; } 15%, 75% { opacity: 1; } 100% { left: 92%; opacity: 0; } }
+  .tl { position: relative; display: flex; justify-content: space-between; padding-top: 34px; margin: .4rem 0; }
+  .tlb { position: absolute; top: 14px; left: 6%; height: 4px; width: 0; background: linear-gradient(90deg, #b68b5c, #6f8f4e); border-radius: 4px; }
+  .in .tlb { animation: tlw 2.2s .3s var(--ease-out-expo) forwards; }
+  @keyframes tlw { to { width: 88%; } }
+  .tn { flex: 1; text-align: center; opacity: 0; font-size: .8rem; color: #4b3a24; position: relative; }
+  .in .tn { animation: fadeUp .8s calc(.4s + var(--k) * .5s) var(--ease-out-expo) forwards; }
+  .tn i { position: absolute; top: -28px; left: 50%; margin-left: -9px; width: 18px; height: 18px; border-radius: 50%; background: #fcf8f0; border: 4px solid #b68b5c; }
+  .tn b { display: block; font-size: 1.3rem; color: #8f6e47; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; filter: none; } * { animation-duration: .01s !important; } }
+</style>
+</head>
+<body>
+<div class="presentation-container">
+  <div class="slide-viewport" id="slideViewport">
+    <div class="slide-header">
+      <div class="slide-counter" id="slideCounter">1 / 60</div>
+      <div class="slide-title-badge"><i class="fas fa-tree"></i> Лесное хозяйство КР · управление</div>
+    </div>
+    <div class="slide-content" id="slideContent"></div>
+  </div>
+  <div class="progress-container"><div class="progress-fill" id="progressFill" style="width: 1.67%;"></div></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" disabled><i class="fas fa-chevron-left"></i> Назад</button>
+    <div class="slide-number-indicator" id="slideNumberIndicator">1 / 60</div>
+    <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i> Вперёд</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const slidesData = [];
+
+  // ============ 1. ТИТУЛЬНЫЙ ============
+  slidesData.push({
+    content: `
+      <div class="title-slide">
+        <h1>Органы управления лесным хозяйством</h1>
+        <h2>(для объектов, расположенных на землях лесного фонда Кыргызской Республики)</h2>
+        <div class="univ-info">
+          <p><i class="fas fa-university"></i> Национальный аграрный университет имени К.И.Скрябина</p>
+          <p><i class="fas fa-building"></i> Факультет гидромелиорации, экологии и землеустройства</p>
+          <p><i class="fas fa-globe"></i> Кафедра земельного и водного менеджмента</p>
+          <p><i class="fas fa-book-open"></i> Дисциплина: Экологическое право</p>
+        </div>
+        <div class="student-list">
+          <span><i class="fas fa-user-graduate"></i> Ваше имя</span>
+        </div>
+        <div class="teacher"><i class="fas fa-chalkboard-teacher"></i> Проверяет: Имя преподавателя</div>
+        <div class="city-date"><i class="fas fa-calendar-alt"></i> Бишкек · 2026</div>
+      </div>
+    `
+  });
+
+  // ============ 2. ВВЕДЕНИЕ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-leaf"></i> Введение: почему управление лесами Кыргызстана — особая задача</h2>
+      <p class="body-text">
+        Кыргызстан — горная страна, где леса занимают лишь около 5,6% территории (примерно 1,1 млн га). 
+        Несмотря на небольшую площадь, они выполняют критически важные функции: регулируют водный баланс рек, 
+        защищают склоны от эрозии и селей, сохраняют биоценозы. Особую ценность представляют орехоплодные леса 
+        (Арстанбап, Кызыл-Ункур), не имеющие аналогов в мире. Управление лесным фондом в КР регулируется 
+        Лесным кодексом 1999 года № 66 с изменениями, последние из которых приняты 7 февраля 2024 года.
+      </p>
+      <p class="body-text">
+        В отличие от России, где лесной фонд огромен и управление централизовано, в Кыргызстане ключевую роль 
+        играют лесхозы и территориальные органы, а законодательство совсем недавно претерпело реформу, 
+        направленную на разделение контрольно-регулирующих и хозяйственных функций. Именно поэтому 
+        анализ системы органов управления лесным хозяйством КР актуален и практически значим.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-pie"></i> Доля лесного фонда в земельном фонде КР</h4>
+        <div class="pie-wrap">
+          <div class="pie" style="--angle: 20deg;" data-label="5.6%"></div>
+          <div class="pie-legend">
+            <span><span class="dot" style="background:#b68b5c;"></span> Лесной фонд — 5.6%</span>
+            <span><span class="dot" style="background:#dac09a;"></span> Прочие земли — 94.4%</span>
+          </div>
+        </div>
+      </div>
+      <ul class="content-list">
+        <li><i class="fas fa-check-circle"></i> Лесной фонд КР — исключительная государственная собственность.</li>
+        <li><i class="fas fa-check-circle"></i> Участки предоставляются в пользование организациям, гражданам КР, иностранным лицам и международным организациям.</li>
+        <li><i class="fas fa-check-circle"></i> Цель работы — проанализировать органы управления лесным хозяйством именно КР.</li>
+      </ul>
+    `
+  });
+
+  // ============ 3. ЛЕСНОЙ ФОНД ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-tree"></i> Понятие и правовой режим лесного фонда КР</h2>
+      <p class="body-text">
+        Государственный лесной фонд находится в исключительной собственности Кыргызской Республики. 
+        Леса не могут быть в частной собственности, за исключением частных лесных угодий для искусственного 
+        выращивания леса на неиспользуемых землях. Земли лесного фонда, подпадающие под земельную амнистию, 
+        переводятся в категорию «Земли населённых пунктов». Участки лесного фонда предоставляются в бессрочное 
+        пользование территориальным государственным органам управления лесным хозяйством, а также могут 
+        передаваться в аренду для культурно-оздоровительных, научных и природоохранных целей.
+      </p>
+      <p class="body-text">
+        Особенность КР — высокая доля защитных лесов, произрастающих на горных склонах. Здесь запрещены или 
+        строго ограничены рубки главного пользования, поскольку леса выполняют водорегулирующие, 
+        почвозащитные, санитарно-гигиенические и оздоровительные функции. Орехоплодные насаждения отнесены 
+        к особо ценным. Правовой режим земель лесного фонда определяется Лесным кодексом КР, Земельным 
+        кодексом КР и подзаконными актами.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-bar"></i> Распределение лесов КР по целевому назначению (условно, %)</h4>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill" style="--h: 70%; --delay: 0.2s;"></div><div class="bar-label">Защитные</div></div>
+          <div class="bar-item"><div class="bar-fill" style="--h: 20%; --delay: 0.4s;"></div><div class="bar-label">Орехоплодные</div></div>
+          <div class="bar-item"><div class="bar-fill" style="--h: 10%; --delay: 0.6s;"></div><div class="bar-label">Прочие</div></div>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <i class="fas fa-gavel"></i> <strong>Важно:</strong> Рубки главного пользования в лесах КР в большинстве случаев запрещены или строго ограничены, поскольку леса отнесены к защитным.
+      </div>
+    `
+  });
+
+  // ============ 4. СИСТЕМА ОРГАНОВ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-sitemap"></i> Система органов управления лесным хозяйством КР</h2>
+      <p class="body-text">
+        Управление построено по иерархическому принципу и включает четыре уровня: высший (Правительство КР), 
+        центральный (Государственное агентство охраны окружающей среды и лесного хозяйства), территориальный 
+        (территориальные государственные органы управления лесным хозяйством) и местный (лесхозы). 
+        Каждый уровень выполняет свои функции, закреплённые в Лесном кодексе КР и положениях об органах.
+      </p>
+      <p class="body-text">
+        Правительство КР осуществляет право собственности на лесной фонд и определяет государственную политику. 
+        Госагентство реализует политику, координирует работу подведомственных органов, ведёт лесной кадастр 
+        и мониторинг. Территориальные органы получают участки лесного фонда в бессрочное пользование и 
+        осуществляют оперативное управление. Лесхозы выполняют лесохозяйственные работы непосредственно на местах.
+      </p>
+      <div class="org-scheme">
+        <div class="org-level"><span class="level-badge">ВЫСШИЙ</span><span class="level-text"><strong>Правительство КР</strong> — право собственности на лесной фонд, политика.</span></div>
+        <div class="arrow-down"><i class="fas fa-arrow-down"></i></div>
+        <div class="org-level"><span class="level-badge">ЦЕНТРАЛЬНЫЙ</span><span class="level-text"><strong>Госагентство охраны окружающей среды и лесного хозяйства</strong> — реализация политики, координация.</span></div>
+        <div class="arrow-down"><i class="fas fa-arrow-down"></i></div>
+        <div class="org-level"><span class="level-badge">ТЕРРИТОРИАЛЬНЫЙ</span><span class="level-text"><strong>Территориальные госорганы управления лесным хозяйством</strong> — бессрочное пользование участками.</span></div>
+        <div class="arrow-down"><i class="fas fa-arrow-down"></i></div>
+        <div class="org-level"><span class="level-badge">МЕСТНЫЙ</span><span class="level-text"><strong>Лесхозы</strong> — охрана, защита, воспроизводство на местах.</span></div>
+      </div>
+    `
+  });
+
+  // ============ 5. РЕФОРМА 2024 ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-divide"></i> Ключевое новшество 2024 года: разделение функций лесхозов</h2>
+      <p class="body-text">
+        Закон КР от 7 февраля 2024 года «О внесении изменений в Лесной кодекс КР» предусматривает разделение 
+        функций лесхозов. Ранее лесхозы одновременно выполняли контрольные и хозяйственные задачи, что 
+        создавало конфликт интересов: один и тот же орган проверял и свою же деятельность. Теперь полномочия 
+        должны быть чётко разграничены: контрольно-регулирующие функции передаются государственным органам 
+        управления, а хозяйственные остаются у лесхозов.
+      </p>
+      <p class="body-text">
+        Кроме того, введено понятие «лесокультурного фонда» — это позволяет осуществлять лесопосадки на 
+        нелесных землях государственного лесного фонда. Такая мера особенно важна для Кыргызстана, где 
+        площадь лесов невелика и каждый гектар на счету. Реформа должна повысить эффективность надзора 
+        и снизить коррупционные риски в лесной отрасли.
+      </p>
+      <div class="split-scheme">
+        <div class="split-block">
+          <div class="split-icon"><i class="fas fa-balance-scale"></i></div>
+          <h4>Лесоуправленческие (контрольно-регулирующие)</h4>
+          <p>Контроль за использованием лесов, надзор, регулирование, учёт. Передаются государственным органам управления.</p>
+        </div>
+        <div class="split-block">
+          <div class="split-icon"><i class="fas fa-tools"></i></div>
+          <h4>Лесохозяйственные</h4>
+          <p>Непосредственные работы: посадка, уход, охрана от пожаров, заготовка. Остаются у лесхозов.</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <i class="fas fa-lightbulb"></i> <strong>Дополнительно:</strong> Разрешены лесопосадки на нелесных землях государственного лесного фонда — введён лесокультурный фонд.
+      </div>
+    `
+  });
+
+  // ============ 6. ЛЕСХОЗЫ + СЧЁТЧИКИ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-tree"></i> Лесхозы — основное звено на местах</h2>
+      <p class="body-text">
+        Лесхозы являются территориальными государственными органами управления лесным хозяйством. Они 
+        получают участки лесного фонда в бессрочное (без указания срока) пользование и выполняют 
+        лесохозяйственные мероприятия: посадку, уход, санитарные рубки, охрану от пожаров, защиту от 
+        вредителей и болезней. После реформы 2024 года контрольные функции должны быть переданы отдельным 
+        государственным органам, чтобы избежать конфликта интересов.
+      </p>
+      <p class="body-text">
+        Лесхозы подчиняются Государственному агентству охраны окружающей среды и лесного хозяйства. 
+        Наиболее значимые из них — лесхозы в районах произрастания орехоплодных лесов (Арстанбап, 
+        Кызыл-Ункур), где особенно важен строгий контроль за использованием и охраной уникальных насаждений. 
+        От работы лесхозов напрямую зависит состояние лесного фонда на местах.
+      </p>
+      <div class="counter-row">
+        <div class="counter-card"><div class="counter-number" data-target="5.6">0</div><div class="counter-label">% территории КР — леса</div></div>
+        <div class="counter-card"><div class="counter-number" data-target="1.1">0</div><div class="counter-label">млн га лесного фонда</div></div>
+        <div class="counter-card"><div class="counter-number" data-target="2024">0</div><div class="counter-label">год реформы лесхозов</div></div>
+      </div>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Бессрочное пользование участками лесного фонда.</li>
+        <li><i class="fas fa-check"></i> Выполнение лесохозяйственных мероприятий.</li>
+        <li><i class="fas fa-check"></i> Подчинение Госагентству.</li>
+      </ul>
+    `
+  });
+
+  // ============ 7. ПОЛНОМОЧИЯ ПРАВИТЕЛЬСТВА ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-landmark"></i> Полномочия Правительства КР в лесной сфере</h2>
+      <p class="body-text">
+        Правительство КР является высшим исполнительным органом, осуществляющим право собственности на 
+        государственный лесной фонд. Оно определяет основные направления государственной политики в области 
+        лесного хозяйства, утверждает государственные программы развития лесов, принимает решения о 
+        предоставлении лесных участков в пользование и аренду, а также об изъятии земель лесного фонда для 
+        государственных нужд.
+      </p>
+      <p class="body-text">
+        Кроме того, Правительство координирует деятельность министерств и ведомств в лесной сфере, обеспечивает 
+        выполнение международных обязательств КР по сохранению лесов и биоразнообразия. В его ведении — 
+        утверждение положений о государственных органах управления лесным хозяйством и контроль за их 
+        деятельностью. Правительство также утверждает правила пожарной безопасности и санитарные правила 
+        в лесах КР.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Осуществляет право собственности на лесной фонд.</li>
+        <li><i class="fas fa-check"></i> Определяет государственную политику в области лесов.</li>
+        <li><i class="fas fa-check"></i> Утверждает государственные программы развития лесного хозяйства.</li>
+        <li><i class="fas fa-check"></i> Принимает решения о предоставлении и изъятии лесных участков.</li>
+        <li><i class="fas fa-check"></i> Координирует министерства и ведомства в лесной сфере.</li>
+      </ul>
+    `
+  });
+
+  // ============ 8. ГОСАГЕНТСТВО ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-building"></i> Государственное агентство охраны окружающей среды и лесного хозяйства</h2>
+      <p class="body-text">
+        Госагентство — центральный уполномоченный орган в области лесного хозяйства. Оно реализует 
+        государственную политику в сфере охраны, защиты, воспроизводства и использования лесов, 
+        координирует деятельность территориальных органов и лесхозов. В его ведении — ведение лесного 
+        кадастра, учёта и мониторинга лесов, разработка нормативных документов, подготовка отчётов о 
+        состоянии лесного фонда.
+      </p>
+      <p class="body-text">
+        Агентство также обеспечивает выполнение международных проектов и программ по сохранению лесов, 
+        взаимодействует с научными и образовательными учреждениями. После реформы 2024 года на него 
+        возлагается часть контрольно-регулирующих функций, ранее принадлежавших лесхозам. Это должно 
+        повысить объективность надзора и улучшить управляемость отраслью.
+      </p>
+      <div class="highlight-box">
+        <span class="pulse-dot"></span> <strong>Реформа 2024:</strong> разделение функций лесхозов на лесоуправленческие (контрольно-регулирующие) и лесохозяйственные.
+      </div>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Реализация государственной политики в лесной сфере.</li>
+        <li><i class="fas fa-check"></i> Ведение лесного кадастра и мониторинга.</li>
+        <li><i class="fas fa-check"></i> Координация территориальных органов и лесхозов.</li>
+        <li><i class="fas fa-check"></i> Участие в международных проектах.</li>
+      </ul>
+    `
+  });
+
+  // ============ 9. РАЗГРАНИЧЕНИЕ ПОЛНОМОЧИЙ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-gavel"></i> Разграничение полномочий в КР</h2>
+      <p class="body-text">
+        Чёткое разграничение полномочий между уровнями власти — залог эффективного управления лесным 
+        хозяйством. Правительство КР как собственник лесного фонда отвечает за стратегическое планирование 
+        и утверждение программ. Госагентство реализует политику, координирует работу и ведёт учёт. 
+        Территориальные органы осуществляют оперативное управление участками, предоставленными им в 
+        бессрочное пользование.
+      </p>
+      <p class="body-text">
+        Лесхозы выполняют непосредственные лесохозяйственные работы: посадку, уход, охрану, защиту. 
+        После реформы 2024 года контрольные функции должны быть отделены от хозяйственных, чтобы 
+        исключить конфликт интересов. Такое разграничение соответствует принципам устойчивого управления 
+        лесами и повышает ответственность каждого органа за свой участок работы.
+      </p>
+      <div class="grid-2col">
+        <div class="card-small"><h4><i class="fas fa-landmark"></i> Правительство КР</h4>Собственник лесного фонда, стратегическое планирование, утверждение программ.</div>
+        <div class="card-small"><h4><i class="fas fa-building"></i> Госагентство</h4>Реализация политики, координация, лесной кадастр, мониторинг.</div>
+        <div class="card-small"><h4><i class="fas fa-map"></i> Территориальные органы</h4>Бессрочное пользование участками, оперативное управление.</div>
+        <div class="card-small"><h4><i class="fas fa-tree"></i> Лесхозы</h4>Лесохозяйственные работы, охрана, защита, воспроизводство.</div>
+      </div>
+    `
+  });
+
+  // ============ 10. КОНТРОЛЬ + ЛИНЕЙНЫЙ ГРАФИК ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-shield-alt"></i> Государственный контроль в области лесного хозяйства КР</h2>
+      <p class="body-text">
+        Государственный контроль осуществляется Госагентством и его территориальными подразделениями. 
+        Проверяется соблюдение лесного законодательства, правил пожарной безопасности, санитарных норм. 
+        По результатам проверок выдаются предписания об устранении нарушений, виновные лица привлекаются 
+        к административной, уголовной или гражданско-правовой ответственности.
+      </p>
+      <p class="body-text">
+        До реформы 2024 года лесхозы сами контролировали свою же хозяйственную деятельность, что снижало 
+        эффективность надзора. После разделения функций контрольные полномочия передаются государственным 
+        органам управления, не связанным с хозяйственной деятельностью. Это должно повысить объективность 
+        проверок и снизить уровень нарушений.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-line"></i> Динамика выявленных нарушений (условные данные)</h4>
+        <div class="line-chart">
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b68b5c" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#b68b5c" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="line-area" d="M0,80 L30,70 L60,75 L90,50 L120,55 L150,40 L180,45 L210,30 L240,35 L270,20 L300,25 L300,100 L0,100 Z" fill="url(#areaGrad)"/>
+            <path class="line-path" d="M0,80 L30,70 L60,75 L90,50 L120,55 L150,40 L180,45 L210,30 L240,35 L270,20 L300,25" />
+          </svg>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#6f4e2e; margin-top:4px;">
+          <span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ 11. ЛЕСНОЙ КАДАСТР ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-database"></i> Лесной кадастр и учёт лесов КР</h2>
+      <p class="body-text">
+        Лесной кадастр — систематизированный свод сведений о правовом режиме лесного фонда, 
+        количественном и качественном состоянии лесов, их экономической оценке. Ведение лесного кадастра 
+        и учёта лесов возложено на уполномоченный орган — Государственное агентство охраны окружающей 
+        среды и лесного хозяйства. Данные кадастра используются для планирования лесного хозяйства, 
+        контроля за использованием и воспроизводством лесов.
+      </p>
+      <p class="body-text">
+        Кадастр включает сведения о площади лесов, их составе, возрасте, запасе древесины, целевом 
+        назначении, об арендаторах и обременениях. На основе кадастровых данных разрабатываются 
+        лесоустроительные проекты и планы ведения лесного хозяйства. В перспективе предусматривается 
+        создание электронного лесного кадастра, что упростит доступ к информации и повысит прозрачность 
+        управления.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Ведётся Госагентством и территориальными органами.</li>
+        <li><i class="fas fa-check"></i> Включает данные о площади, составе, возрасте, запасе древесины.</li>
+        <li><i class="fas fa-check"></i> Служит основой для лесоустройства и планирования.</li>
+        <li><i class="fas fa-check"></i> Перспектива — электронный лесной кадастр.</li>
+      </ul>
+    `
+  });
+
+  // ============ 12. ИСПОЛЬЗОВАНИЕ ЛЕСОВ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-hand-holding-heart"></i> Использование лесного фонда в КР</h2>
+      <p class="body-text">
+        Участки лесного фонда предоставляются в пользование для целей, предусмотренных статьёй 48 Лесного 
+        кодекса КР. Пользователями могут быть организации и граждане КР, иностранные юридические и 
+        физические лица, международные организации. Аренда допускается для культурно-оздоровительных, 
+        научно-исследовательских, природоохранных целей. Заготовка древесины ограничена, поскольку 
+        большинство лесов отнесены к защитным.
+      </p>
+      <p class="body-text">
+        Лесные пользования являются платными. Средства поступают в бюджет и направляются на нужды лесного 
+        хозяйства: охрану, защиту, воспроизводство лесов, содержание лесхозов. Порядок предоставления 
+        участков в пользование определяется Лесным кодексом и другими нормативными актами КР. 
+        Лесопользователи обязаны соблюдать лесохозяйственные требования и нести ответственность за 
+        состояние предоставленных участков.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Пользование для целей, предусмотренных ст. 48 Лесного кодекса КР.</li>
+        <li><i class="fas fa-check"></i> Пользователи — организации и граждане КР, иностранные лица, международные организации.</li>
+        <li><i class="fas fa-check"></i> Аренда для культурно-оздоровительных, научных, природоохранных целей.</li>
+        <li><i class="fas fa-check"></i> Платность лесных пользований.</li>
+      </ul>
+    `
+  });
+
+  // ============ 13. ВОСПРОИЗВОДСТВО + СТОЛБИКИ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-seedling"></i> Воспроизводство лесов в КР</h2>
+      <p class="body-text">
+        Воспроизводство лесов включает лесовосстановление и лесоразведение на землях лесного фонда. 
+        С 2024 года введено понятие лесокультурного фонда, что позволяет осуществлять лесопосадки на 
+        нелесных землях государственного лесного фонда. Выращивание посадочного материала ведётся в 
+        лесных питомниках, где особое внимание уделяется орехоплодным породам.
+      </p>
+      <p class="body-text">
+        Финансирование лесовосстановления осуществляется из республиканского бюджета и за счёт 
+        лесопользователей. Приоритет — восстановление орехоплодных лесов (Арстанбап, Кызыл-Ункур), 
+        являющихся уникальными экосистемами. Регулярно проводятся мероприятия по содействию естественному 
+        возобновлению лесов, посадке саженцев, уходу за молодыми насаждениями.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-bar"></i> Площадь лесовосстановления (условно, тыс. га)</h4>
+        <div class="bar-chart">
+          <div class="bar-item"><div class="bar-fill" style="--h: 45%; --delay: 0.2s;"></div><div class="bar-label">2021</div></div>
+          <div class="bar-item"><div class="bar-fill" style="--h: 55%; --delay: 0.4s;"></div><div class="bar-label">2022</div></div>
+          <div class="bar-item"><div class="bar-fill" style="--h: 60%; --delay: 0.6s;"></div><div class="bar-label">2023</div></div>
+          <div class="bar-item"><div class="bar-fill" style="--h: 75%; --delay: 0.8s;"></div><div class="bar-label">2024</div></div>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ 14. ОХРАНА ОТ ПОЖАРОВ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-fire-extinguisher"></i> Охрана лесов от пожаров в КР</h2>
+      <p class="body-text">
+        Лесхозы и специализированные подразделения обеспечивают противопожарные мероприятия: мониторинг 
+        пожарной опасности, наземное патрулирование, профилактические беседы с населением. В горных 
+        условиях особенно важна оперативность реагирования, поэтому налажено взаимодействие с МЧС КР и 
+        местными властями. Правила пожарной безопасности обязательны для всех пользователей лесов.
+      </p>
+      <p class="body-text">
+        Горный рельеф затрудняет тушение пожаров, особенно в отдалённых лесхозах. Поэтому приоритет 
+        отдаётся профилактике: контролю за разведением костров, ограничению посещения лесов в пожароопасный 
+        период, информированию населения. Лесхозы оснащаются противопожарной техникой и инвентарём, 
+        проводится обучение работников действиям в условиях пожара.
+      </p>
+      <div class="card-small" style="margin-top:0.5rem;">
+        <h4><i class="fas fa-exclamation-triangle"></i> Вызов</h4>
+        Горный рельеф затрудняет тушение пожаров, особенно в отдалённых лесхозах.
+      </div>
+    `
+  });
+
+  // ============ 15. ЗАЩИТА ЛЕСОВ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-bug"></i> Защита лесов от вредителей и болезней</h2>
+      <p class="body-text">
+        Защита лесов включает лесопатологические обследования и мониторинг, санитарные рубки и 
+        профилактические мероприятия. Особое внимание уделяется состоянию орехоплодных насаждений, 
+        которые являются особо ценными. Ответственность за проведение защитных мер на арендованных 
+        участках несут лесопользователи.
+      </p>
+      <p class="body-text">
+        Вредители и болезни могут нанести значительный ущерб лесному фонду, особенно в условиях 
+        изменения климата. Регулярные обследования позволяют своевременно выявлять очаги поражения и 
+        принимать меры. Лесхозы проводят санитарные рубки, убирают захламлённость, создают условия для 
+        естественного возобновления лесов.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Лесопатологические обследования и мониторинг.</li>
+        <li><i class="fas fa-check"></i> Санитарные рубки и профилактические мероприятия.</li>
+        <li><i class="fas fa-check"></i> Контроль за состоянием орехоплодных насаждений.</li>
+        <li><i class="fas fa-check"></i> Ответственность лесопользователей за защитные меры.</li>
+      </ul>
+    `
+  });
+
+  // ============ 16. ООПТ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-tree"></i> Леса на особо охраняемых природных территориях КР</h2>
+      <p class="body-text">
+        В Кыргызстане созданы заповедники, национальные парки, заказники, где леса имеют особый режим 
+        охраны. Управление ООПТ осуществляется специальными администрациями, которые взаимодействуют с 
+        Госагентством и лесхозами. В границах ООПТ ограничивается хозяйственная деятельность, 
+        несовместимая с целями охраны.
+      </p>
+      <p class="body-text">
+        Орехоплодные леса Арстанбапа имеют статус особо ценных и находятся под усиленной охраной. 
+        ООПТ играют ключевую роль в сохранении биоразнообразия горных экосистем, научных исследованиях 
+        и экологическом просвещении. Развитие экотуризма на ООПТ должно осуществляться без ущерба для 
+        природы.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Заповедники, национальные парки, заказники.</li>
+        <li><i class="fas fa-check"></i> Специальные администрации ООПТ.</li>
+        <li><i class="fas fa-check"></i> Особый режим охраны лесов.</li>
+        <li><i class="fas fa-check"></i> Орехоплодные леса Арстанбапа — особо ценные.</li>
+      </ul>
+    `
+  });
+
+  // ============ 17. ЭКОНОМИКА + КРУГОВАЯ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-coins"></i> Экономические механизмы в лесном хозяйстве КР</h2>
+      <p class="body-text">
+        Лесные пользования являются платными. Средства от аренды и заготовки поступают в бюджет и 
+        направляются на нужды лесного хозяйства. Кроме того, средства от привлечения к ответственности 
+        за нарушения лесного законодательства направляются на мероприятия по учёту, охране, защите 
+        лесов, лесоразведению и выплату лицам, выявившим нарушения.
+      </p>
+      <p class="body-text">
+        Финансирование лесного хозяйства осуществляется из республиканского бюджета, доходов от лесных 
+        пользований, штрафов и возмещения ущерба, а также международных грантов и технической помощи. 
+        Структура финансирования показывает, что основная нагрузка ложится на государственный бюджет, 
+        что требует постоянного внимания к эффективности расходов.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-pie"></i> Структура финансирования (условно)</h4>
+        <div class="pie-wrap">
+          <div class="pie" style="--angle: 216deg;" data-label="60%"></div>
+          <div class="pie-legend">
+            <span><span class="dot" style="background:#b68b5c;"></span> Республиканский бюджет — 60%</span>
+            <span><span class="dot" style="background:#dac09a;"></span> Лесные доходы и гранты — 40%</span>
+          </div>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ 18. ГОСПРОГРАММЫ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-chart-line"></i> Государственные программы развития лесов КР</h2>
+      <p class="body-text">
+        В Кыргызстане реализуются государственные программы, направленные на восстановление и сохранение 
+        лесов, особенно орехоплодных. Программы включают мероприятия по лесоразведению на деградированных 
+        землях, поддержку лесхозов и питомников, а также целевые показатели по площади лесовосстановления.
+      </p>
+      <p class="body-text">
+        Особое внимание уделяется сохранению уникальных орехоплодных лесов Арстанбапа и Кызыл-Ункура, 
+        которые имеют не только экологическое, но и культурное значение. Программы предусматривают 
+        научные исследования, мониторинг состояния лесов, подготовку кадров и повышение квалификации 
+        работников лесного хозяйства.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Восстановление и сохранение лесов, особенно орехоплодных.</li>
+        <li><i class="fas fa-check"></i> Лесоразведение на деградированных землях.</li>
+        <li><i class="fas fa-check"></i> Поддержка лесхозов и питомников.</li>
+        <li><i class="fas fa-check"></i> Целевые показатели по площади лесовосстановления.</li>
+      </ul>
+    `
+  });
+
+  // ============ 19. МЕЖДУНАРОДНОЕ СОТРУДНИЧЕСТВО ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-globe"></i> Международное сотрудничество КР в лесной сфере</h2>
+      <p class="body-text">
+        Кыргызстан участвует в международных проектах по устойчивому управлению горными лесами, 
+        сотрудничает с ФАО, ПРООН, GIZ, WWF. Выполняются обязательства по Конвенции о биологическом 
+        разнообразии, ведётся работа по адаптации лесного хозяйства к изменению климата.
+      </p>
+      <p class="body-text">
+        Международная техническая помощь позволяет внедрять современные технологии, проводить научные 
+        исследования, обучать специалистов. Добровольная лесная сертификация (FSC) рассматривается как 
+        инструмент повышения устойчивости управления и доступа к международным рынкам. Сотрудничество 
+        способствует сохранению уникальных горных экосистем Кыргызстана.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Проекты ФАО, ПРООН, GIZ по устойчивому управлению лесами.</li>
+        <li><i class="fas fa-check"></i> Сотрудничество с WWF, FSC.</li>
+        <li><i class="fas fa-check"></i> Конвенция о биологическом разнообразии.</li>
+        <li><i class="fas fa-check"></i> Адаптация к изменению климата.</li>
+      </ul>
+    `
+  });
+
+  // ============ 20. ЦИФРОВИЗАЦИЯ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-microchip"></i> Цифровизация лесного хозяйства КР</h2>
+      <p class="body-text">
+        Цифровизация — одно из приоритетных направлений развития лесного хозяйства КР. Внедряются 
+        ГИС-технологии для учёта лесов и мониторинга, используются дроны для выявления незаконных рубок 
+        и пожаров. Создаётся электронный лесной кадастр, что повышает прозрачность и доступность 
+        информации.
+      </p>
+      <p class="body-text">
+        В перспективе — прослеживаемость древесины, что позволит бороться с нелегальными рубками и 
+        обеспечивать законность происхождения древесины. Мобильные приложения для инспекторов упрощают 
+        сбор данных и оперативное реагирование. Цифровые технологии делают управление лесами более 
+        эффективным и современным.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> ГИС-технологии для учёта и мониторинга.</li>
+        <li><i class="fas fa-check"></i> Дроны для выявления нарушений и пожаров.</li>
+        <li><i class="fas fa-check"></i> Электронный лесной кадастр.</li>
+        <li><i class="fas fa-check"></i> Прослеживаемость древесины.</li>
+      </ul>
+    `
+  });
+
+  // ============ 21. НАУКА ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-flask"></i> Научное обеспечение лесного хозяйства КР</h2>
+      <p class="body-text">
+        Научные исследования в области лесного хозяйства КР направлены на сохранение орехоплодных лесов, 
+        изучение горных экосистем и их водорегулирующей роли. В работе участвуют Национальная академия 
+        наук КР, аграрные вузы, в том числе НАУ им. К.И.Скрябина.
+      </p>
+      <p class="body-text">
+        Подготовка кадров для лесного хозяйства ведётся в аграрных учебных заведениях. Важно обновлять 
+        учебные программы с учётом реформы 2024 года и внедрения цифровых технологий. Научное 
+        сопровождение необходимо для принятия обоснованных управленческих решений и разработки 
+        эффективных методов охраны и восстановления лесов.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Исследования по сохранению орехоплодных лесов.</li>
+        <li><i class="fas fa-check"></i> Национальная академия наук КР, аграрные вузы.</li>
+        <li><i class="fas fa-check"></i> Изучение горных лесов и их водорегулирующей роли.</li>
+        <li><i class="fas fa-check"></i> Подготовка кадров в НАУ им. К.И.Скрябина.</li>
+      </ul>
+    `
+  });
+
+  // ============ 22. КАДРЫ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-users"></i> Кадровое обеспечение лесного хозяйства КР</h2>
+      <p class="body-text">
+        Кадровое обеспечение — важнейшее условие эффективного управления лесами. Подготовка специалистов 
+        ведётся в аграрных вузах и техникумах, проводятся курсы повышения квалификации для работников 
+        лесхозов. Однако существует проблема дефицита кадров в отдалённых горных лесхозах.
+      </p>
+      <p class="body-text">
+        Для решения кадровой проблемы необходимы меры социальной поддержки молодых специалистов, 
+        улучшение условий труда и быта в сельской местности, популяризация лесных профессий среди 
+        молодёжи. Поддержка школьных лесничеств способствует ранней профориентации и воспитанию 
+        бережного отношения к лесу.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Подготовка специалистов в аграрных вузах и техникумах.</li>
+        <li><i class="fas fa-check"></i> Повышение квалификации работников лесхозов.</li>
+        <li><i class="fas fa-check"></i> Дефицит кадров в отдалённых горных лесхозах.</li>
+        <li><i class="fas fa-check"></i> Поддержка школьных лесничеств.</li>
+      </ul>
+    `
+  });
+
+  // ============ 23. ПРОБЛЕМЫ + ЛИНЕЙНЫЙ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-exclamation-triangle"></i> Проблемы в управлении лесным хозяйством КР</h2>
+      <p class="body-text">
+        Несмотря на реформы, в лесном хозяйстве КР сохраняются серьёзные проблемы: недостаточное 
+        финансирование, износ техники и оборудования, нелегальные рубки, особенно ценных орехоплодных 
+        пород. До реформы 2024 года имел место конфликт интересов лесхозов, совмещавших контроль и 
+        хозяйственную деятельность.
+      </p>
+      <p class="body-text">
+        Лесные пожары и вредители наносят значительный ущерб. Слабая материально-техническая база 
+        лесной охраны, недостаток инспекторов и транспорта затрудняют борьбу с нарушениями. Для 
+        решения этих проблем необходимы комплексные меры: увеличение финансирования, цифровизация, 
+        подготовка кадров, усиление общественного контроля.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-line"></i> Количество лесных пожаров (условно)</h4>
+        <div class="line-chart">
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaGrad2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b68b5c" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#b68b5c" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="line-area" d="M0,60 L30,55 L60,65 L90,40 L120,45 L150,30 L180,35 L210,25 L240,30 L270,20 L300,22 L300,100 L0,100 Z" fill="url(#areaGrad2)"/>
+            <path class="line-path" d="M0,60 L30,55 L60,65 L90,40 L120,45 L150,30 L180,35 L210,25 L240,30 L270,20 L300,22" />
+          </svg>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ 24. ПУТИ СОВЕРШЕНСТВОВАНИЯ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-lightbulb"></i> Пути совершенствования управления в КР</h2>
+      <p class="body-text">
+        Совершенствование управления лесным хозяйством КР требует комплексного подхода. Прежде всего 
+        необходимо полностью реализовать реформу 2024 года, разделив контрольно-регулирующие и 
+        хозяйственные функции лесхозов. Это устранит конфликт интересов и повысит объективность надзора.
+      </p>
+      <p class="body-text">
+        Важными направлениями являются усиление финансирования и материально-технической базы, 
+        цифровизация учёта и мониторинга, развитие общественного контроля, международное сотрудничество 
+        и привлечение грантов. Необходимо также повышать квалификацию кадров и улучшать условия труда 
+        работников лесного хозяйства.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Полная реализация реформы 2024 года.</li>
+        <li><i class="fas fa-check"></i> Усиление финансирования и материально-технической базы.</li>
+        <li><i class="fas fa-check"></i> Цифровизация учёта и мониторинга.</li>
+        <li><i class="fas fa-check"></i> Развитие общественного контроля.</li>
+        <li><i class="fas fa-check"></i> Международное сотрудничество и гранты.</li>
+      </ul>
+    `
+  });
+
+  // ============ 25. РОЛЬ ЭКОЛОГИЧЕСКОГО ПРАВА ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-balance-scale"></i> Роль экологического права в КР</h2>
+      <p class="body-text">
+        Экологическое право играет ключевую роль в регулировании лесных отношений. Лесной кодекс КР 
+        устанавливает правовые основы использования, охраны, защиты и воспроизводства лесов. Он 
+        определяет права и обязанности лесопользователей, полномочия органов управления, меры 
+        ответственности за нарушения.
+      </p>
+      <p class="body-text">
+        Экологическое право обеспечивает право граждан на благоприятную окружающую среду, закрепляет 
+        принципы устойчивого управления лесами. Оно регулирует отношения между органами власти, 
+        лесопользователями и гражданами, способствует сохранению биоразнообразия и защите уникальных 
+        горных экосистем Кыргызстана для будущих поколений.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Лесной кодекс КР — правовая основа лесных отношений.</li>
+        <li><i class="fas fa-check"></i> Регулирование ответственности за нарушения.</li>
+        <li><i class="fas fa-check"></i> Право граждан на благоприятную окружающую среду.</li>
+        <li><i class="fas fa-check"></i> Принципы устойчивого управления лесами.</li>
+      </ul>
+    `
+  });
+
+  // ============ 26. ОТВЕТСТВЕННОСТЬ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-scale-balanced"></i> Юридическая ответственность за нарушения</h2>
+      <p class="body-text">
+        За нарушение лесного законодательства КР предусмотрена административная, уголовная, 
+        гражданско-правовая и дисциплинарная ответственность. Административная ответственность 
+        наступает за самовольное пользование лесами, нарушение правил пожарной безопасности, 
+        незаконную рубку в небольших размерах.
+      </p>
+      <p class="body-text">
+        Уголовная ответственность предусмотрена за незаконную рубку в крупном размере, уничтожение 
+        или повреждение лесов. Гражданско-правовая ответственность заключается в возмещении вреда, 
+        причинённого лесному фонду. Дисциплинарная ответственность применяется к должностным лицам 
+        за неисполнение или ненадлежащее исполнение обязанностей.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Административная ответственность.</li>
+        <li><i class="fas fa-check"></i> Уголовная ответственность за незаконную рубку.</li>
+        <li><i class="fas fa-check"></i> Гражданско-правовая (возмещение вреда).</li>
+        <li><i class="fas fa-check"></i> Дисциплинарная для должностных лиц.</li>
+      </ul>
+    `
+  });
+
+  // ============ 27. ОБЩЕСТВЕННЫЙ КОНТРОЛЬ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-users"></i> Общественный контроль и участие граждан</h2>
+      <p class="body-text">
+        Общественный контроль — важное дополнение к государственному надзору. Местные сообщества 
+        участвуют в охране лесов, выявляют нарушения, содействуют лесхозам. Общественные слушания по 
+        вопросам использования лесного фонда позволяют учитывать мнение граждан при принятии решений.
+      </p>
+      <p class="body-text">
+        Волонтёрские акции по посадке деревьев и уборке мусора способствуют сохранению лесов. Школьные 
+        лесничества воспитывают у молодёжи бережное отношение к природе и готовят будущих специалистов. 
+        Развитие общественного контроля повышает прозрачность управления и ответственность органов власти.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Участие местных сообществ в охране лесов.</li>
+        <li><i class="fas fa-check"></i> Общественные слушания по вопросам лесопользования.</li>
+        <li><i class="fas fa-check"></i> Волонтёрские акции по посадке деревьев.</li>
+        <li><i class="fas fa-check"></i> Школьные лесничества и экологическое воспитание.</li>
+      </ul>
+    `
+  });
+
+  // ============ 28. ОРЕХОПЛОДНЫЕ ЛЕСА + СЧЁТЧИКИ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-tree"></i> Орехоплодные леса — уникальное достояние Кыргызстана</h2>
+      <p class="body-text">
+        Орехоплодные леса Арстанбапа и Кызыл-Ункура не имеют аналогов в мире по площади и продуктивности. 
+        Они являются генетическим резервуаром грецкого ореха и фисташки. Управление этими лесами требует 
+        особого подхода: запрет рубок, строгий контроль за сбором орехов, борьба с браконьерством.
+      </p>
+      <p class="body-text">
+        Лесхозы этих районов несут повышенную ответственность за сохранение уникальных насаждений. 
+        Орехоплодные леса отнесены к особо ценным, их сохранение — приоритет государственной политики КР. 
+        Развитие экотуризма и научных исследований должно осуществляться без ущерба для экосистем.
+      </p>
+      <div class="counter-row">
+        <div class="counter-card"><div class="counter-number" data-target="11000">0</div><div class="counter-label">га орехоплодных лесов (условно)</div></div>
+        <div class="counter-card"><div class="counter-number" data-target="2">0</div><div class="counter-label">ключевых массива: Арстанбап, Кызыл-Ункур</div></div>
+      </div>
+      <div class="highlight-box">
+        <i class="fas fa-star"></i> <strong>Статус:</strong> Орехоплодные леса отнесены к особо ценным насаждениям.
+      </div>
+    `
+  });
+
+  // ============ 29. ЛЕСОУСТРОЙСТВО ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-map"></i> Лесоустройство и планирование в КР</h2>
+      <p class="body-text">
+        Лесоустройство проводится для получения данных о состоянии лесов, их количественных и 
+        качественных характеристиках. На основе лесоустройства разрабатываются планы ведения лесного 
+        хозяйства, определяются объёмы лесохозяйственных мероприятий, устанавливаются возрасты рубок 
+        и другие нормативы.
+      </p>
+      <p class="body-text">
+        Планирование осуществляется с учётом защитных функций горных лесов, их водоохранной и 
+        почвозащитной роли. Лесоустроительные проекты утверждаются уполномоченным органом. 
+        Регулярное обновление данных лесоустройства необходимо для эффективного управления лесами 
+        и контроля за их использованием.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Лесоустройство для получения данных о состоянии лесов.</li>
+        <li><i class="fas fa-check"></i> Разработка планов ведения лесного хозяйства.</li>
+        <li><i class="fas fa-check"></i> Учёт защитных функций горных лесов.</li>
+        <li><i class="fas fa-check"></i> Утверждение уполномоченным органом.</li>
+      </ul>
+    `
+  });
+
+  // ============ 30. АРЕНДА ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-file-signature"></i> Аренда лесных участков в КР</h2>
+      <p class="body-text">
+        Участки лесного фонда могут предоставляться в аренду организациям независимо от форм 
+        собственности для культурно-оздоровительных, научно-исследовательских, природоохранных и 
+        других целей. Порядок предоставления определяется Лесным кодексом и другим законодательством КР.
+      </p>
+      <p class="body-text">
+        Арендаторы обязаны соблюдать лесохозяйственные требования, проводить мероприятия по охране, 
+        защите и воспроизводству лесов на арендованных участках. Невыполнение этих требований является 
+        основанием для расторжения договора аренды. Арендная плата поступает в бюджет и направляется 
+        на нужды лесного хозяйства.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Аренда организациям независимо от форм собственности.</li>
+        <li><i class="fas fa-check"></i> Цели: культурно-оздоровительные, научные, природоохранные.</li>
+        <li><i class="fas fa-check"></i> Обязанность соблюдать лесохозяйственные требования.</li>
+        <li><i class="fas fa-check"></i> Арендная плата в бюджет.</li>
+      </ul>
+    `
+  });
+
+  // ============ 31. ПРЕКРАЩЕНИЕ ПРАВ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-ban"></i> Основания прекращения лесных пользований</h2>
+      <p class="body-text">
+        Лесные пользования прекращаются по основаниям, предусмотренным Лесным кодексом КР. К ним 
+        относятся: добровольный отказ лесопользователя, истечение срока пользования, ликвидация 
+        организации-лесопользователя, изъятие земель для государственных или общественных нужд.
+      </p>
+      <p class="body-text">
+        Кроме того, пользование может быть прекращено при нарушении правил лесопользования, невнесении 
+        платы, осуществлении пользования способами, отрицательно влияющими на леса. Прекращение 
+        пользования оформляется соответствующим решением уполномоченного органа. Лесопользователь 
+        обязан привести участок в состояние, пригодное для дальнейшего использования.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Добровольный отказ, истечение срока.</li>
+        <li><i class="fas fa-check"></i> Ликвидация организации-лесопользователя.</li>
+        <li><i class="fas fa-check"></i> Изъятие земель для государственных или общественных нужд.</li>
+        <li><i class="fas fa-check"></i> Нарушение правил лесопользования, невнесение платы.</li>
+      </ul>
+    `
+  });
+
+  // ============ 32. МОНИТОРИНГ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-satellite"></i> Мониторинг лесов КР</h2>
+      <p class="body-text">
+        Мониторинг лесов — это система наблюдений за состоянием лесного фонда, выявления изменений, 
+        повреждений, заболеваний. Он осуществляется с использованием наземных и дистанционных методов, 
+        включая спутниковые наблюдения и аэрофотосъёмку. Данные мониторинга включаются в лесной кадастр.
+      </p>
+      <p class="body-text">
+        Регулярный мониторинг позволяет своевременно выявлять угрозы лесам — пожары, вредителей, 
+        незаконные рубки — и принимать оперативные меры. В перспективе планируется расширение 
+        использования цифровых технологий для повышения эффективности мониторинга и снижения затрат.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Наблюдение за состоянием лесного фонда.</li>
+        <li><i class="fas fa-check"></i> Выявление изменений, повреждений, заболеваний.</li>
+        <li><i class="fas fa-check"></i> Наземные и дистанционные методы.</li>
+        <li><i class="fas fa-check"></i> Данные включаются в лесной кадастр.</li>
+      </ul>
+    `
+  });
+
+  // ============ 33. ФИНАНСИРОВАНИЕ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-ruble-sign"></i> Финансирование лесного хозяйства КР</h2>
+      <p class="body-text">
+        Финансирование лесного хозяйства осуществляется из нескольких источников. Основной — 
+        республиканский бюджет. Дополнительно поступают доходы от лесных пользований, средства от 
+        штрафов и возмещения ущерба, а также международные гранты и техническая помощь.
+      </p>
+      <p class="body-text">
+        Средства от привлечения к ответственности за нарушения лесного законодательства направляются 
+        на мероприятия по учёту, охране, защите лесов, лесоразведению и выплату лицам, выявившим 
+        нарушения. Эффективное использование финансовых ресурсов — важное условие успешного 
+        функционирования лесного хозяйства.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Республиканский бюджет — основной источник.</li>
+        <li><i class="fas fa-check"></i> Доходы от лесных пользований.</li>
+        <li><i class="fas fa-check"></i> Средства от штрафов и возмещения ущерба.</li>
+        <li><i class="fas fa-check"></i> Международные гранты и техническая помощь.</li>
+      </ul>
+    `
+  });
+
+  // ============ 34. ИНВЕСТИЦИИ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-chart-pie"></i> Инвестиции в лесное хозяйство КР</h2>
+      <p class="body-text">
+        Привлечение инвестиций в лесное хозяйство КР связано с развитием переработки древесины и 
+        недревесных ресурсов, экотуризма в лесных районах, поддержкой орехоплодного промысла. 
+        Государственно-частное партнёрство рассматривается как перспективная форма сотрудничества.
+      </p>
+      <p class="body-text">
+        Инвестиции необходимы для модернизации материально-технической базы лесхозов, внедрения 
+        цифровых технологий, развития питомников. Важно, чтобы инвестиционные проекты не наносили 
+        ущерба лесным экосистемам и соответствовали принципам устойчивого управления лесами.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Переработка древесины и недревесных ресурсов.</li>
+        <li><i class="fas fa-check"></i> Развитие экотуризма в лесных районах.</li>
+        <li><i class="fas fa-check"></i> Поддержка орехоплодного промысла.</li>
+        <li><i class="fas fa-check"></i> Государственно-частное партнёрство.</li>
+      </ul>
+    `
+  });
+
+  // ============ 35. УЧЁТ ЛЕСНЫХ УЧАСТКОВ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-map-marked-alt"></i> Учёт лесных участков</h2>
+      <p class="body-text">
+        Учёт лесных участков осуществляется во взаимодействии с земельным кадастром. Формирование 
+        лесных участков для предоставления в пользование проводится в установленном порядке. 
+        Право бессрочного пользования участками лесного фонда подтверждается государственным актом.
+      </p>
+      <p class="body-text">
+        Точный учёт лесных участков необходим для предотвращения споров, контроля за использованием 
+        лесов, обеспечения поступления платежей. В перспективе планируется создание единой 
+        информационной системы учёта лесных участков, что упростит взаимодействие между ведомствами 
+        и повысит прозрачность.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Взаимодействие с земельным кадастром.</li>
+        <li><i class="fas fa-check"></i> Формирование лесных участков для предоставления.</li>
+        <li><i class="fas fa-check"></i> Государственный акт на право бессрочного пользования.</li>
+      </ul>
+    `
+  });
+
+  // ============ 36. ОХРАНА: МЕТОДЫ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-plane"></i> Охрана лесов от пожаров: наземные и авиационные методы</h2>
+      <p class="body-text">
+        Охрана лесов от пожаров осуществляется наземными и авиационными методами. Наземное 
+        патрулирование проводится силами лесхозов, которые следят за соблюдением правил пожарной 
+        безопасности. В труднодоступных горных районах используется авиация для обнаружения пожаров.
+      </p>
+      <p class="body-text">
+        Важную роль играет взаимодействие с МЧС КР, местными властями и населением. Профилактические 
+        мероприятия включают информирование граждан, установку предупреждающих знаков, ограничение 
+        посещения лесов в пожароопасный период. Своевременное обнаружение и тушение пожаров позволяет 
+        минимизировать ущерб.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Наземное патрулирование силами лесхозов.</li>
+        <li><i class="fas fa-check"></i> Авиация для обнаружения пожаров в труднодоступных районах.</li>
+        <li><i class="fas fa-check"></i> Взаимодействие с МЧС КР.</li>
+        <li><i class="fas fa-check"></i> Профилактические мероприятия с населением.</li>
+      </ul>
+    `
+  });
+
+  // ============ 37. ПИТОМНИКИ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-seedling"></i> Лесные питомники КР</h2>
+      <p class="body-text">
+        Лесные питомники занимаются выращиванием саженцев для лесовосстановления. Они обеспечивают 
+        лесхозы посадочным материалом, особое внимание уделяется орехоплодным породам. Питомники 
+        играют ключевую роль в восстановлении лесов и сохранении генофонда ценных древесных пород.
+      </p>
+      <p class="body-text">
+        Для успешной работы питомников необходимы современные технологии, квалифицированные кадры, 
+        качественные семена. Развитие питомников — важное условие выполнения программ лесовосстановления 
+        и достижения целевых показателей по площади восстановленных лесов.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Выращивание саженцев для лесовосстановления.</li>
+        <li><i class="fas fa-check"></i> Обеспечение лесхозов посадочным материалом.</li>
+        <li><i class="fas fa-check"></i> Особое внимание — орехоплодным породам.</li>
+      </ul>
+    `
+  });
+
+  // ============ 38. РЕДКИЕ ВИДЫ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-dove"></i> Охрана редких видов в лесах КР</h2>
+      <p class="body-text">
+        В лесах Кыргызстана обитают редкие виды растений и животных, занесённые в Красную книгу КР. 
+        Для их сохранения вводятся ограничения деятельности в местах обитания редких видов, 
+        создаются особо охраняемые природные территории.
+      </p>
+      <p class="body-text">
+        Учёт редких видов при планировании лесопользования обязателен. Сохранение биоразнообразия 
+        горных лесов — одна из ключевых задач устойчивого управления. Научные исследования помогают 
+        выявлять редкие виды и разрабатывать меры их защиты.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Красная книга КР, ограничения деятельности.</li>
+        <li><i class="fas fa-check"></i> Сохранение биоразнообразия горных лесов.</li>
+        <li><i class="fas fa-check"></i> Учёт редких видов при планировании лесопользования.</li>
+      </ul>
+    `
+  });
+
+  // ============ 39. ЭКОЛОГИЧЕСКАЯ ЭКСПЕРТИЗА ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-clipboard-check"></i> Экологическая экспертиза в лесной сфере</h2>
+      <p class="body-text">
+        Экологическая экспертиза проектов, связанных с использованием лесов, проводится для оценки 
+        воздействия на лесные экосистемы. Она позволяет предотвратить или минимизировать негативные 
+        последствия хозяйственной деятельности.
+      </p>
+      <p class="body-text">
+        Общественные обсуждения материалов экспертизы обеспечивают участие граждан в принятии 
+        решений. Государственная экологическая экспертиза проводится в установленных случаях. 
+        Соблюдение экологических требований — обязательное условие реализации проектов в лесной сфере.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Оценка воздействия проектов на лесные экосистемы.</li>
+        <li><i class="fas fa-check"></i> Общественные обсуждения.</li>
+        <li><i class="fas fa-check"></i> Государственная экологическая экспертиза.</li>
+      </ul>
+    `
+  });
+
+  // ============ 40. ТИПИЧНЫЕ НАРУШЕНИЯ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-ban"></i> Типичные нарушения лесного законодательства КР</h2>
+      <p class="body-text">
+        Наиболее распространённые нарушения лесного законодательства КР — незаконная рубка, особенно 
+        орехоплодных пород, нарушение правил пожарной безопасности, самовольное занятие лесных участков, 
+        невыполнение лесовосстановительных мероприятий арендаторами.
+      </p>
+      <p class="body-text">
+        Борьба с нарушениями требует усиления контроля, повышения эффективности работы 
+        правоохранительных органов, развития общественного контроля. Важную роль играет экологическое 
+        просвещение населения и формирование бережного отношения к лесу.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Незаконная рубка, особенно орехоплодных пород.</li>
+        <li><i class="fas fa-check"></i> Нарушение правил пожарной безопасности.</li>
+        <li><i class="fas fa-check"></i> Самовольное занятие лесных участков.</li>
+        <li><i class="fas fa-check"></i> Невыполнение лесовосстановительных мероприятий.</li>
+      </ul>
+    `
+  });
+
+  // ============ 41. ЦИФРОВИЗАЦИЯ: ПЕРСПЕКТИВЫ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-laptop-code"></i> Перспективы цифровизации в КР</h2>
+      <p class="body-text">
+        Цифровизация открывает новые возможности для управления лесами. Электронный лесной кадастр, 
+        дроны и спутниковый мониторинг, мобильные приложения для инспекторов — всё это повышает 
+        эффективность работы и снижает затраты.
+      </p>
+      <p class="body-text">
+        Прослеживаемость древесины позволит бороться с нелегальными рубками и обеспечивать законность 
+        происхождения древесины. Внедрение цифровых технологий требует подготовки кадров и 
+        соответствующего финансирования, но в перспективе даёт значительный эффект.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Электронный лесной кадастр.</li>
+        <li><i class="fas fa-check"></i> Дроны и спутниковый мониторинг.</li>
+        <li><i class="fas fa-check"></i> Мобильные приложения для инспекторов.</li>
+        <li><i class="fas fa-check"></i> Прослеживаемость древесины.</li>
+      </ul>
+    `
+  });
+
+  // ============ 42. ШКОЛЬНЫЕ ЛЕСНИЧЕСТВА ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-school"></i> Школьные лесничества в КР</h2>
+      <p class="body-text">
+        Школьные лесничества играют важную роль в экологическом воспитании молодёжи. Они позволяют 
+        школьникам получить практические навыки работы в лесу, участвовать в посадке деревьев, уходе 
+        за насаждениями, охране лесов от пожаров.
+      </p>
+      <p class="body-text">
+        Участие в школьных лесничествах способствует профориентации, формированию бережного отношения 
+        к природе, воспитанию ответственных граждан. Поддержка школьных лесничеств — важное направление 
+        государственной политики в области лесного хозяйства и экологического образования.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Экологическое воспитание.</li>
+        <li><i class="fas fa-check"></i> Практическая помощь лесхозам.</li>
+        <li><i class="fas fa-check"></i> Профориентация.</li>
+      </ul>
+    `
+  });
+
+  // ============ 43. ВОЛОНТЁРСТВО ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-hands-helping"></i> Волонтёрство и НКО в КР</h2>
+      <p class="body-text">
+        Волонтёрские организации и некоммерческие организации вносят значительный вклад в охрану 
+        лесов Кыргызстана. Они проводят акции по посадке деревьев, уборке мусора, участвуют в 
+        противопожарных мероприятиях, ведут экологическое просвещение.
+      </p>
+      <p class="body-text">
+        Особое внимание уделяется охране орехоплодных лесов, которые являются уникальным достоянием 
+        республики. Волонтёры помогают лесхозам в проведении лесохозяйственных работ, сборе данных, 
+        мониторинге состояния лесов. Развитие волонтёрского движения способствует повышению 
+        экологической культуры населения.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Посадка деревьев, уборка мусора.</li>
+        <li><i class="fas fa-check"></i> Экологические акции.</li>
+        <li><i class="fas fa-check"></i> Участие в охране орехоплодных лесов.</li>
+      </ul>
+    `
+  });
+
+  // ============ 44. МЕЖДУНАРОДНЫЕ НКО ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-globe"></i> Международные организации в лесном секторе КР</h2>
+      <p class="body-text">
+        В Кыргызстане реализуются проекты международных организаций — WWF, GIZ, ПРООН, ФАО. Они 
+        направлены на устойчивое управление лесами, сохранение биоразнообразия, поддержку местных 
+        сообществ, адаптацию к изменению климата.
+      </p>
+      <p class="body-text">
+        Международное сотрудничество позволяет привлекать дополнительные ресурсы, внедрять передовые 
+        технологии и практики, повышать квалификацию специалистов. Совместные проекты способствуют 
+        сохранению уникальных горных экосистем Кыргызстана и улучшению жизни местного населения.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> WWF, GIZ, ПРООН, ФАО.</li>
+        <li><i class="fas fa-check"></i> Проекты по устойчивому управлению лесами.</li>
+        <li><i class="fas fa-check"></i> Поддержка местных сообществ.</li>
+      </ul>
+    `
+  });
+
+  // ============ 45. УСТОЙЧИВОЕ РАЗВИТИЕ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-leaf"></i> Устойчивое управление лесами КР</h2>
+      <p class="body-text">
+        Устойчивое управление лесами предполагает баланс экологических, экономических и социальных 
+        интересов. Для Кыргызстана это особенно важно, поскольку леса выполняют ключевые 
+        средообразующие функции, а местное население зависит от лесных ресурсов.
+      </p>
+      <p class="body-text">
+        Сохранение горных лесов как ключевых экосистем, участие местных сообществ в принятии решений, 
+        адаптация к изменению климата — важнейшие составляющие устойчивого управления. Только 
+        комплексный подход позволит сохранить леса Кыргызстана для будущих поколений.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Баланс экологических, экономических и социальных интересов.</li>
+        <li><i class="fas fa-check"></i> Сохранение горных лесов как ключевых экосистем.</li>
+        <li><i class="fas fa-check"></i> Участие местных сообществ.</li>
+        <li><i class="fas fa-check"></i> Адаптация к изменению климата.</li>
+      </ul>
+    `
+  });
+
+  // ============ 46. ЗАКЛЮЧЕНИЕ ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-check-double"></i> Заключение</h2>
+      <p class="body-text">
+        Система органов управления лесным хозяйством Кыргызской Республики включает Правительство КР, 
+        Государственное агентство охраны окружающей среды и лесного хозяйства, территориальные 
+        государственные органы управления лесным хозяйством и лесхозы. Каждый уровень выполняет 
+        свои функции, закреплённые в Лесном кодексе КР и положениях об органах.
+      </p>
+      <p class="body-text">
+        Реформа 2024 года направлена на разделение контрольно-регулирующих и хозяйственных функций 
+        лесхозов, что должно устранить конфликт интересов и повысить эффективность управления. 
+        Основные вызовы — нелегальные рубки, недостаток финансирования, кадровый дефицит — требуют 
+        комплексных решений. Устойчивое управление лесами КР — залог водной и экологической 
+        безопасности региона.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Система органов включает четыре уровня управления.</li>
+        <li><i class="fas fa-check"></i> Реформа 2024 года разделяет контроль и хозяйство.</li>
+        <li><i class="fas fa-check"></i> Основные вызовы: нелегальные рубки, финансирование, кадры.</li>
+        <li><i class="fas fa-check"></i> Устойчивое управление — залог экологической безопасности.</li>
+      </ul>
+    `
+  });
+
+  // ============ 47. МЕСТНЫЕ СООБЩЕСТВА (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-users"></i> Роль местных сообществ в охране лесов КР</h2>
+      <p class="body-text">
+        Местные сообщества в Кыргызской Республике играют важную роль в охране, сохранении и рациональном 
+        использовании лесных ресурсов. Их участие позволяет сделать управление лесным хозяйством более 
+        эффективным, поскольку жители близлежащих населённых пунктов непосредственно взаимодействуют с 
+        лесными территориями и хорошо знакомы с их особенностями. Местное население может своевременно 
+        замечать случаи незаконной вырубки деревьев, лесные пожары, загрязнение окружающей среды и другие 
+        нарушения, представляющие угрозу для природных экосистем.
+      </p>
+      <p class="body-text">
+        Одной из основных форм участия населения являются общественные слушания и обсуждения вопросов, 
+        связанных с использованием и восстановлением лесных ресурсов. Во время таких мероприятий жители 
+        могут высказывать свои предложения, сообщать о существующих проблемах и участвовать в принятии 
+        решений, касающихся охраны окружающей среды. Это особенно важно при планировании лесохозяйственных 
+        мероприятий, организации природоохранных территорий и определении правил использования лесных ресурсов.
+      </p>
+      <p class="body-text">
+        Значительную роль играют совместные проекты местных сообществ с государственными лесными хозяйствами. 
+        Такие проекты могут включать посадку молодых деревьев, восстановление повреждённых участков леса, 
+        очистку территорий от бытового мусора, установку информационных стендов и проведение профилактических 
+        мероприятий против лесных пожаров. Кроме того, местные жители могут участвовать в добровольческих 
+        акциях и экологических инициативах, направленных на сохранение природного разнообразия.
+      </p>
+      <p class="body-text">
+        Особое значение участие населения имеет в регионах распространения орехоплодных лесов, прежде всего 
+        в южных районах Кыргызстана. Для многих местных жителей сбор грецких орехов, ягод, лекарственных 
+        растений и других лесных ресурсов является важной частью традиционного хозяйства и дополнительным 
+        источником дохода. Поэтому необходимо находить баланс между экономическими интересами населения и 
+        требованиями охраны природы.
+      </p>
+      <div class="highlight-box">
+        <i class="fas fa-lightbulb"></i> <strong>Перспектива:</strong> развитие системы совместного управления лесами, при которой государственные учреждения и местные сообщества совместно участвуют в планировании, охране и восстановлении лесных территорий.
+      </div>
+    `
+  });
+
+  // ============ 48. ДОХОДЫ ОТ ЛЕСОПОЛЬЗОВАНИЯ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-coins"></i> Доходы от лесных пользований и финансирование</h2>
+      <p class="body-text">
+        Доходы от лесных пользований в Кыргызской Республике формируются за счёт нескольких основных 
+        источников, включая арендную плату за использование лесных участков, платежи за заготовку 
+        древесины, сбор недревесных лесных ресурсов, а также предоставление территорий для различных 
+        видов хозяйственной деятельности. К таким ресурсам относятся орехи, лекарственные растения, 
+        ягоды, грибы и другие природные богатства. Получение доходов от этих видов деятельности позволяет 
+        частично компенсировать расходы на содержание и охрану лесных территорий.
+      </p>
+      <p class="body-text">
+        Средства, поступающие от лесопользования, направляются на финансирование различных лесохозяйственных 
+        мероприятий: восстановление лесных массивов, посадку молодых деревьев, уход за лесными культурами, 
+        профилактику и тушение лесных пожаров, борьбу с вредителями и болезнями растений, а также содержание 
+        лесной инфраструктуры. Таким образом, рациональное использование полученных доходов способствует не 
+        только развитию лесного хозяйства, но и сохранению природных ресурсов страны.
+      </p>
+      <p class="body-text">
+        Однако существующая система финансирования имеет определённые ограничения. Собственные доходы 
+        лесного хозяйства пока не обеспечивают полного покрытия необходимых расходов, поэтому основная 
+        финансовая нагрузка по-прежнему ложится на республиканский бюджет. Это ограничивает возможности 
+        лесных учреждений по обновлению оборудования, приобретению специализированной техники, повышению 
+        заработной платы сотрудников и реализации долгосрочных программ по восстановлению лесов.
+      </p>
+      <p class="body-text">
+        Для повышения доходности лесного хозяйства необходимо развивать не только традиционные виды 
+        лесопользования, но и дополнительные направления экономической деятельности. Одним из перспективных 
+        направлений является переработка лесной продукции непосредственно в регионах. Например, переработка 
+        грецких орехов, ягод, лекарственных растений и других природных ресурсов позволяет создавать 
+        продукцию с более высокой добавленной стоимостью, увеличивать доходы местного населения и создавать 
+        новые рабочие места.
+      </p>
+      <div class="chart-block">
+        <h4><i class="fas fa-chart-pie"></i> Источники финансирования (условно)</h4>
+        <div class="pie-wrap">
+          <div class="pie" style="--angle: 216deg;" data-label="60%"></div>
+          <div class="pie-legend">
+            <span><span class="dot" style="background:#b68b5c;"></span> Республиканский бюджет — 60%</span>
+            <span><span class="dot" style="background:#dac09a;"></span> Лесные доходы и гранты — 40%</span>
+          </div>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ 49. НЕЗАКОННЫЕ РУБКИ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-ban"></i> Незаконные рубки леса — серьёзная экологическая проблема</h2>
+      <p class="body-text">
+        Незаконные рубки леса в Кыргызской Республике представляют серьёзную экологическую проблему, 
+        особенно в районах произрастания ценных орехоплодных пород, таких как грецкий орех. Подобная 
+        деятельность приводит к сокращению лесных ресурсов, нарушению естественного восстановления 
+        лесных массивов и ухудшению состояния экосистем. Особую опасность незаконные рубки представляют 
+        для орехоплодных лесов юга Кыргызстана, которые имеют не только хозяйственное, но и большое 
+        природоохранное значение.
+      </p>
+      <p class="body-text">
+        Одной из основных причин распространения нелегальных рубок является недостаточный контроль за 
+        лесными территориями, особенно в отдалённых и труднодоступных горных районах. Нехватка 
+        государственных лесных инспекторов, специализированного транспорта и технического оборудования 
+        затрудняет своевременное выявление нарушений. Кроме того, незаконная вырубка часто осуществляется 
+        скрытно, что усложняет установление виновных лиц и привлечение их к ответственности.
+      </p>
+      <p class="body-text">
+        Реформа лесного хозяйства 2024 года и внедрение цифровых технологий направлены на повышение 
+        прозрачности и эффективности управления лесными ресурсами. Использование спутникового мониторинга, 
+        электронного учёта лесных участков и современных систем наблюдения может помочь быстрее обнаруживать 
+        незаконные вырубки и контролировать состояние лесных массивов.
+      </p>
+      <p class="body-text">
+        Важную роль в борьбе с этим явлением играет общественный контроль. Местные жители, экологические 
+        организации и добровольческие объединения могут содействовать выявлению нарушений, сообщать о 
+        подозрительной деятельности и участвовать в мероприятиях по охране лесов. Не менее важно проводить 
+        информационно-просветительскую работу среди населения, объясняя экологические последствия 
+        незаконной вырубки и необходимость сохранения лесных богатств страны.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Усилить ответственность за незаконные рубки.</li>
+        <li><i class="fas fa-check"></i> Повысить эффективность работы лесной охраны.</li>
+        <li><i class="fas fa-check"></i> Обеспечить инспекторов оборудованием и транспортом.</li>
+        <li><i class="fas fa-check"></i> Совершенствовать систему контроля за оборотом древесины.</li>
+      </ul>
+    `
+  });
+
+  // ============ 50. МЧС И ЛЕСНЫЕ ПОЖАРЫ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-fire-extinguisher"></i> Роль МЧС КР в предупреждении и ликвидации лесных пожаров</h2>
+      <p class="body-text">
+        Лесные пожары представляют одну из наиболее серьёзных угроз для природных экосистем Кыргызской 
+        Республики. Особую опасность они представляют для горных лесных массивов, где сложный рельеф, 
+        труднодоступность отдельных территорий и ограниченная транспортная инфраструктура значительно 
+        затрудняют проведение противопожарных мероприятий. В условиях Кыргызстана лесные пожары могут 
+        приводить к уничтожению древесной растительности, сокращению биоразнообразия, деградации почвенного 
+        покрова и нарушению экологического равновесия.
+      </p>
+      <p class="body-text">
+        В системе предупреждения и ликвидации чрезвычайных ситуаций важную роль играет Министерство 
+        чрезвычайных ситуаций Кыргызской Республики (МЧС КР). Его деятельность направлена на организацию 
+        реагирования на чрезвычайные ситуации, координацию спасательных подразделений, проведение 
+        аварийно-спасательных работ и обеспечение безопасности населения. При масштабных возгораниях 
+        требуется согласованная работа различных государственных и муниципальных структур.
+      </p>
+      <p class="body-text">
+        Эффективная борьба с лесными пожарами невозможна без тесного взаимодействия между МЧС КР, 
+        лесохозяйственными организациями, органами местного самоуправления и другими заинтересованными 
+        структурами. Лесхозы обладают информацией о состоянии лесных территорий, расположении лесных дорог, 
+        противопожарных полос, источников воды и наиболее уязвимых участков. Местные органы власти 
+        содействуют организации профилактической работы, информированию населения, привлечению местных 
+        ресурсов.
+      </p>
+      <p class="body-text">
+        Предупреждение возгораний является более эффективным и экономически обоснованным направлением 
+        работы, чем ликвидация уже возникших крупных пожаров. К основным профилактическим мероприятиям 
+        относятся совместные противопожарные рейды, информирование населения, создание и содержание 
+        противопожарных полос, контроль за посещением лесных территорий. В пожароопасный период 
+        государственные органы и лесохозяйственные организации должны переходить к усиленному режиму 
+        профилактической и контрольной деятельности.
+      </p>
+      <div class="highlight-box">
+        <i class="fas fa-exclamation-triangle"></i> <strong>Важно:</strong> повышение эффективности противопожарной системы требует модернизации технического оснащения и приобретения специализированного оборудования для работы в горной местности.
+      </div>
+    `
+  });
+
+  // ============ 51. ПОДГОТОВКА КАДРОВ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-users"></i> Подготовка кадров и развитие профессионального образования</h2>
+      <p class="body-text">
+        Подготовка квалифицированных специалистов является одним из важнейших условий эффективного 
+        управления лесными ресурсами Кыргызской Республики. Состояние лесного фонда, качество 
+        лесовосстановительных мероприятий, эффективность охраны природных территорий и внедрение 
+        современных методов лесоуправления во многом зависят от профессиональной компетентности 
+        работников отрасли. В Кыргызской Республике подготовка специалистов для сельского и лесного 
+        хозяйства осуществляется профильными высшими учебными заведениями, в том числе Кыргызским 
+        национальным аграрным университетом имени К. И. Скрябина (КНАУ).
+      </p>
+      <p class="body-text">
+        Современные условия требуют не только подготовки специалистов с фундаментальными знаниями в 
+        области лесоводства, но и формирования у них практических навыков работы с цифровыми технологиями, 
+        геоинформационными системами, экологическим мониторингом и современными методами управления 
+        лесными территориями. Образовательные программы должны охватывать широкий круг профессиональных 
+        дисциплин: лесоводство и лесовосстановление, охрана и защита лесов, экология и управление 
+        природными ресурсами, экономика и государственное управление лесным хозяйством.
+      </p>
+      <p class="body-text">
+        Одной из основных задач развития профессионального образования является регулярное обновление 
+        учебных программ с учётом изменений законодательства, современных научных достижений и практических 
+        потребностей лесной отрасли. Реформирование системы лесного управления требует подготовки 
+        специалистов, которые понимают новое распределение полномочий между центральными и территориальными 
+        органами, а также особенности организации хозяйственной деятельности лесхозов.
+      </p>
+      <p class="body-text">
+        Цифровизация является одним из наиболее перспективных направлений модернизации лесного хозяйства. 
+        Современный специалист должен владеть не только традиционными методами лесоустройства, но и 
+        цифровыми инструментами сбора, обработки и анализа пространственных данных: ГИС, спутниковый 
+        мониторинг, беспилотные летательные аппараты, цифровые базы данных.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Обновление образовательных программ с учётом реформы 2024 года.</li>
+        <li><i class="fas fa-check"></i> Внедрение цифровых технологий в подготовку специалистов.</li>
+        <li><i class="fas fa-check"></i> Практическая подготовка на базе лесхозов и питомников.</li>
+        <li><i class="fas fa-check"></i> Повышение квалификации действующих специалистов.</li>
+        <li><i class="fas fa-check"></i> Международное сотрудничество в сфере образования.</li>
+      </ul>
+    `
+  });
+
+  // ============ 52. ГЕНДЕРНОЕ РАВЕНСТВО (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-venus-mars"></i> Гендерное равенство и участие женщин в управлении лесным хозяйством</h2>
+      <p class="body-text">
+        Гендерное равенство является одним из важных социальных принципов устойчивого развития и 
+        эффективного управления природными ресурсами. В лесном хозяйстве Кыргызской Республики трудовую 
+        деятельность осуществляют как мужчины, так и женщины, участвующие в различных направлениях работы: 
+        от выращивания посадочного материала и восстановления лесных насаждений до ведения документации, 
+        экологического мониторинга и государственного управления.
+      </p>
+      <p class="body-text">
+        При этом распределение трудовых обязанностей в лесной отрасли нередко зависит от сложившихся 
+        социальных представлений, уровня профессиональной подготовки и особенностей конкретных рабочих 
+        мест. Женщины часто заняты в лесных питомниках, выращивании саженцев, учёте лесных ресурсов, 
+        административной деятельности и экологическом просвещении. Мужчины чаще представлены на должностях, 
+        связанных с физически тяжёлыми лесохозяйственными работами, охраной территорий и техническим 
+        обслуживанием. Однако такое распределение не должно становиться основанием для ограничения 
+        профессиональных возможностей.
+      </p>
+      <p class="body-text">
+        Несмотря на участие женщин в различных направлениях лесного хозяйства, существуют факторы, 
+        которые могут ограничивать их профессиональное развитие: неравный доступ к руководящим должностям, 
+        профессиональные стереотипы, ограниченный доступ к дополнительному образованию, проблемы условий 
+        труда, вопросы оплаты труда и социальной защиты. Решение данных проблем требует последовательной 
+        государственной политики, направленной на обеспечение равных возможностей и соблюдение трудовых 
+        прав всех работников лесной отрасли.
+      </p>
+      <p class="body-text">
+        Гендерное равенство необходимо рассматривать не только как социальную задачу, но и как один из 
+        факторов повышения эффективности управления природными ресурсами. Когда женщины имеют возможность 
+        участвовать в принятии решений, профессиональном обучении и реализации природоохранных программ, 
+        увеличивается кадровый потенциал организаций и расширяется круг специалистов, вовлечённых в 
+        решение экологических проблем.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Обеспечение равного доступа к профессиональному образованию.</li>
+        <li><i class="fas fa-check"></i> Расширение возможностей карьерного роста.</li>
+        <li><i class="fas fa-check"></i> Улучшение условий труда.</li>
+        <li><i class="fas fa-check"></i> Обеспечение социальных гарантий.</li>
+        <li><i class="fas fa-check"></i> Поддержка женского предпринимательства.</li>
+      </ul>
+    `
+  });
+
+  // ============ 53. ИЗМЕНЕНИЕ КЛИМАТА (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-temperature-high"></i> Влияние изменения климата на горные леса КР и меры адаптации</h2>
+      <p class="body-text">
+        Горные лесные экосистемы Кыргызской Республики относятся к природным территориям, особенно 
+        чувствительным к изменению климатических условий. Это связано с их расположением в высокогорных 
+        районах, зависимостью от температурного режима, количества осадков, состояния почв и водных 
+        ресурсов. Изменение климата оказывает комплексное воздействие на состояние лесного фонда, 
+        естественное возобновление древесной растительности, распространение вредителей и устойчивость 
+        природных экосистем.
+      </p>
+      <p class="body-text">
+        Основные последствия изменения климата для лесных экосистем включают: повышение температуры 
+        воздуха и изменение водного режима, таяние ледников и изменение гидрологических условий, 
+        распространение вредителей и лесных заболеваний, повышение риска лесных пожаров, изменение 
+        ареалов древесных пород и сокращение биоразнообразия. Особенно уязвимыми становятся молодые 
+        лесные насаждения, поскольку их корневая система ещё недостаточно развита для эффективного 
+        использования почвенной влаги.
+      </p>
+      <p class="body-text">
+        Для повышения устойчивости лесных экосистем Кыргызской Республики необходимо внедрять комплекс 
+        адаптационных мероприятий: сохранение генетического разнообразия, восстановление деградированных 
+        лесных территорий, развитие системы мониторинга лесных экосистем, совершенствование 
+        противопожарной защиты, внедрение климатически устойчивых методов лесоводства.
+      </p>
+      <p class="body-text">
+        Лесные экосистемы играют важную роль в глобальном регулировании климата благодаря способности 
+        поглощать углекислый газ из атмосферы в процессе фотосинтеза. Углерод накапливается в древесине, 
+        корнях, растительных остатках и почве. Благодаря этому леса выступают естественными накопителями 
+        углерода и участвуют в смягчении последствий изменения климата.
+      </p>
+      <div class="highlight-box">
+        <i class="fas fa-leaf"></i> <strong>Вывод:</strong> сохранение существующих лесных массивов и восстановление деградированных участков имеют значение не только для национальной экологической политики, но и для выполнения международных климатических обязательств Кыргызской Республики.
+      </div>
+    `
+  });
+
+  // ============ 54. ЭКОТУРИЗМ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-hiking"></i> Экотуризм как инструмент сохранения лесов и устойчивого развития</h2>
+      <p class="body-text">
+        Экотуризм является одним из перспективных направлений устойчивого развития лесных территорий 
+        Кыргызской Республики. Он предполагает организацию туристической деятельности с минимальным 
+        воздействием на окружающую среду, сохранением природных ландшафтов и привлечением местного 
+        населения к экономической деятельности. В отличие от массового туризма, экологический туризм 
+        ориентирован не только на получение дохода, но и на сохранение природного наследия, повышение 
+        экологической культуры населения и ответственное использование природных ресурсов.
+      </p>
+      <p class="body-text">
+        Особое значение для развития данного направления имеют территории с богатыми лесными ресурсами, 
+        уникальными природными ландшафтами и высоким рекреационным потенциалом. К таким территориям 
+        относятся Арстанбап (уникальные орехоплодовые леса, водопады, горные ландшафты), Кызыл-Ункур 
+        (природный и сельский туризм, пешие маршруты, знакомство с традиционным образом жизни) и 
+        Чон-Кемин (природный парк, горные ландшафты, лесные массивы, разнообразие животного и 
+        растительного мира).
+      </p>
+      <p class="body-text">
+        Развитие экологического туризма может стать дополнительным источником дохода для населения, 
+        проживающего рядом с лесными территориями. К основным экономическим преимуществам относятся: 
+        создание рабочих мест, поддержка малого предпринимательства, развитие местной экономики, 
+        стимулирование сохранения лесов, привлечение инвестиций.
+      </p>
+      <p class="body-text">
+        Однако неконтролируемое развитие туризма может оказывать негативное воздействие на лесные 
+        экосистемы. Увеличение количества посетителей приводит к уплотнению почвы, повреждению 
+        растительности, накоплению бытовых отходов, шумовому загрязнению и нарушению естественных 
+        условий обитания животных. Поэтому развитие туристической инфраструктуры должно осуществляться 
+        на основе принципов экологической устойчивости.
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Создание специально оборудованных экологических троп.</li>
+        <li><i class="fas fa-check"></i> Установка информационных стендов и контейнеров для отходов.</li>
+        <li><i class="fas fa-check"></i> Соблюдение правил пожарной безопасности.</li>
+        <li><i class="fas fa-check"></i> Экологическое просвещение и участие населения.</li>
+      </ul>
+    `
+  });
+
+  // ============ 55. FSC СЕРТИФИКАЦИЯ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-certificate"></i> Добровольная лесная сертификация FSC в КР</h2>
+      <p class="body-text">
+        Добровольная лесная сертификация является одним из современных международных инструментов 
+        обеспечения устойчивого управления лесными ресурсами. Одной из наиболее известных систем в 
+        данной области является FSC (Forest Stewardship Council) — международная организация, 
+        разработавшая стандарты ответственного управления лесами. Основная цель данной системы 
+        заключается в обеспечении такого использования лесных ресурсов, при котором экономическая 
+        деятельность не приводит к истощению природных экосистем, нарушению экологического равновесия 
+        и ущемлению интересов местного населения.
+      </p>
+      <p class="body-text">
+        В Кыргызской Республике добровольная лесная сертификация FSC пока не получила широкого 
+        распространения, однако её внедрение рассматривается как перспективное направление модернизации 
+        лесного хозяйства. Это связано с необходимостью повышения качества государственного управления 
+        лесными территориями, совершенствования экологических стандартов и формирования условий для 
+        выхода отечественной лесной продукции на международные рынки.
+      </p>
+      <p class="body-text">
+        Система FSC основывается на международных принципах ответственного лесоуправления. Сертификация 
+        предполагает соблюдение экологических, социальных и экономических требований: соблюдение 
+        законодательства, сохранение биоразнообразия, рациональное использование лесных ресурсов, 
+        охрана окружающей среды, защита прав работников, учёт интересов местного населения, прозрачность 
+        управления.
+      </p>
+      <p class="body-text">
+        Несмотря на потенциальные преимущества, внедрение FSC в Кыргызской Республике связано с 
+        определёнными трудностями: финансовые затраты на сертификацию, недостаточная подготовленность 
+        кадров, недостаточная развитость системы учёта лесных ресурсов, необходимость адаптации 
+        международных стандартов к природным и экономическим условиям страны.
+      </p>
+      <div class="split-scheme">
+        <div class="split-block">
+          <div class="split-icon"><i class="fas fa-tree"></i></div>
+          <h4>Сертификация лесоуправления</h4>
+          <p>Подтверждает соответствие управления лесной территорией экологическим, социальным и экономическим требованиям FSC.</p>
+        </div>
+        <div class="split-block">
+          <div class="split-icon"><i class="fas fa-link"></i></div>
+          <h4>Сертификация цепочки поставок</h4>
+          <p>Подтверждает прослеживаемость сертифицированной продукции на этапах переработки, хранения, транспортировки и реализации.</p>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ 56. ВОДНЫЕ РЕСУРСЫ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-water"></i> Экологическое и стратегическое значение лесов для водных ресурсов</h2>
+      <p class="body-text">
+        Лесные ресурсы Кыргызской Республики имеют огромное экологическое, экономическое и стратегическое 
+        значение не только для самой страны, но и для всего региона Центральной Азии. Особую роль играют 
+        горные леса, расположенные в бассейнах рек и на склонах Тянь-Шаня и Памиро-Алая. Они являются 
+        важной составляющей природной системы регулирования водного баланса, предотвращения эрозии почв 
+        и сохранения устойчивости горных экосистем.
+      </p>
+      <p class="body-text">
+        Кыргызстан обладает значительными водными ресурсами, многие из которых формируются за счёт 
+        атмосферных осадков, снегового покрова и ледников в горных районах. Реки, берущие начало на 
+        территории страны, в том числе Нарын, Чу, Талас и другие водные артерии, имеют большое значение 
+        для водоснабжения населения, сельского хозяйства и энергетики. Часть этих водных систем имеет 
+        трансграничный характер и обеспечивает потребности населения и экономики соседних государств 
+        Центральной Азии.
+      </p>
+      <p class="body-text">
+        Горные леса выполняют важную водоохранную функцию. Древесная растительность, корневая система 
+        растений и лесная подстилка способствуют удержанию влаги, замедляют поверхностный сток воды и 
+        помогают регулировать процессы её проникновения в почву. В периоды интенсивных осадков лесной 
+        покров уменьшает скорость движения поверхностных вод, что способствует снижению риска эрозии и 
+        смыва плодородного слоя почвы.
+      </p>
+      <p class="body-text">
+        Сокращение площади лесных насаждений и деградация горных экосистем могут привести к серьёзным 
+        экологическим последствиям: эрозии почв, повышению риска селевых процессов, нарушению водного 
+        режима, снижению биоразнообразия, усилению последствий изменения климата. Поэтому охрана лесов 
+        должна рассматриваться не только как природоохранная задача, но и как долгосрочная инвестиция 
+        в устойчивое развитие государства.
+      </p>
+      <div class="highlight-box">
+        <i class="fas fa-globe"></i> <strong>Международное сотрудничество:</strong> совместные программы восстановления горных лесов, обмен научными данными, разработка механизмов предупреждения природных катастроф, привлечение международных инвестиций.
+      </div>
+    `
+  });
+
+  // ============ 57. СУДЕБНАЯ ПРАКТИКА (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-gavel"></i> Судебная практика по лесным спорам в КР</h2>
+      <p class="body-text">
+        Судебная практика по лесным спорам в Кыргызской Республике представляет собой важное направление 
+        правоприменительной деятельности, связанное с защитой государственного лесного фонда, охраной 
+        окружающей среды и обеспечением законности в сфере использования природных ресурсов. Рассмотрение 
+        таких дел позволяет не только привлекать виновных лиц к ответственности, но и формировать правовые 
+        механизмы предупреждения экологических правонарушений.
+      </p>
+      <p class="body-text">
+        Одной из наиболее распространённых категорий лесных споров являются дела, связанные с незаконной 
+        вырубкой деревьев и кустарников. Подобные нарушения могут совершаться как физическими лицами, так 
+        и организациями, осуществляющими хозяйственную деятельность. Незаконная рубка наносит значительный 
+        ущерб окружающей среде, поскольку приводит к сокращению площади лесных насаждений, нарушению 
+        экологического равновесия, ухудшению состояния почв и снижению биоразнообразия.
+      </p>
+      <p class="body-text">
+        Вторую значительную категорию составляют споры о возмещении экологического ущерба. В подобных 
+        случаях рассматриваются требования о компенсации вреда, причинённого незаконной вырубкой, 
+        повреждением лесных насаждений, уничтожением лесных культур и другими нарушениями лесного 
+        законодательства. Размер ущерба определяется с учётом установленных нормативов и методик расчёта, 
+        характера повреждений, количества уничтоженных деревьев и иных обстоятельств.
+      </p>
+      <p class="body-text">
+        Третья категория включает административные и гражданско-правовые споры, связанные с решениями 
+        государственных органов управления лесным хозяйством. Граждане, организации и другие 
+        заинтересованные лица могут оспаривать решения, действия или бездействие уполномоченных органов, 
+        если считают, что были нарушены их законные права и интересы.
+      </p>
+      <p class="body-text">
+        Эффективное рассмотрение лесных споров во многом зависит от согласованной работы нескольких 
+        государственных структур: прокуратуры (надзор за соблюдением законодательства), судов 
+        (независимое и объективное рассмотрение дел), лесохозяйственных организаций (выявление нарушений, 
+        фиксация фактов незаконной деятельности, обследование повреждённых участков).
+      </p>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Сложность установления виновных лиц при незаконных рубках.</li>
+        <li><i class="fas fa-check"></i> Трудности определения точного размера экологического ущерба.</li>
+        <li><i class="fas fa-check"></i> Недостаточная согласованность действий государственных органов.</li>
+        <li><i class="fas fa-check"></i> Длительность судебного разбирательства.</li>
+        <li><i class="fas fa-check"></i> Недостаточная информированность населения.</li>
+      </ul>
+    `
+  });
+
+  // ============ 58. РЕФОРМА 2024: ЦЕЛИ И РЕЗУЛЬТАТЫ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-clipboard-list"></i> Реформа 2024 года: цели, механизмы реализации и ожидаемые результаты</h2>
+      <p class="body-text">
+        Реформа системы управления лесным хозяйством Кыргызской Республики, начатая в 2024 году, 
+        является важным шагом на пути совершенствования государственного управления лесными ресурсами 
+        и устранения потенциального конфликта интересов между контролирующими органами и организациями, 
+        осуществляющими хозяйственную деятельность. Одной из основных целей реформы является чёткое 
+        разграничение полномочий между структурами, отвечающими за разработку государственной политики, 
+        организацию контроля и непосредственное ведение лесного хозяйства.
+      </p>
+      <p class="body-text">
+        Однако само по себе изменение организационной структуры не гарантирует достижения поставленных 
+        целей. Для полноценной реализации реформы необходимо разработать и принять соответствующие 
+        подзаконные нормативно-правовые акты, которые подробно определят полномочия государственных 
+        органов, порядок взаимодействия между ними, механизмы финансирования и ответственность за 
+        нарушения. Также необходимо исключить дублирование функций и устранить возможные пробелы в 
+        нормативном регулировании.
+      </p>
+      <p class="body-text">
+        Особое значение имеет подготовка кадров. Новая система управления требует специалистов, 
+        обладающих современными знаниями в области лесного хозяйства, экологического мониторинга, 
+        государственного администрирования и природоохранного законодательства. Не менее важным 
+        условием является достаточное финансирование: для эффективной работы лесохозяйственных 
+        организаций необходимы средства на восстановление лесных массивов, закупку посадочного 
+        материала, приобретение специализированной техники, противопожарное оборудование, содержание 
+        лесных питомников и проведение научно-исследовательских мероприятий.
+      </p>
+      <h3>Ожидаемые результаты реформы</h3>
+      <ul class="content-list">
+        <li><i class="fas fa-check"></i> Повышение эффективности управления (чёткое распределение полномочий).</li>
+        <li><i class="fas fa-check"></i> Снижение уровня нарушений (независимый контроль, прозрачная отчётность).</li>
+        <li><i class="fas fa-check"></i> Улучшение состояния лесного фонда (лесовосстановление, санитарный уход).</li>
+        <li><i class="fas fa-check"></i> Повышение прозрачности деятельности (цифровой учёт, открытая отчётность).</li>
+        <li><i class="fas fa-check"></i> Укрепление взаимодействия с местными сообществами.</li>
+      </ul>
+      <div class="highlight-box">
+        <i class="fas fa-chart-line"></i> <strong>Мониторинг реформы:</strong> показатели — площадь восстановленных территорий, количество выявленных нарушений, динамика пожаров, состояние насаждений, объём финансирования.
+      </div>
+    `
+  });
+
+  // ============ 59. ИЕРАРХИЯ УПРАВЛЕНИЯ (из файла) ============
+  slidesData.push({
+    content: `
+      <h2><i class="fas fa-sitemap"></i> Иерархия и система государственного управления лесным хозяйством КР</h2>
+      <p class="body-text">
+        Система государственного управления лесным хозяйством Кыргызской Республики построена по 
+        многоуровневому принципу, который предусматривает распределение полномочий между центральными 
+        государственными органами, территориальными подразделениями и непосредственно 
+        лесохозяйственными организациями.
+      </p>
+      <div class="org-scheme">
+        <div class="org-level"><span class="level-badge">1</span><span class="level-text"><strong>Правительство КР (собственник).</strong> Определяет общую стратегию государственной политики, устанавливает основные направления развития отрасли, утверждает нормативно-правовые акты, обеспечивает государственный контроль за рациональным использованием лесных ресурсов.</span></div>
+        <div class="arrow-down"><i class="fas fa-arrow-down"></i></div>
+        <div class="org-level"><span class="level-badge">2</span><span class="level-text"><strong>Государственное агентство (политика и координация).</strong> Отвечает за реализацию государственной политики, координирует деятельность территориальных органов, разрабатывает программы по восстановлению и охране лесов, определяет требования к ведению лесного хозяйства.</span></div>
+        <div class="arrow-down"><i class="fas fa-arrow-down"></i></div>
+        <div class="org-level"><span class="level-badge">3</span><span class="level-text"><strong>Территориальные органы (бессрочное пользование).</strong> Обеспечивают реализацию государственной политики в регионах, осуществляют организационное управление закреплёнными территориями, координируют деятельность подведомственных организаций.</span></div>
+        <div class="arrow-down"><i class="fas fa-arrow-down"></i></div>
+        <div class="org-level"><span class="level-badge">4</span><span class="level-text"><strong>Лесхозы (хозяйственная деятельность).</strong> Осуществляют практическую деятельность: посадка и выращивание лесных культур, восстановление вырубленных участков, уход за насаждениями, санитарные мероприятия, охрана от пожаров и незаконной вырубки.</span></div>
+      </div>
+      <p class="body-text">
+        Значение реформы 2024 года заключается в организационном разделении функций государственного 
+        управления и непосредственной хозяйственной деятельности. Основная идея — отделить функции 
+        разработки политики, координации и контроля от практического ведения лесного хозяйства. 
+        Подобное разделение позволяет избежать чрезмерной концентрации полномочий в одном органе, 
+        повысить ответственность каждой структуры и сделать систему управления более прозрачной.
+      </p>
+      <p class="body-text">
+        Дальнейшее развитие системы управления лесным хозяйством должно быть направлено на внедрение 
+        современных технологий мониторинга лесов, цифровизацию учёта лесных ресурсов, усиление 
+        противопожарной защиты, расширение программ лесовосстановления и привлечение местных сообществ 
+        к охране природных территорий.
+      </p>
+      <div class="highlight-box">
+        <i class="fas fa-check-circle"></i> <strong>Таким образом,</strong> многоуровневая система управления и разделение контрольных и хозяйственных функций создают организационную основу для повышения эффективности государственного управления лесным фондом КР, сохранения биоразнообразия и обеспечения экологической устойчивости страны в долгосрочной перспективе.
+      </div>
+    `
+  });
+
+  // ============ 60. ФИНАЛ + ИСТОЧНИКИ ============
+  slidesData.push({
+    content: `
+      <div style="text-align:center; padding:0.5rem 0;">
+        <h2 style="justify-content:center; font-size:2rem; color:#5d432b;"><i class="fas fa-tree"></i> Спасибо за внимание!</h2>
+        <div style="margin:1rem 0; font-size:1.1rem; color:#7b5d3c;">Работу выполнили:</div>
+        <div class="student-list" style="justify-content:center; margin:0.5rem 0 1.2rem;">
+          <span>Ваше имя</span>
+        </div>
+        <div style="color:#9b8264; margin-bottom:0.8rem;"><i class="fas fa-calendar-alt"></i> Бишкек, 2026</div>
+        <div style="text-align:left; background:#f6efe5; border-radius:1.2rem; padding:1rem 1.4rem; border:1px solid #e0cfbb; margin-top:0.8rem;">
+          <h3 style="color:#5d432b; margin-bottom:0.5rem; font-size:1rem;"><i class="fas fa-book"></i> Список использованных источников</h3>
+          <ul class="source-list" style="font-size:0.82rem;">
+            <li><i class="fas fa-file-alt"></i> Лесной кодекс Кыргызской Республики от 8 июля 1999 года № 66 (в редакции Законов КР, последние изменения — 7 февраля 2024 года № 35).</li>
+            <li><i class="fas fa-file-alt"></i> Закон КР «О внесении изменений в Лесной кодекс КР» от 7 февраля 2024 года.</li>
+            <li><i class="fas fa-file-alt"></i> Закон КР от 1 апреля 2022 года № 22 «О внесении изменений в некоторые законодательные акты в сфере землепользования».</li>
+            <li><i class="fas fa-file-alt"></i> Лесной кодекс КР (текст в редакции 2014 г.) — статьи 12, 13, 14, 16.</li>
+            <li><i class="fas fa-globe"></i> КНИА «Кабар»: «Президент внес изменения в Лесной кодекс КР», 07.02.2024.</li>
+            <li><i class="fas fa-globe"></i> Информационный портал Aarhus.kg — сборник нормативных актов КР.</li>
+            <li><i class="fas fa-globe"></i> CAWater-Info: Лесной кодекс КР (структура и разделы).</li>
+          </ul>
+        </div>
+      </div>
+    `
+  });
+
+  // ============ РЕНДЕР + АНИМАЦИИ ============
+  const slideContent = document.getElementById('slideContent');
+  const slideCounter = document.getElementById('slideCounter');
+  const slideNumberIndicator = document.getElementById('slideNumberIndicator');
+  const progressFill = document.getElementById('progressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  let currentSlide = 0;
+  const totalSlides = slidesData.length;
+
+  const viewport = document.getElementById('slideViewport');
+  const cleanups = [];
+  const T = (f, ms) => { const t = setTimeout(f, ms); cleanups.push(() => clearTimeout(t)); };
+  const I = (f, ms) => { const t = setInterval(f, ms); cleanups.push(() => clearInterval(t)); };
+
+  /* ---- частицы: листья + светлячки ---- */
+  function engine(cv, sizer, ambient) {
+    const g = cv.getContext('2d'); let W, H; const P = [];
+    const pal = ['#7a9a4f', '#a9b86a', '#c98c3c', '#b0653a', '#8aa85a'];
+    const fit = () => { [W, H] = sizer(); cv.width = W; cv.height = H; };
+    fit(); addEventListener('resize', fit);
+    const mk = (x, y, b) => ({ x, y, b, vx: b ? (Math.random() - .5) * 10 : Math.random() * .6 - .3, vy: b ? -Math.random() * 9 - 3 : Math.random() * .7 + .3,
+      s: 5 + Math.random() * 8, a: Math.random() * 6, va: (Math.random() - .5) * .08, c: pal[Math.random() * 5 | 0], f: !b && Math.random() < .3, life: 150 });
+    for (let i = 0; i < ambient; i++) P.push(mk(Math.random() * W, Math.random() * H, false));
+    (function loop() {
+      g.clearRect(0, 0, W, H);
+      for (let i = P.length - 1; i >= 0; i--) {
+        const p = P[i]; p.a += p.va; p.x += p.vx + Math.sin(p.a) * .4; p.y += p.f ? Math.sin(p.a * .7) * .3 : p.vy;
+        if (p.b) { p.vy += .15; p.vx *= .99; if (--p.life < 0) { P.splice(i, 1); continue; } }
+        else if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+        if (p.x < -30) p.x = W + 20; if (p.x > W + 30) p.x = -20;
+        g.save(); g.translate(p.x, p.y);
+        if (p.f) { g.globalAlpha = .5 + .5 * Math.sin(p.a * 4); g.fillStyle = '#ffe58a'; g.shadowColor = '#ffd23f'; g.shadowBlur = 14; g.beginPath(); g.arc(0, 0, 2.5, 0, 7); g.fill(); }
+        else { g.rotate(p.a * 2); g.globalAlpha = p.b ? Math.min(1, p.life / 40) : .55; g.fillStyle = p.c; g.beginPath(); g.ellipse(0, 0, p.s, p.s / 2.4, 0, 0, 7); g.fill(); }
+        g.restore();
+      }
+      requestAnimationFrame(loop);
+    })();
+    return { burst(n) { for (let i = 0; i < n; i++) P.push(mk(W / 2 + (Math.random() - .5) * 140, H * .75, true)); } };
+  }
+  const bgc = document.createElement('canvas'); bgc.id = 'bg'; document.body.prepend(bgc);
+  engine(bgc, () => [innerWidth, innerHeight], 42);
+  const fxc = document.createElement('canvas'); fxc.className = 'fx'; viewport.append(fxc);
+  const fx = engine(fxc, () => [viewport.clientWidth, viewport.clientHeight], 0);
+  const wipe = document.createElement('div'); wipe.className = 'wipe'; wipe.innerHTML = '<i class="fas fa-tree"></i>'; viewport.append(wipe);
+  const hint = document.createElement('div'); hint.className = 'more'; hint.innerHTML = '<i class="fas fa-chevron-down"></i> листай вниз'; viewport.append(hint);
+  const chk = () => hint.classList.toggle('on', slideContent.scrollHeight - slideContent.scrollTop - slideContent.clientHeight > 40);
+  slideContent.addEventListener('scroll', chk);
+
+  /* ---- титульная сцена: горы, солнце, растущий лес, птицы ---- */
+  function hero() {
+    let pines = '', rays = '';
+    for (let k = 0; k < 17; k++) {
+      const x = 25 + k * 46 + (k % 3) * 8, h = 70 + (k * 37) % 60;
+      pines += `<g transform="translate(${x} 300)"><g class="pg" style="--d:${(k * .09 + .3).toFixed(2)}s"><rect x="-4" y="-10" width="8" height="12" fill="#6b4e2e"/><path d="M0 -${h} L${h * .34} -${h * .35} L-${h * .34} -${h * .35}Z M0 -${h * .72} L${h * .42} -${h * .12} L-${h * .42} -${h * .12}Z" fill="${k % 2 ? '#4f7a3a' : '#3f6a2f'}"/></g></g>`;
+    }
+    for (let a = 0; a < 12; a++) rays += `<line x1="0" y1="-40" x2="0" y2="-58" transform="rotate(${a * 30})" stroke="#f3c969" stroke-width="3" stroke-linecap="round"/>`;
+    return `<div class="hero"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+      <g transform="translate(660 70)"><g class="rays">${rays}</g><circle r="30" fill="#f6d98a"/></g>
+      <ellipse class="cloud" cx="150" cy="60" rx="46" ry="12"/><ellipse class="cloud" cx="400" cy="35" rx="60" ry="14" style="animation-duration:55s"/>
+      <path d="M0 300V190L110 90 170 150 260 60 370 170 470 100 580 175 680 90 800 180V300Z" fill="#d8c7aa"/>
+      <path d="M260 60L228 96 248 88 262 104 278 86 294 98Z M110 90L86 118 104 112 112 124 124 110 138 118Z" fill="#fffaf0"/>
+      <path d="M0 300V230L120 160 240 225 380 150 520 230 660 165 800 235V300Z" fill="#bfa987"/>
+      <path d="M0 300V262Q400 232 800 262V300Z" fill="#8fae63"/>${pines}
+      <path class="bird" style="--d:0s" d="M0 40q8-9 16 0q8-9 16 0"/><path class="bird" style="--d:3s" d="M0 70q8-9 16 0q8-9 16 0"/><path class="bird" style="--d:6s" d="M0 25q8-9 16 0q8-9 16 0"/></svg></div>`;
+  }
+
+  /* ---- анимированные примеры по слайдам (номер = номер слайда) ---- */
+  const W = {
+    13: { t: 'посади лес — кликни по склону',
+      h: '<div class="plant"><span class="hint"><i class="fas fa-hand-pointer"></i> кликни, чтобы посадить дерево</span></div><div class="wnote"><span><b class="cnt">0</b> деревьев посажено</span><a class="lnk" data-c>очистить</a></div>',
+      i(r) { const a = r.querySelector('.plant'), c = r.querySelector('.cnt'); let n = 0;
+        const add = (x, y) => { const e = document.createElement('i'); e.className = 'fas fa-seedling tr'; e.style.cssText = `left:${x}%;bottom:${y}%;font-size:${1.1 + y / 55}rem`; a.append(e); c.textContent = ++n;
+          T(() => { e.className = 'fas fa-tree tr'; e.style.color = `hsl(${95 + Math.random() * 40} 40% ${28 + Math.random() * 14}%)`; }, 900); };
+        a.onclick = e => { const b = a.getBoundingClientRect(); add((e.clientX - b.left) / b.width * 100 - 2, Math.max(4, (b.bottom - e.clientY) / b.height * 100 - 8)); };
+        for (let k = 0; k < 7; k++) T(() => add(8 + k * 12 + Math.random() * 5, 8 + Math.random() * 40), 400 + k * 260);
+        r.querySelector('[data-c]').onclick = () => { a.querySelectorAll('.tr').forEach(x => x.remove()); c.textContent = n = 0; }; } },
+    14: { t: 'как распространяется лесной пожар (кликни по лесу)',
+      h: '<canvas class="fire" width="480" height="160"></canvas><div class="wnote"><button class="b" data-b>Противопожарная полоса: выкл</button><button class="b" data-r>Перезапуск</button><span>пострадало: <b class="cnt">0</b>%</span></div>',
+      i(r) { const cv = r.querySelector('canvas'), g = cv.getContext('2d'), C = 48, R = 16, S = 10, bb = r.querySelector('[data-b]'); let br = false, m, hot = false;
+        const init = () => { m = Array.from({ length: R }, () => Array.from({ length: C }, (_, x) => br && x >= 23 && x <= 24 ? 3 : 0)); };
+        const ign = (x, y) => { if (m[y] && m[y][x] === 0) m[y][x] = 1; }; const start = () => { init(); T(() => ign(2, 8), 500); }; start();
+        const col = ['#5f8a3f', '#e0561c', '#4a3f35', '#e4d4b5'];
+        I(() => { const n = m.map(a => a.slice()); let b = 0, tot = 0;
+          for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const v = m[y][x];
+            if (v === 1) { [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => { if (m[y + dy] && m[y + dy][x + dx] === 0 && Math.random() < .4) n[y + dy][x + dx] = 1; }); if (Math.random() < .35) n[y][x] = 2; }
+            if (v === 1 || v === 2) b++; if (v !== 3) tot++; }
+          m = n; r.querySelector('.cnt').textContent = Math.round(b / tot * 100);
+          for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const v = m[y][x]; g.fillStyle = v === 1 ? `hsl(${10 + Math.random() * 30} 90% ${45 + Math.random() * 15}%)` : v === 0 ? `hsl(${100 + (x * 7 + y * 3) % 14} 35% ${34 + (x + y) % 5}%)` : col[v]; g.fillRect(x * S, y * S, S - 1, S - 1); } }, 120);
+        cv.onclick = e => { const b = cv.getBoundingClientRect(); ign(Math.floor((e.clientX - b.left) / b.width * C), Math.floor((e.clientY - b.top) / b.height * R)); };
+        bb.onclick = () => { br = !br; bb.textContent = 'Противопожарная полоса: ' + (br ? 'вкл' : 'выкл'); start(); };
+        r.querySelector('[data-r]').onclick = start; } },
+    20: null, 32: null,
+    53: { t: 'лес поглощает CO₂ и выделяет кислород',
+      h: '<div class="carbon">' + [18, 48, 78, 108].map((y, k) => `<span class="cb" style="--y:${y}px;animation-delay:${k * .8}s">CO₂</span>`).join('') + '<i class="fas fa-tree big"></i>' + [14, 44, 74, 104].map((y, k) => `<span class="cb o" style="--y:${y}px;animation-delay:${k * .8 + .4}s">O₂</span>`).join('') + '</div>', i() {} },
+    58: { t: 'этапы развития лесного законодательства КР',
+      h: '<div class="tl"><b class="tlb"></b>' + [['1999', 'Лесной кодекс № 66'], ['2014', 'Редакция Кодекса'], ['2022', 'Закон № 22 о землепользовании'], ['2024', 'Разделение функций лесхозов']].map((x, k) => `<div class="tn" style="--k:${k}"><i></i><b>${x[0]}</b><span>${x[1]}</span></div>`).join('') + '</div>', i() {} }
+  };
+  const radar = { t: 'мониторинг лесного фонда в реальном времени',
+    h: '<div class="radar-w"><div class="radar"><i class="sw2"></i>' + [[40, 30], [95, 40], [150, 22], [200, 36], [250, 28], [300, 42], [340, 20]].map(([a, r]) => `<i class="bl" style="left:${50 + r * Math.sin(a * Math.PI / 180)}%;top:${50 - r * Math.cos(a * Math.PI / 180)}%;animation-delay:${a / 360 * 3}s"></i>`).join('') +
+      '</div><div class="rl"><div><span class="pulse-dot"></span>Очаги возгорания</div><div><span class="pulse-dot"></span>Незаконные рубки</div><div><span class="pulse-dot"></span>Состояние насаждений</div></div></div>', i() {} };
+  W[20] = radar; W[32] = radar;
+
+  /* ---- вспомогательное ---- */
+  function countUp(el) {
+    if (!el) return; const target = parseFloat(el.getAttribute('data-target')), dec = target % 1 !== 0, t0 = performance.now();
+    (function step(now) { const t = Math.min((now - t0) / 1800, 1), v = target * (1 - Math.pow(1 - t, 3)); el.textContent = dec ? v.toFixed(1) : Math.round(v); if (t < 1) requestAnimationFrame(step); })(t0);
+  }
+  function words(el) {
+    const ic = el.querySelector('i'), txt = el.textContent.trim(); el.textContent = ''; if (ic) el.append(ic);
+    const ht = document.createElement('span'); ht.className = 'ht';
+    txt.split(/\s+/).forEach((w, k) => { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', k); s.textContent = w; ht.append(s, ' '); }); el.append(ht);
+  }
+
+  function render(i) {
+    cleanups.splice(0).forEach(f => f());
+    slideContent.innerHTML = slidesData[i].content; slideContent.scrollTop = 0;
+    const w = W[i + 1];
+    if (w) { const d = document.createElement('div'); d.className = 'wgt chart-block'; d.innerHTML = '<h4><i class="fas fa-play-circle"></i> Анимированный пример: ' + w.t + '</h4>' + w.h; d._init = () => w.i(d); slideContent.append(d); }
+    if (i === 0) slideContent.querySelector('.title-slide').insertAdjacentHTML('afterbegin', hero());
+    slideContent.querySelectorAll(':scope > h2, .title-slide h1').forEach(words);
+    const io = new IntersectionObserver(es => {
+      es.filter(e => e.isIntersecting).forEach((e, k) => { const el = e.target; io.unobserve(el);
+        el.style.transitionDelay = Math.min(k * 90, 800) + 'ms'; el.classList.add('in');
+        if (el._init) el._init(); if (el.classList.contains('counter-card')) countUp(el.querySelector('.counter-number'));
+        setTimeout(() => { el.style.transitionDelay = ''; el.classList.add('done'); }, 1500); });
+      T(chk, 900);
+    }, { root: slideContent, threshold: .1 });
+    cleanups.push(() => io.disconnect());
+    slideContent.querySelectorAll(':scope > :not(h2):not(.title-slide):not(.content-list):not(.org-scheme):not(.split-scheme):not(.counter-row):not(.grid-2col), .title-slide > :not(h1):not(.hero), .content-list li, .card-small, .org-level, .split-block, .counter-card')
+      .forEach(el => { el.classList.add('rv'); io.observe(el); });
+    slideContent.querySelectorAll('.org-scheme').forEach(s => { const k = [...s.children]; let n = 0;
+      I(() => { k.forEach(x => x.classList.remove('active', 'flow')); const x = k[n++ % k.length]; x.classList.add(x.classList.contains('arrow-down') ? 'flow' : 'active'); }, 1100); });
+    slideContent.querySelectorAll('.card-small, .split-block, .counter-card, .chart-block').forEach(c => {
+      c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`; });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; }); });
+    if ([0, 45, 59].includes(i)) T(() => fx.burst(100), 800);
+    T(chk, 600);
+  }
+
+  function ui(i) {
+    const p = (i + 1) / totalSlides;
+    slideCounter.textContent = slideNumberIndicator.textContent = `${i + 1} / ${totalSlides}`;
+    progressFill.style.width = `${p * 100}%`; prevBtn.disabled = i === 0; nextBtn.disabled = i === totalSlides - 1;
+    document.body.style.background = `radial-gradient(circle at 15% 0%, hsl(${48 - p * 8} 75% 90%), hsl(${38 + p * 70} 32% ${88 - p * 8}%))`;
+  }
+  let swap;
+  function goTo(n) {
+    if (n < 0 || n >= totalSlides || n === currentSlide) return;
+    const dir = n > currentSlide ? 1 : -1; currentSlide = n; ui(n);
+    wipe.classList.remove('go'); void wipe.offsetWidth; wipe.style.animationDirection = dir > 0 ? 'normal' : 'reverse'; wipe.classList.add('go');
+    clearTimeout(swap); swap = setTimeout(() => render(n), 330);
+  }
+  nextBtn.addEventListener('click', () => goTo(currentSlide + 1));
+  prevBtn.addEventListener('click', () => goTo(currentSlide - 1));
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goTo(currentSlide + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(currentSlide - 1); }
+    else if (e.key === 'Home') goTo(0); else if (e.key === 'End') goTo(totalSlides - 1);
+  });
+  let tx = null;
+  viewport.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) goTo(currentSlide + (dx < 0 ? 1 : -1)); tx = null; });
+
+  ui(0); render(0);
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PEST-анализ Китая</title>
+<style>
+:root{--bg1:#220406;--bg2:#5a0a12;--red:#c8102e;--gold:#f2c14e;--gold2:#ffe39a;--cream:#fff3d6;--mute:#d9b98a;--card:rgba(255,226,170,.07);box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;color:var(--cream);font-family:"Songti SC","STSong","SimSun",Georgia,serif}
+body{background:radial-gradient(circle at 50% 35%,#7a0f1a 0,transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg1));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.lat{position:fixed;inset:-60px;opacity:.07;will-change:transform;background:repeating-linear-gradient(45deg,var(--gold) 0 1px,transparent 1px 30px),repeating-linear-gradient(-45deg,var(--gold) 0 1px,transparent 1px 30px);animation:lat 40s linear infinite;pointer-events:none}
+@keyframes lat{to{transform:translate(60px,60px)}}
+.aura{position:fixed;left:0;top:0;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,140,60,.18),transparent 45%);will-change:transform;transform:translate(50vw,40vh)}
+#fw,#pt{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bagua{position:fixed;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);margin:calc(min(100vw,100vh)/-2) 0 0 calc(min(100vw,100vh)/-2);opacity:.16;animation:spin 90s linear infinite;pointer-events:none;z-index:0;transition:translate .6s ease-out;will-change:transform}
+.bagua.r{width:min(66vw,66vh);height:min(66vw,66vh);margin:calc(min(66vw,66vh)/-2) 0 0 calc(min(66vw,66vh)/-2);animation-direction:reverse;animation-duration:60s;opacity:.12}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lan{position:fixed;top:0;z-index:3;pointer-events:none;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite;display:flex;flex-direction:column;align-items:center}
+.lan i{width:2px;background:var(--gold)}
+.lan b{display:grid;place-items:center;width:var(--w);height:calc(var(--w)*.82);border-radius:50%/46%;background:radial-gradient(circle at 50% 40%,#ff5a4d,var(--red) 60%,#7d0816);box-shadow:0 0 30px rgba(255,80,60,.65),inset 0 0 12px rgba(0,0,0,.35);border-top:5px solid var(--gold);border-bottom:5px solid var(--gold);color:var(--gold2);font-size:calc(var(--w)*.4);font-weight:400;animation:glow 2.6s ease-in-out infinite}
+.lan s{width:3px;height:22px;background:linear-gradient(var(--gold),var(--red));box-shadow:-5px 3px 0 var(--gold),5px 3px 0 var(--gold)}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes glow{50%{box-shadow:0 0 46px rgba(255,120,70,.9),inset 0 0 12px rgba(0,0,0,.3)}}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--red),var(--gold),#fff,var(--gold));background-size:200%;animation:shine 3s linear infinite;transition:width .6s;z-index:6;box-shadow:0 0 12px var(--gold)}
+
+/* ---------- занавес ---------- */
+#intro{position:fixed;inset:0;z-index:30;cursor:pointer}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#7d0816 0 34px,#a3101f 34px 60px,#8a0c18 60px 80px);box-shadow:inset 0 -40px 80px rgba(0,0,0,.5);transition:transform 1.7s cubic-bezier(.7,0,.2,1)}
+.curtain.l{left:0;border-right:5px solid var(--gold)}
+.curtain.r{right:0;border-left:5px solid var(--gold)}
+.curtain::after{content:"";position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(var(--gold),#a8780f);clip-path:polygon(0 0,100% 0,100% 60%,90% 100%,80% 60%,70% 100%,60% 60%,50% 100%,40% 60%,30% 100%,20% 60%,10% 100%,0 60%)}
+.emblem{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;transition:opacity .6s,transform .9s}
+.emblem .seal{width:clamp(110px,18vw,170px);height:clamp(110px,18vw,170px);font-size:clamp(50px,8vw,80px);margin:auto;animation:stamp 2.4s ease-in-out infinite,glowS 2s ease-in-out infinite}
+@keyframes glowS{50%{box-shadow:0 0 60px rgba(242,193,78,.9)}}
+.emblem p{margin-top:18px;color:var(--gold2);font-family:sans-serif;font-size:14px;letter-spacing:.3em;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+body.open .curtain.l{transform:translateX(-102%)}
+body.open .curtain.r{transform:translateX(102%)}
+body.open .emblem{opacity:0;transform:translate(-50%,-50%) scale(2.2)}
+body.gone #intro{display:none}
+
+/* ---------- слайды ---------- */
+.slide{position:absolute;inset:0;z-index:1;padding:clamp(40px,6vw,62px) clamp(26px,7vw,100px) 84px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(80px) scale(.96);clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),visibility .9s,clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.slide.active{opacity:1;visibility:visible;transform:none;clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
+.slide.prev{transform:translateX(-80px) scale(.96)}
+.slide:not(.active) *,.slide:not(.active)::before{animation-play-state:paused!important}
+body.lite .card::after,body.lite .lan b{animation:none}
+.wm{position:absolute;right:2vw;top:50%;transform:translateY(-50%);font-size:min(55vh,40vw);line-height:1;color:var(--gold);opacity:0;pointer-events:none;z-index:-1;font-weight:700}
+.active .wm{animation:wmIn 2s ease-out .3s forwards,wmFloat 9s ease-in-out 2.3s infinite}
+@keyframes wmIn{from{opacity:0;transform:translateY(-40%) scale(1.4) rotate(12deg)}to{opacity:.055;transform:translateY(-50%)}}
+@keyframes wmFloat{0%,100%{opacity:.055;transform:translateY(-50%)}50%{opacity:.08;transform:translateY(-53%) rotate(-3deg)}}
+
+h1{font-size:clamp(30px,6vw,66px);line-height:1.1;perspective:600px}
+h1 .ch{display:inline-block;opacity:0}
+.active h1 .ch{animation:chIn 1s cubic-bezier(.22,1.4,.36,1) calc(.5s + var(--j)*.1s) both}
+@keyframes chIn{from{opacity:0;transform:translateY(-70px) rotateX(90deg)}to{opacity:1;transform:none}}
+h2{font-size:clamp(21px,3.4vw,38px);margin-bottom:.6em;display:flex;align-items:center;gap:14px;color:var(--gold);text-shadow:0 0 18px rgba(242,193,78,.35)}
+.active h2{animation:h2in 1.1s cubic-bezier(.22,1,.36,1) .2s both}
+@keyframes h2in{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
+.seal{flex:none;display:grid;place-items:center;width:clamp(40px,5vw,56px);height:clamp(40px,5vw,56px);background:var(--red);color:var(--gold2);border:2px solid var(--gold);border-radius:6px;font-size:clamp(22px,3vw,32px);transform:rotate(-5deg);box-shadow:0 0 18px rgba(200,16,46,.7)}
+.active h2 .seal{animation:sealIn 1.1s cubic-bezier(.3,1.6,.5,1) .25s both}
+@keyframes sealIn{from{transform:rotate(-200deg) scale(0);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+p,li{font-size:clamp(14px,1.8vw,20px);line-height:1.65}
+p{margin-bottom:.7em}
+b.g{color:var(--gold)}
+ul{list-style:none;padding:0}
+li{padding-left:1.6em;position:relative;margin-bottom:.5em}
+li::before{content:"◈";position:absolute;left:0;color:var(--gold);animation:wob 4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(45deg) scale(1.25);text-shadow:0 0 10px var(--gold)}}
+.active .a{opacity:0;animation:up 1.1s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*.16s + .4s) both}
+@keyframes up{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}.lan.l2{display:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;perspective:900px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid rgba(242,193,78,.55);box-shadow:inset 0 0 0 4px rgba(90,10,18,.7),inset 0 0 0 5px rgba(242,193,78,.3),0 8px 22px rgba(0,0,0,.3);border-radius:6px;padding:16px 18px;transition:translate .4s cubic-bezier(.22,1,.36,1),rotate .25s ease-out,box-shadow .4s}
+.card:hover{translate:0 -8px;box-shadow:inset 0 0 0 4px rgba(90,10,18,.7),inset 0 0 0 5px rgba(242,193,78,.6),0 14px 34px rgba(242,193,78,.25)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,227,154,.28) 50%,transparent 62%);transform:translateX(-120%);animation:sweep 7s ease-in-out infinite;pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,227,154,.25),transparent 55%)}
+.card:hover::before{opacity:1}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.card h3{font-size:clamp(15px,1.9vw,21px);color:var(--gold);margin-bottom:.3em}
+.card p{font-size:clamp(13px,1.55vw,17px);margin:0}
+.num{font-size:clamp(34px,6vw,62px);font-weight:700;line-height:1;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.lbl{font-size:clamp(12px,1.5vw,16px);color:var(--mute)}
+.big{font-size:clamp(80px,17vw,200px);line-height:1;font-weight:700;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite,pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.hb{display:grid;grid-template-columns:96px 1fr 62px;gap:10px;align-items:center;margin:9px 0;font-size:clamp(12px,1.5vw,17px)}
+.meter{height:14px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold),#fff6d0,var(--gold));background-size:300% 100%;border-radius:8px;box-shadow:0 0 12px rgba(242,193,78,.6)}
+.active .meter i{animation:fill 1.8s cubic-bezier(.22,1,.36,1) calc(.8s + var(--k,0)*.2s) forwards}
+@keyframes fill{to{width:var(--w)}}
+svg{width:100%;height:auto;display:block}
+.seg{fill:none;stroke-width:22;stroke-dasharray:0 100}
+.active .seg{animation:seg 2s cubic-bezier(.22,1,.36,1) calc(.8s + var(--k)*.5s) forwards}
+@keyframes seg{to{stroke-dasharray:var(--d)}}
+.flow{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ping 2.6s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+.ln{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px var(--gold))}
+.active .ln{animation:draw 3.2s ease-in-out .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dt{fill:var(--red);stroke:var(--gold);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.active .dt{animation:pop .6s cubic-bezier(.22,1,.36,1) calc(.9s + var(--k)*.4s) forwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.tx{fill:var(--cream);font-size:11px;text-anchor:middle;opacity:0}
+.active .tx{animation:pop .6s calc(1s + var(--k)*.4s) forwards}
+.tl{position:relative;padding-left:26px;border-left:3px solid var(--gold)}
+.tl div{position:relative;margin-bottom:12px;font-size:clamp(13px,1.6vw,18px);line-height:1.5}
+.tl div::before{content:"";position:absolute;left:-35px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--gold);animation:pulse2 2.4s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(242,193,78,.6)}100%{box-shadow:0 0 0 14px rgba(242,193,78,0)}}
+.author{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:16px;margin-top:20px;padding:14px 22px;max-width:760px;background:var(--card);border:1px solid rgba(242,193,78,.6);box-shadow:inset 0 0 0 4px rgba(90,10,18,.7),inset 0 0 0 5px rgba(242,193,78,.3);border-radius:6px}
+.author::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,227,154,.3) 50%,transparent 62%);transform:translateX(-120%);animation:sweep 6s ease-in-out infinite}
+.author .seal{width:clamp(48px,6vw,62px);height:clamp(48px,6vw,62px);margin-top:4px;animation:stamp 3.5s ease-in-out infinite}
+@keyframes stamp{50%{transform:rotate(4deg) scale(1.08)}}
+.author small{display:block;font-size:clamp(11px,1.3vw,14px);letter-spacing:.25em;color:var(--gold)}
+.author em{font-style:normal;font-size:clamp(13px,1.7vw,18px);color:var(--mute)}
+.note{font-size:clamp(11px,1.3vw,14px);color:var(--mute)}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 22px;margin:6px 0 8px}
+.names span{font-size:clamp(15px,2vw,22px);color:var(--gold2);position:relative;padding-left:1.1em}
+.names span::before{content:"◈";position:absolute;left:0;color:var(--gold);font-size:.8em;top:.1em}
+.active .names span{opacity:0;animation:up 1s cubic-bezier(.22,1,.36,1) calc(1.1s + var(--n)*.15s) both}
+
+/* ---------- PEST: что это ---------- */
+.pest{display:grid;grid-template-columns:1fr 1fr;gap:14px;perspective:1000px}
+.pl{text-align:left;padding:14px 16px}
+.pl .L{float:left;margin:-4px 12px 0 0;font-size:clamp(46px,7vw,78px);font-weight:700;line-height:1;background:linear-gradient(90deg,var(--gold),#fff,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.pl h3{margin-bottom:.15em}
+.active .flip{animation:flipIn 1.3s cubic-bezier(.22,1,.36,1) calc(.7s + var(--f)*.22s) both}
+@keyframes flipIn{from{opacity:0;transform:rotateY(-120deg) translateZ(-80px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{padding:5px 13px;border:1px solid var(--gold);border-radius:30px;font-family:sans-serif;font-size:clamp(11px,1.3vw,14px);color:var(--gold2);background:rgba(200,16,46,.35)}
+.active .chips span{animation:pop .7s cubic-bezier(.3,1.6,.5,1) calc(1.6s + var(--n)*.15s) both}
+
+/* ---------- PEST: как делать ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;perspective:900px;counter-reset:st}
+.step{padding:14px 16px}
+.sn{display:inline-block;font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1;margin-bottom:4px;background:linear-gradient(90deg,var(--red),var(--gold),#fff,var(--gold));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin-top:16px;font-size:clamp(13px,1.7vw,19px)}
+.formula span{padding:8px 16px;border:1px dashed var(--gold);border-radius:6px;background:rgba(0,0,0,.2)}
+.formula b{font-size:1.6em;color:var(--gold)}
+.formula .hl{background:var(--red);border-style:solid;color:var(--gold2);box-shadow:0 0 22px rgba(200,16,46,.8);animation:glowS 2s ease-in-out infinite}
+
+/* ---------- волна при переходе ---------- */
+#wave{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px;border:3px solid var(--gold);border-radius:50%;opacity:0;pointer-events:none;z-index:4;box-shadow:0 0 30px var(--gold),inset 0 0 30px var(--gold)}
+#wave.go{animation:wave 1.2s cubic-bezier(.22,1,.36,1)}
+@keyframes wave{from{opacity:.9;transform:scale(0)}to{opacity:0;transform:scale(45)}}
+
+.hint{position:fixed;right:14px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:5;font-size:12px;color:var(--mute);font-family:sans-serif;opacity:.8;pointer-events:none}
+nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:12px;align-items:center;z-index:6}
+nav button.ar{background:var(--red);color:var(--gold2);border:1px solid var(--gold);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 0 14px rgba(200,16,46,.6);transition:transform .2s}
+nav button.ar:hover{background:var(--gold);color:#400;transform:scale(1.12)}
+#dots{display:flex;gap:6px}
+#dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer;transition:all .4s}
+#dots button.on{width:26px;border-radius:6px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#cnt{color:var(--mute);font-family:sans-serif;font-size:14px;min-width:52px;text-align:center}
+
+/* адаптивность */
+html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent}
+@supports(height:100dvh){html,body{height:100dvh}}
+.slide{justify-content:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-left:max(clamp(20px,6.5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,6.5vw,96px),env(safe-area-inset-right,0px))}
+.slide::before,.slide::after{content:"";margin:auto;flex:none}
+@media(hover:none){.card:hover,.step:hover{translate:none}}
+@media(min-width:1500px){.slide{padding-left:calc((100vw - 1320px)/2);padding-right:calc((100vw - 1320px)/2)}p,li{font-size:22px}.card p{font-size:18px}h2{font-size:42px}h1{font-size:76px}}
+@media(min-width:601px) and (max-width:1024px){p,li{font-size:clamp(16px,2.3vw,20px)}.grid,.steps{grid-template-columns:repeat(2,1fr)}nav button.ar{width:48px;height:48px}}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:18px}}
+@media(max-width:600px){.slide{padding-top:56px;padding-bottom:84px}h1{font-size:clamp(28px,9vw,40px)}h2{font-size:20px;gap:10px;margin-bottom:.5em}p,li{line-height:1.55}.grid,.steps{grid-template-columns:1fr;gap:10px}.grid:has(.num){grid-template-columns:1fr 1fr}.pest{grid-template-columns:1fr}.card{padding:12px 14px}.hb{grid-template-columns:82px 1fr 62px;gap:8px}.names{grid-template-columns:1fr}.hint,#dots{display:none}.lan{zoom:.65}.author{padding:12px 14px;gap:12px}nav button.ar{width:48px;height:48px}}
+@media(max-height:520px){.slide{padding-top:34px;padding-bottom:64px}h1{font-size:clamp(24px,6vh,34px)}h2{font-size:clamp(18px,5vh,24px);margin-bottom:.3em}p,li{font-size:clamp(12px,3.4vh,16px);line-height:1.45;margin-bottom:.4em}.big{font-size:clamp(50px,18vh,90px)}.lan,.hint{display:none}nav{bottom:6px}nav button.ar{width:38px;height:38px}.slide svg{max-height:55vh}.num{font-size:clamp(24px,7vh,36px)}.card{padding:9px 12px}.card p{font-size:clamp(11px,3vh,14px)}.two{grid-template-columns:1.2fr 1fr;gap:16px}.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.steps{grid-template-columns:repeat(3,1fr)}.names{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="lat"></div>
+<div class="aura"></div>
+<svg class="bagua" viewBox="0 0 400 400" fill="none" stroke="#f2c14e"><circle cx="200" cy="200" r="195"/><circle cx="200" cy="200" r="130" stroke-dasharray="3 7"/><g fill="#f2c14e" stroke="none" font-size="26" text-anchor="middle"><text x="200" y="50">乾</text><text x="306" y="94">兌</text><text x="350" y="208">離</text><text x="306" y="318">震</text><text x="200" y="364">巽</text><text x="94" y="318">坎</text><text x="50" y="208">艮</text><text x="94" y="94">坤</text></g></svg>
+<svg class="bagua r" viewBox="0 0 400 400" fill="none" stroke="#ffe39a"><circle cx="200" cy="200" r="195"/><polygon points="200,25 375,200 200,375 25,200"/><circle cx="200" cy="200" r="100"/></svg>
+<canvas id="pt"></canvas>
+<canvas id="fw"></canvas>
+<div class="lan" style="left:3vw;--w:46px;animation-delay:-1s"><i style="height:30px"></i><b>福</b><s></s></div>
+<div class="lan l2" style="left:calc(3vw + 70px);--w:36px;animation-delay:-2.5s"><i style="height:60px"></i><b>春</b><s></s></div>
+<div class="lan" style="right:3vw;--w:46px;animation-delay:-3s"><i style="height:30px"></i><b>喜</b><s></s></div>
+<div class="lan l2" style="right:calc(3vw + 70px);--w:36px"><i style="height:60px"></i><b>财</b><s></s></div>
+<div id="bar"></div>
+<div id="wave"></div>
+
+<div id="intro">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="emblem"><div class="seal">开幕</div><p>НАЖМИТЕ, ЧТОБЫ НАЧАТЬ</p></div>
+</div>
+
+<!-- 1 -->
+<section class="slide">
+  <p class="a" style="color:var(--gold);letter-spacing:.3em;font-size:15px">PEST-АНАЛИЗ</p>
+  <h1 class="split">Китай</h1>
+  <div class="big a" style="margin:-4px 0 4px">中国</div>
+  <p class="a" style="max-width:620px">Политика, экономика, общество и технологии страны с пятитысячелетней историей, ставшей мировой «фабрикой» и одним из лидеров высоких технологий.</p>
+  <div class="author a"><div class="seal">印</div><div><small>ОФОРМЛЕНИЕ · 制作</small><div class="names"><span style="--n:0">Ваше имя</span></div><em>Ваша группа</em></div></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2><span class="seal">析</span>Что такое PEST-анализ</h2>
+  <div class="two">
+    <div>
+      <p class="a"><b class="g">PEST-анализ</b> — это метод стратегического анализа <b class="g">внешней среды</b>: он помогает увидеть факторы, которые не зависят от страны, компании или проекта, но сильно на них влияют.</p>
+      <p class="a">Название составлено из первых букв четырёх групп факторов. Метод предложил гарвардский профессор <b class="g">Фрэнсис Агилар</b> в 1967 году (тогда он назывался ETPS).</p>
+      <p class="a">Зачем он нужен: найти <b class="g">возможности и угрозы</b>, спрогнозировать изменения и принять обоснованные решения — например, о выходе на рынок или инвестициях.</p>
+      <div class="chips a"><span style="--n:0">PESTEL (+экология, право)</span><span style="--n:1">STEEP</span><span style="--n:2">STEEPLE</span><span style="--n:3">часто вместе со SWOT</span></div>
+    </div>
+    <div class="pest">
+      <div class="card pl flip" style="--f:0"><div class="L">P</div><h3>Political</h3><p>Власть, законы, налоги, санкции, стабильность</p></div>
+      <div class="card pl flip" style="--f:1"><div class="L">E</div><h3>Economic</h3><p>ВВП, инфляция, курс валют, доходы, торговля</p></div>
+      <div class="card pl flip" style="--f:2"><div class="L">S</div><h3>Social</h3><p>Демография, культура, образование, ценности</p></div>
+      <div class="card pl flip" style="--f:3"><div class="L">T</div><h3>Technological</h3><p>Инновации, НИОКР, цифровизация, инфраструктура</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <h2><span class="seal">法</span>Как проводить PEST-анализ</h2>
+  <div class="steps">
+    <div class="card step a"><span class="sn">01</span><h3>Определить объект и цель</h3><p>Что анализируем (страна, рынок, компания) и на какой срок — обычно 3–5 лет.</p></div>
+    <div class="card step a"><span class="sn">02</span><h3>Собрать факторы</h3><p>По каждой группе P, E, S, T выписать 5–10 трендов и событий из надёжных источников.</p></div>
+    <div class="card step a"><span class="sn">03</span><h3>Оценить влияние</h3><p>Сила влияния по шкале 1–5 и вероятность изменения фактора от 0 до 1.</p></div>
+    <div class="card step a"><span class="sn">04</span><h3>Ранжировать</h3><p>Посчитать значимость каждого фактора и выделить самые важные.</p></div>
+    <div class="card step a"><span class="sn">05</span><h3>Сделать выводы</h3><p>Разделить факторы на возможности и угрозы, связать с SWOT и стратегией.</p></div>
+    <div class="card step a"><span class="sn">06</span><h3>Регулярно обновлять</h3><p>Внешняя среда меняется — анализ пересматривают раз в 6–12 месяцев.</p></div>
+  </div>
+  <div class="formula a"><span>Сила влияния (1–5)</span><b>×</b><span>Вероятность (0–1)</span><b>=</b><span class="hl">Значимость фактора</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <h2><span class="seal">国</span>Китай: коротко о стране</h2>
+  <p class="a">PEST-анализ показывает, как внешняя среда влияет на страну или бизнес. Китай — страна масштабов: самое крупное по объёму производство, огромный рынок и сложная политическая система.</p>
+  <div class="grid">
+    <div class="card a"><div class="num"><span class="cnt" data-to="1.41" data-d="2">0</span> млрд</div><div class="lbl">население (ориентировочно)</div></div>
+    <div class="card a"><div class="num">№<span class="cnt" data-to="2">0</span></div><div class="lbl">экономика мира по номинальному ВВП</div></div>
+    <div class="card a"><div class="num"><span class="cnt" data-to="9.6" data-d="1">0</span> млн</div><div class="lbl">км² территории</div></div>
+    <div class="card a"><div class="num"><span class="cnt" data-to="56">0</span></div><div class="lbl">официально признанных народностей</div></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <h2><span class="seal">政</span>Политические факторы: стратегия и контроль</h2>
+  <div class="two">
+    <div>
+      <p class="a">Китай — <b class="g">однопартийное государство</b> под руководством Коммунистической партии (КПК). Высший орган власти — Всекитайское собрание народных представителей. Политика отличается долгосрочным планированием: страна живёт по <b class="g">пятилетним планам</b> (14-й — 2021–2025, 15-й — 2026–2030).</p>
+      <p class="a">Среди особенностей: масштабная антикоррупционная кампания, принцип «одна страна — две системы» для Гонконга и Макао, острый вопрос Тайваня, сильный государственный сектор.</p>
+    </div>
+    <div class="tl a">
+      <div><b class="g">1949</b> — провозглашена КНР</div>
+      <div><b class="g">1978</b> — политика реформ и открытости</div>
+      <div><b class="g">2001</b> — вступление во ВТО</div>
+      <div><b class="g">2013</b> — инициатива «Один пояс, один путь»</div>
+      <div><b class="g">2021</b> — старт 14-й пятилетки и курс на «двойную циркуляцию»</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <h2><span class="seal">交</span>Внешняя политика: карта влияния</h2>
+  <div class="two">
+    <svg viewBox="0 0 400 300" class="a">
+      <g stroke-width="2.5" fill="none">
+        <line class="flow" x1="200" y1="150" x2="55" y2="150" stroke="#ff6b5e"/>
+        <line class="flow" x1="200" y1="150" x2="115" y2="40" stroke="#f2c14e"/>
+        <line class="flow" x1="200" y1="150" x2="320" y2="45" stroke="#ffe39a"/>
+        <line class="flow" x1="200" y1="150" x2="350" y2="170" stroke="#f2c14e"/>
+        <line class="flow" x1="200" y1="150" x2="250" y2="265" stroke="#ffe39a"/>
+      </g>
+      <circle class="ring" cx="200" cy="150" r="32" fill="#c8102e"/>
+      <circle cx="200" cy="150" r="32" fill="#c8102e" stroke="#f2c14e" stroke-width="3"/><text x="200" y="160" text-anchor="middle" fill="#ffe39a" font-size="26">中国</text>
+      <g stroke="#f2c14e" stroke-width="1.5">
+        <circle cx="55" cy="150" r="32" fill="#7d0816"/><circle cx="115" cy="40" r="28" fill="#5a3a0a"/><circle cx="320" cy="45" r="30" fill="#5a3a0a"/><circle cx="350" cy="170" r="30" fill="#5a3a0a"/><circle cx="250" cy="265" r="30" fill="#5a3a0a"/>
+      </g>
+      <g font-size="13" text-anchor="middle" fill="#fff3d6"><text x="55" y="154">США</text><text x="115" y="44">ЕС</text><text x="320" y="49">Россия</text><text x="350" y="174">АСЕАН</text><text x="250" y="269">Африка</text></g>
+    </svg>
+    <ul>
+      <li class="a"><b class="g">США</b> — главный стратегический конкурент: пошлины, экспортный контроль на чипы, борьба за технологии.</li>
+      <li class="a"><b class="g">ЕС</b> — крупный партнёр и конкурент одновременно.</li>
+      <li class="a"><b class="g">Россия, ШОС, БРИКС</b> — расширение влияния в «глобальном Юге».</li>
+      <li class="a"><b class="g">АСЕАН, Африка</b> — торговля, RCEP, инфраструктура по инициативе «Пояса и пути».</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <h2><span class="seal">经</span>Экономика: рост, который меняет мир</h2>
+  <p class="a">Темпы роста ВВП Китая (%, по годам): от «двузначных» лет к более спокойному и качественному росту.</p>
+  <svg viewBox="0 0 410 190" class="a" style="max-height:42vh">
+    <g stroke="rgba(242,193,78,.25)"><line x1="20" y1="170" x2="400" y2="170"/><line x1="20" y1="118" x2="400" y2="118" stroke-dasharray="3 5"/><line x1="20" y1="66" x2="400" y2="66" stroke-dasharray="3 5"/></g>
+    <polyline class="ln" pathLength="100" points="30,32 80,80 130,92 180,141 230,61 280,131 330,102 380,105"/>
+    <g>
+      <circle class="dt" style="--k:0" cx="30" cy="32" r="5"/><circle class="dt" style="--k:1" cx="80" cy="80" r="5"/><circle class="dt" style="--k:2" cx="130" cy="92" r="5"/><circle class="dt" style="--k:3" cx="180" cy="141" r="5"/><circle class="dt" style="--k:4" cx="230" cy="61" r="5"/><circle class="dt" style="--k:5" cx="280" cy="131" r="5"/><circle class="dt" style="--k:6" cx="330" cy="102" r="5"/><circle class="dt" style="--k:7" cx="380" cy="105" r="5"/>
+    </g>
+    <g><text class="tx" style="--k:0" x="30" y="20">10,6</text><text class="tx" style="--k:1" x="80" y="68">6,9</text><text class="tx" style="--k:2" x="130" y="80">6,0</text><text class="tx" style="--k:3" x="180" y="129">2,2</text><text class="tx" style="--k:4" x="230" y="49">8,4</text><text class="tx" style="--k:5" x="280" y="119">3,0</text><text class="tx" style="--k:6" x="330" y="90">5,2</text><text class="tx" style="--k:7" x="380" y="93">5,0</text>
+    <text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="30" y="186">2010</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="80" y="186">2015</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="130" y="186">2019</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="180" y="186">2020</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="230" y="186">2021</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="280" y="186">2022</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="330" y="186">2023</text><text class="tx" style="opacity:1;animation:none;fill:#d9b98a" x="380" y="186">2024</text></g>
+  </svg>
+  <p class="note a">Официальные оценки, округлено. Провал 2020 года связан с пандемией.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <h2><span class="seal">财</span>Ключевые экономические показатели</h2>
+  <div class="two">
+    <div>
+      <p class="a">Китай — «мировая фабрика» и крупнейший экспортёр товаров. Государство переориентирует модель с экспорта и инвестиций на <b class="g">внутреннее потребление</b> и высокотехнологичное производство.</p>
+      <p class="a">Вызовы: <b class="g">кризис рынка недвижимости</b>, долги местных властей, слабый потребительский спрос, молодёжная безработица, дефляционное давление и торговые барьеры.</p>
+    </div>
+    <div class="a">
+      <div class="hb"><span>Мировое производство</span><div class="meter" style="--w:60%"><i></i></div><b>~30%</b></div>
+      <div class="hb"><span>Мировой экспорт</span><div class="meter" style="--w:28%;--k:1"><i></i></div><b>~14%</b></div>
+      <div class="hb"><span>Мировой ВВП</span><div class="meter" style="--w:36%;--k:2"><i></i></div><b>~17%</b></div>
+      <div class="hb"><span>Безработица</span><div class="meter" style="--w:10%;--k:3"><i></i></div><b>~5%</b></div>
+      <p class="note">Доли в мировом объёме, ориентировочно (шкала 0–50%).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <h2><span class="seal">社</span>Социальные факторы: демографический поворот</h2>
+  <div class="two">
+    <svg viewBox="0 0 200 200" class="a" style="max-width:300px;margin:auto">
+      <g transform="rotate(-90 100 100)"><circle class="seg" cx="100" cy="100" r="64" pathLength="100" stroke="#ffe39a" style="--d:17 83;--k:0"/>
+      <circle class="seg" cx="100" cy="100" r="64" pathLength="100" stroke="#c8102e" style="--d:61 39;--k:1" stroke-dashoffset="-17"/>
+      <circle class="seg" cx="100" cy="100" r="64" pathLength="100" stroke="#f2c14e" style="--d:22 78;--k:2" stroke-dashoffset="-78"/></g>
+      <text x="100" y="98" text-anchor="middle" font-size="26" fill="#f2c14e" font-weight="700">60+</text><text x="100" y="118" text-anchor="middle" font-size="12" fill="#d9b98a">≈22%</text>
+    </svg>
+    <div>
+      <ul>
+        <li class="a"><b style="color:#ffe39a">0–14 лет</b> — около 17%</li>
+        <li class="a"><b style="color:#ff6b5e">15–59 лет</b> — около 61%</li>
+        <li class="a"><b class="g">60+</b> — около 22%, доля быстро растёт</li>
+      </ul>
+      <p class="a">Население сокращается с 2022 года, рождаемость около 1 ребёнка на женщину. Политика «одного ребёнка» отменена в 2016 году, разрешены три ребёнка, но демографическая проблема остаётся.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <h2><span class="seal">民</span>Общество, культура и потребитель</h2>
+  <div class="grid">
+    <div class="card a"><h3>Урбанизация</h3><p>Около двух третей жителей живут в городах; мегаполисы Шанхай, Пекин, Шэньчжэнь задают тренды.</p></div>
+    <div class="card a"><h3>Средний класс</h3><p>Сотни миллионов потребителей с растущими доходами, спросом на бренды, путешествия и качество.</p></div>
+    <div class="card a"><h3>Образование</h3><p>Культ учёбы: экзамен «гаокао» сдают более 13 миллионов выпускников в год.</p></div>
+    <div class="card a"><h3>Цифровое общество</h3><p>WeChat и Alipay заменили наличные, супер-приложения объединяют платежи, сервисы и торговлю.</p></div>
+    <div class="card a"><h3>Молодёжь</h3><p>Высокая конкуренция, графики «996» и тренд «лежать ровно» отражают усталость от гонки.</p></div>
+    <div class="card a"><h3>Традиции</h3><p>Семья, коллективизм, уважение к старшим и праздники (Новый год по лунному календарю) формируют потребление.</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <h2><span class="seal">技</span>Технологии: от копирования к лидерству</h2>
+  <div class="two">
+    <div class="a">
+      <div class="hb"><span>Высокоскор. дороги</span><div class="meter" style="--w:90%"><i></i></div><b>~<span class="cnt" data-to="48">0</span> тыс. км</b></div>
+      <div class="hb"><span>5G-станции</span><div class="meter" style="--w:80%;--k:1"><i></i></div><b>~<span class="cnt" data-to="4">0</span> млн</b></div>
+      <div class="hb"><span>Рынок электромобилей</span><div class="meter" style="--w:60%;--k:2"><i></i></div><b>~60%</b></div>
+      <div class="hb"><span>НИОКР от ВВП</span><div class="meter" style="--w:53%;--k:3"><i></i></div><b>~2,6%</b></div>
+      <p class="note">Ориентировочные значения; шкалы условные.</p>
+    </div>
+    <div class="grid">
+      <div class="card a"><h3>Электромобили</h3><p>BYD и другие бренды лидируют на мировом рынке EV и аккумуляторов.</p></div>
+      <div class="card a"><h3>ИИ и 5G</h3><p>Huawei, Alibaba, Tencent и новые модели ИИ ускоряют цифровизацию.</p></div>
+      <div class="card a"><h3>Космос</h3><p>Собственная станция «Тяньгун», лунные миссии.</p></div>
+      <div class="card a"><h3>Чипы</h3><p>Санкции США стимулируют курс на технологическую самодостаточность.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <h2><span class="seal">结</span>Выводы: итоговая картина PEST</h2>
+  <div class="two">
+    <div class="a">
+      <div class="hb"><span>P Политика</span><div class="meter" style="--w:88%"><i></i></div><b>88</b></div>
+      <div class="hb"><span>E Экономика</span><div class="meter" style="--w:90%;--k:1"><i></i></div><b>90</b></div>
+      <div class="hb"><span>S Общество</span><div class="meter" style="--w:72%;--k:2"><i></i></div><b>72</b></div>
+      <div class="hb"><span>T Технологии</span><div class="meter" style="--w:92%;--k:3"><i></i></div><b>92</b></div>
+      <p class="note">Условная оценка значимости фактора, 0–100, для иллюстрации.</p>
+    </div>
+    <ul>
+      <li class="a"><b class="g">Сильные стороны:</b> масштаб рынка, долгосрочное планирование, производство, инфраструктура.</li>
+      <li class="a"><b class="g">Главные вызовы:</b> старение, недвижимость, долги, конкуренция с США.</li>
+      <li class="a"><b class="g">Возможности:</b> внутренний спрос, ИИ, «зелёные» технологии, экспорт на рынки Глобального Юга.</li>
+      <li class="a"><b class="g">Риски:</b> санкции, геополитика, торговые барьеры.</li>
+    </ul>
+  </div>
+  <p class="a" style="margin-top:8px;font-size:clamp(22px,3.4vw,40px);color:var(--gold)">谢谢! Спасибо за внимание!</p>
+</section>
+
+<div class="hint">✨ коснитесь экрана — салют</div>
+<nav><button class="ar" id="pv" aria-label="Назад">‹</button><div id="dots"></div><span id="cnt"></span><button class="ar" id="nx" aria-label="Вперёд">›</button></nav>
+
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),i=-1,opened=false;
+var hover=window.matchMedia&&matchMedia('(hover:hover)').matches;
+
+/* буквы заголовка */
+[].forEach.call(document.querySelectorAll('.split'),function(h){var t=h.textContent;h.textContent='';[].forEach.call(t,function(c,j){var sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--j',j);sp.textContent=c;h.appendChild(sp);});});
+
+/* водяные знаки-иероглифы */
+s.forEach(function(el){var se=el.querySelector('h2 .seal');var w=document.createElement('div');w.className='wm';w.textContent=se?se.textContent:'中';el.appendChild(w);});
+
+/* точки навигации */
+var dots=document.getElementById('dots');
+s.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label','Слайд '+(k+1));b.onclick=function(e){e.stopPropagation();go(k)};dots.appendChild(b);});
+
+function count(el){[].forEach.call(el.querySelectorAll('.cnt'),function(c){var to=+c.dataset.to,dd=+(c.dataset.d||0),t0=null;(function f(t){if(t0===null)t0=t;var p=Math.min(1,Math.max(0,(t-t0-600)/1800));c.textContent=(to*(1-Math.pow(1-p,4))).toLocaleString('ru-RU',{minimumFractionDigits:dd,maximumFractionDigits:dd});if(p<1)requestAnimationFrame(f);})(performance.now());});}
+
+var wave=document.getElementById('wave');
+function go(n){var t=Math.max(0,Math.min(s.length-1,n));if(t===i)return;show(t,t>i?1:-1);}
+function show(n,dir){
+  i=n;var cur=s[i];
+  cur.style.setProperty('--cx',dir>0?'100%':dir<0?'0%':'50%');
+  cur.style.setProperty('--cy','50%');
+  s.forEach(function(el,k){el.classList.toggle('active',k===i);el.classList.toggle('prev',k<i);});
+  cur.scrollTop=0;
+  [].forEach.call(cur.querySelectorAll('.a'),function(a,m){a.style.setProperty('--i',m)});
+  count(cur);
+  document.getElementById('bar').style.width=((i+1)/s.length*100)+'%';
+  document.getElementById('cnt').textContent=(i+1)+' / '+s.length;
+  [].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===i)});
+  wave.classList.remove('go');void wave.offsetWidth;wave.classList.add('go');
+  if(dir){boom(W*(dir>0?.78:.22),H*.3);setTimeout(function(){boom(W*(.3+Math.random()*.4),H*(.2+Math.random()*.2))},250);}
+  try{history.replaceState(null,'','#s'+(i+1));}catch(e){}
+}
+document.getElementById('nx').onclick=function(e){e.stopPropagation();go(i+1)};
+document.getElementById('pv').onclick=function(e){e.stopPropagation();go(i-1)};
+document.addEventListener('keydown',function(e){if(!opened){open();return;}if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1);}if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(s.length-1);});
+var x=null;
+document.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x===null||!opened)return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60)go(i+(d<0?1:-1));x=null},{passive:true});
+
+/* 3D-наклон карточек + свет за курсором */
+if(hover){[].forEach.call(document.querySelectorAll('.card'),function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;c.style.rotate=(-dy)+' '+dx+' 0 '+(Math.hypot(dx,dy)*18).toFixed(1)+'deg';c.style.setProperty('--mx',(dx+.5)*100+'%');c.style.setProperty('--my',(dy+.5)*100+'%');});
+  c.addEventListener('pointerleave',function(){c.style.rotate='none';});
+});}
+
+/* параллакс фона */
+var bg=document.querySelectorAll('.bagua'),aura=document.querySelector('.aura');
+var mx=0,my=0,mq=false;document.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(mq)return;mq=true;requestAnimationFrame(function(){mq=false;var dx=mx/innerWidth-.5,dy=my/innerHeight-.5;bg[0].style.translate=(dx*-30)+'px '+(dy*-30)+'px';bg[1].style.translate=(dx*40)+'px '+(dy*40)+'px';aura.style.transform='translate('+mx+'px,'+my+'px)';});});
+
+/* салют */
+var LITE=(navigator.hardwareConcurrency||4)<=4||/Mobi|Android/i.test(navigator.userAgent);if(LITE)document.body.classList.add('lite');
+var cv=document.getElementById('fw'),cx=cv.getContext('2d'),pc=document.getElementById('pt'),px=pc.getContext('2d'),W,H,R=[],P=[],F=[],cols=['#f2c14e','#ffe39a','#ff4d3d','#ff8a3d','#ffffff','#e8213a'];
+function rs(){var d=Math.min(window.devicePixelRatio||1,LITE?1:1.25);W=innerWidth;H=innerHeight;[cv,pc].forEach(function(c){c.width=W*d;c.height=H*d;});cx.setTransform(d,0,0,d,0,0);px.setTransform(d,0,0,d,0,0);}
+rs();addEventListener('resize',rs);
+function boom(x,y,big){var c=cols[Math.floor(Math.random()*cols.length)],c2=cols[Math.floor(Math.random()*cols.length)],n=Math.round((big?140:70)*(LITE?.5:.8));if(P.length>900)return;for(var k=0;k<n;k++){var a=k/n*6.283,v=(1.5+Math.random()*3.2)*(big?1.4:1);P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:k%3?c:c2,s:1.5+Math.random()*1.5});}}
+function rocket(){R.push({x:W*(.1+Math.random()*.8),y:H,ty:H*(.12+Math.random()*.35),vy:-7-Math.random()*3});}
+setInterval(function(){if(opened)rocket()},1700);
+document.addEventListener('pointerdown',function(e){if(!opened||e.target.closest('nav'))return;boom(e.clientX,e.clientY);});
+
+/* лепестки и золотые искры */
+for(var k=0;k<(LITE?14:24);k++)F.push(petal(true));
+function petal(init){return{x:Math.random()*innerWidth,y:init?Math.random()*innerHeight:-20,r:4+Math.random()*6,vy:.4+Math.random()*.9,vx:-.3+Math.random()*.6,a:Math.random()*6.28,va:-.03+Math.random()*.06,sw:Math.random()*6.28,c:['rgba(255,140,150,.55)','rgba(242,193,78,.6)','rgba(255,227,154,.5)','rgba(232,33,58,.5)'][Math.floor(Math.random()*4)]};}
+
+function fr(){
+  cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  for(var a=R.length-1;a>=0;a--){var r=R[a];r.y+=r.vy;r.vy*=.985;cx.fillStyle='#ffe39a';cx.globalAlpha=.9;cx.fillRect(r.x,r.y,2,8);if(r.y<=r.ty||r.vy>-1.2){boom(r.x,r.y);R.splice(a,1);}}
+  for(var b=P.length-1;b>=0;b--){var p=P[b];p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.vy=p.vy*.98+.045;p.l-=.011;if(p.l<=0){P.splice(b,1);continue;}cx.globalAlpha=p.l*.9;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.s*p.l+.4,0,6.283);cx.fill();}
+  cx.globalAlpha=1;
+  px.clearRect(0,0,W,H);
+  for(var q=0;q<F.length;q++){var f=F[q];f.sw+=.02;f.y+=f.vy;f.x+=f.vx+Math.sin(f.sw)*.6;f.a+=f.va;if(f.y>H+20||f.x<-30||f.x>W+30){F[q]=petal(false);continue;}px.save();px.translate(f.x,f.y);px.rotate(f.a);px.scale(1,Math.abs(Math.sin(f.sw*1.5))*.6+.4);px.fillStyle=f.c;px.beginPath();px.ellipse(0,0,f.r,f.r*.55,0,0,6.283);px.fill();px.restore();}
+  requestAnimationFrame(fr);}
+requestAnimationFrame(fr);
+
+/* открытие занавеса */
+function open(){if(opened)return;opened=true;document.body.classList.add('open');
+  setTimeout(function(){var h=parseInt((location.hash||'').replace('#s',''),10);show(h>0&&h<=s.length?h-1:0,0);boom(W*.25,H*.3,true);boom(W*.75,H*.3,true);setTimeout(function(){boom(W*.5,H*.22,true)},300);},700);
+  setTimeout(function(){document.body.classList.add('gone')},1900);}
+document.getElementById('intro').addEventListener('pointerdown',function(e){e.stopPropagation();open();});
+setTimeout(open,2600);
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

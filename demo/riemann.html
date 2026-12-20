@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бернхард Риман — презентация по математике</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --board:#1c2d30;
+  --chalk:#eef0e8;
+  --dim:#b0bbb5;
+  --yellow:#f3d77a;
+  --blue:#8fc7ea;
+  --rose:#ee9fae;
+  --mint:#9fdcc0;
+  --line:rgba(238,240,232,.16);
+  --serif:'Spectral',Georgia,'Times New Roman',serif;
+  --hand:'Caveat','Segoe Script','Comic Sans MS',cursive;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--board);color:var(--chalk);font-family:var(--serif)}
+body{
+  background-image:
+    linear-gradient(rgba(238,240,232,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(238,240,232,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+
+/* ---------- слайды ---------- */
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:clamp(24px,5vw,64px) clamp(22px,6vw,96px) 92px;
+  overflow-y:auto;overflow-x:hidden;
+  opacity:0;visibility:hidden;transform:translateX(48px);
+  transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s;
+}
+.slide.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.slide.past{transform:translateX(-48px)}
+.wrap{margin:auto;width:100%;max-width:1240px}
+
+h1{font-weight:300;font-size:clamp(2.8rem,7.4vw,6.4rem);line-height:1;margin:0 0 .25em;letter-spacing:-.01em}
+h2{font-weight:400;font-size:clamp(1.7rem,3.6vw,2.9rem);line-height:1.12;margin:0 0 .5em;letter-spacing:-.005em}
+p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.6;margin:0 0 1em;max-width:36rem}
+.dim{color:var(--dim)}
+.note{font-family:var(--hand);font-size:clamp(1.3rem,2.1vw,1.8rem);color:var(--yellow);line-height:1.15}
+.formula{font-style:italic;font-size:clamp(1.2rem,2.4vw,2rem);line-height:1.5;margin:.3em 0 .8em;font-weight:300}
+.formula sub,.formula sup{font-size:.55em;line-height:0}
+.formula .y{color:var(--yellow)} .formula .b{color:var(--blue)} .formula .r{color:var(--rose)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,64px);align-items:center}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;max-height:64vh}
+svg text{font-family:var(--hand);fill:var(--chalk);font-size:15px}
+canvas{display:block;width:min(100%,430px);aspect-ratio:1;border-radius:6px;border:1.5px solid var(--line)}
+
+/* уровень сложности */
+.lvl{position:absolute;top:clamp(14px,2.6vw,30px);right:clamp(18px,4vw,56px);display:flex;gap:6px;align-items:center;font-family:var(--hand);font-size:1.25rem;color:var(--dim)}
+.lvl i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--dim);display:block}
+.lvl i.on{background:var(--yellow);border-color:var(--yellow)}
+.lvl span{margin-left:6px}
+.dotsInline{color:var(--yellow);letter-spacing:.1em}
+
+/* появление при входе на слайд */
+.fade{opacity:0}
+.active .fade{animation:fade .8s ease forwards;animation-delay:calc(var(--i,0)*.12s + .1s)}
+@keyframes fade{to{opacity:1}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1}
+.active .draw{animation:draw 2.2s ease forwards;animation-delay:.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- 1. Титул ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero .sub{font-size:clamp(1.05rem,1.8vw,1.5rem);color:var(--dim);font-style:italic;max-width:30rem;line-height:1.5}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.active .bar{animation:grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* автор */
+.author{display:flex;flex-wrap:wrap;gap:10px;margin:1.2em 0}
+.author div{border:1.5px solid var(--line);border-radius:6px;padding:8px 16px;min-width:150px}
+.author span{display:block;font-family:var(--hand);font-size:1.15rem;color:var(--yellow);line-height:1}
+.author b{font-weight:400;font-size:1.1rem}
+@media(max-width:600px){.author div{flex:1 1 100%}}
+
+/* ---------- 2. Жизнь ---------- */
+.tl{list-style:none;margin:2.2em 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left}
+.active .tl::before{animation:line 1.8s ease forwards .2s}
+@keyframes line{to{transform:scaleX(1)}}
+.tl li{position:relative;padding-top:38px;opacity:0}
+.active .tl li{animation:fade .6s ease forwards;animation-delay:calc(var(--i)*.22s + .3s)}
+.tl li::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--board);border:2px solid var(--yellow)}
+.tl .yr{font-family:var(--hand);font-size:1.7rem;color:var(--yellow);line-height:1;margin-bottom:.2em}
+.tl p{font-size:.95rem;line-height:1.45;margin:0}
+@media(max-width:1000px){
+  .tl{grid-template-columns:1fr;gap:20px;padding-left:34px}
+  .tl::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+  .active .tl::before{animation-name:lineY}
+  .tl li{padding-top:0}
+  .tl li::before{left:-34px;top:6px}
+}
+@keyframes lineY{to{transform:scaleY(1)}}
+
+/* ---------- элементы управления ---------- */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:.7em 0}
+.btn{background:transparent;border:1.5px solid var(--chalk);border-radius:6px;padding:.4em .95em;cursor:pointer;font-size:1rem;transition:background .2s,color .2s}
+.btn:hover{background:var(--chalk);color:var(--board)}
+.btn.on{background:var(--yellow);border-color:var(--yellow);color:var(--board)}
+input[type=range]{accent-color:var(--yellow);width:min(280px,100%)}
+.read{display:grid;grid-template-columns:repeat(3,auto);gap:6px 28px;justify-content:start;font-size:1.05rem;margin-top:.6em}
+.read b{font-weight:600;color:var(--yellow);font-variant-numeric:tabular-nums}
+.read span{color:var(--dim)}
+.readout{font-style:italic;font-size:1.2rem;color:var(--yellow);min-height:1.6em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:.6em;font-size:1rem}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle}
+
+/* ---------- Геометрия ---------- */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin:1em 0 1.2em}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+.three figure{margin:0;border-top:2px solid var(--line);padding-top:12px}
+.three svg{max-height:200px}
+.three figcaption{font-size:1rem;line-height:1.45}
+.three figcaption .note{display:block;margin-bottom:.1em}
+
+/* ---------- Дзета ---------- */
+.stack{display:flex;height:54px;width:100%;border:1.5px solid var(--chalk);border-radius:4px;overflow:hidden;margin:1.2em 0 .4em;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(238,240,232,.08) 6px 12px)}
+.seg{height:100%;transform:scaleX(0);transform-origin:left;border-right:1px solid var(--board)}
+.active .seg{animation:segin .5s ease forwards;animation-delay:calc(var(--i)*.28s + .3s)}
+@keyframes segin{to{transform:scaleX(1)}}
+.stack-cap{display:flex;justify-content:space-between;font-size:.95rem;color:var(--dim)}
+
+/* ---------- Гипотеза ---------- */
+.zero{transform-box:fill-box;transform-origin:center;transform:scale(0);cursor:pointer}
+.active .zero{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.zero:hover{fill:var(--chalk)}
+.crit{stroke-dasharray:8 6;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-14}}
+
+/* ---------- Решето ---------- */
+.sieve{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:470px;margin:0 auto}
+.cell{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:4px;font-size:clamp(.7rem,1.3vw,1rem);font-variant-numeric:tabular-nums;transition:background .4s,color .4s,opacity .4s,border-color .4s}
+.cell.one{opacity:.3}
+.cell.comp{opacity:.25;background:rgba(238,159,174,.22);transition-delay:var(--td,0s)}
+.cell.kept{border-color:var(--yellow)}
+.cell.cur{background:var(--yellow);color:var(--board);border-color:var(--yellow)}
+.cell.prime{background:var(--mint);color:var(--board);border-color:var(--mint)}
+
+/* ---------- Простые числа ---------- */
+.ptab{display:grid;grid-template-columns:auto auto auto minmax(110px,1fr);gap:6px clamp(10px,2vw,26px);align-items:center;font-size:clamp(.88rem,1.3vw,1.05rem);font-variant-numeric:tabular-nums}
+.ptab .h{color:var(--dim);font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:6px}
+.ptab .num{text-align:right}
+.pbar{height:14px;position:relative;background:rgba(238,240,232,.07);border-radius:2px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--yellow);border-radius:2px;transform:scaleX(0);transform-origin:left;width:var(--w)}
+.active .pbar i{animation:segin .8s ease forwards;animation-delay:calc(var(--i)*.15s + .4s)}
+.pbar::after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--one);width:2px;background:var(--rose)}
+
+/* ---------- Наследие ---------- */
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,44px) clamp(24px,5vw,72px);margin-top:1.4em}
+@media(max-width:760px){.grid4{grid-template-columns:1fr}}
+.grid4 div{border-top:2px solid var(--line);padding-top:10px}
+.grid4 .note{font-size:clamp(1.7rem,3vw,2.4rem)}
+.grid4 h3{margin:.1em 0 .25em;font-weight:600;font-size:clamp(1.1rem,1.7vw,1.4rem)}
+.grid4 p{font-size:clamp(.95rem,1.3vw,1.1rem);margin:0;color:var(--dim)}
+
+/* ---------- Финал ---------- */
+.end{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.end{grid-template-columns:1fr}}
+.orbit{position:relative;width:min(100%,380px);aspect-ratio:1;margin:0 auto}
+.orbit .z{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(5rem,14vw,10rem);font-style:italic;font-weight:300;color:var(--yellow)}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--line);animation:spin 40s linear infinite}
+.ring.r2{inset:12%;border-color:rgba(143,199,234,.4);animation-duration:26s;animation-direction:reverse}
+.ring i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--blue);top:-7px;left:calc(50% - 6px)}
+.ring.r2 i{background:var(--rose)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- навигация ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(transparent,rgba(28,45,48,.92) 40%);z-index:10}
+.nav .arrow{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--chalk);background:transparent;cursor:pointer;font-size:1.2rem;display:grid;place-items:center;flex:none;transition:background .2s,color .2s}
+.nav .arrow:hover:not(:disabled){background:var(--chalk);color:var(--board)}
+.nav .arrow:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:5px;flex:1;min-width:0}
+.dots button{flex:1;height:22px;background:none;border:0;padding:0;cursor:pointer;position:relative}
+.dots button::after{content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;background:var(--line);transition:background .3s}
+.dots button.done::after{background:var(--dim)}
+.dots button.cur::after{background:var(--yellow)}
+.count{font-family:var(--hand);font-size:1.4rem;color:var(--dim);flex:none;min-width:3.8em;text-align:right}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .fade,.tl li{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. ТИТУЛ -->
+<section class="slide active" id="s1" aria-label="Титул">
+ <div class="wrap hero">
+  <div>
+   <p class="note fade" style="--i:0">Презентация по математике</p>
+   <h1 class="fade" style="--i:1">Бернхард Риман</h1>
+   <p class="sub fade" style="--i:2">Георг Фридрих Бернхард Риман, 1826–1866. Он научил математику видеть кривизну пространства, бесконечность на плоскости и скрытый порядок в простых числах.</p>
+   <div class="author fade" style="--i:3">
+    <div><span>Дисциплина</span><b>Математика</b></div>
+    <div><span>Студент</span><b>Ваше имя</b></div>
+    <div><span>Группа</span><b>Ваша группа</b></div>
+   </div>
+   <p class="dim fade" style="--i:4">Листайте стрелками ← → или кнопками внизу.<br>Сложность примеров: <span class="dotsInline">●</span> простой, <span class="dotsInline">●●</span> средний, <span class="dotsInline">●●●</span> сложный.</p>
+  </div>
+  <svg id="hero" viewBox="0 0 800 420" role="img" aria-label="Кривая и прямоугольники — суммы Римана"></svg>
+ </div>
+</section>
+
+<!-- 2. ЖИЗНЬ -->
+<section class="slide" id="s2" aria-label="Жизнь">
+ <div class="wrap">
+  <h2 class="fade">Короткая жизнь, огромное наследие</h2>
+  <ol class="tl">
+   <li style="--i:0"><div class="yr">1826</div><p>Родился 17 сентября в деревне Брезеленц (королевство Ганновер) в семье пастора.</p></li>
+   <li style="--i:1"><div class="yr">1846</div><p>Поступает в Гёттингенский университет изучать богословие, но переходит на математику.</p></li>
+   <li style="--i:2"><div class="yr">1847–49</div><p>Учится в Берлине у Дирихле и Якоби, затем возвращается в Гёттинген.</p></li>
+   <li style="--i:3"><div class="yr">1851</div><p>Докторская диссертация по теории функций комплексного переменного: появляются римановы поверхности.</p></li>
+   <li style="--i:4"><div class="yr">1854</div><p>Хабилитация: лекция «О гипотезах, лежащих в основании геометрии» и работа о тригонометрических рядах.</p></li>
+   <li style="--i:5"><div class="yr">1859</div><p>Становится профессором, преемником Дирихле. Публикует короткую статью о простых числах с дзета-функцией.</p></li>
+   <li style="--i:6"><div class="yr">1866</div><p>Умирает от туберкулёза 20 июля в Селаске (Италия). Ему 39 лет.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- 3. ИНТЕГРАЛ -->
+<section class="slide" id="s3" data-level="1" aria-label="Интеграл Римана">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Интеграл Римана</h2>
+   <p class="fade" style="--i:1">Площадь под кривой — это сумма площадей тонких прямоугольников. Чем их больше, тем точнее ответ.</p>
+   <div class="formula fade" style="--i:2">∫<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>n→∞</sub> Σ f(ξ<sub>i</sub>) Δx<sub>i</sub></div>
+   <div class="ctrl fade" style="--i:3">
+    <label for="nRange">Прямоугольников: <b id="nOut" style="color:var(--yellow)">6</b></label>
+    <input id="nRange" type="range" min="1" max="60" value="6">
+   </div>
+   <div class="ctrl fade" style="--i:3" id="fns">
+    <button class="btn on" data-f="wave">Волна</button>
+    <button class="btn" data-f="par">Парабола 0,1·x²</button>
+    <button class="btn" data-f="sqrt">Корень 1,4·√x</button>
+   </div>
+   <div class="ctrl fade" style="--i:3" id="modes">
+    <button class="btn on" data-m="l">Слева</button>
+    <button class="btn" data-m="m">По центру</button>
+    <button class="btn" data-m="r">Справа</button>
+    <button class="btn" id="playInt">Запустить</button>
+   </div>
+   <div class="read fade" style="--i:4">
+    <span>Сумма Римана</span><span>Точный интеграл</span><span>Ошибка</span>
+    <b id="sumOut">—</b><b id="exOut">—</b><b id="errOut">—</b>
+   </div>
+  </div>
+  <svg id="integ" viewBox="0 0 520 320" role="img" aria-label="Суммы Римана под графиком функции"></svg>
+ </div>
+</section>
+
+<!-- 4. ПЕРЕСТАНОВКА РЯДОВ -->
+<section class="slide" id="s4" data-level="2" aria-label="Перестановка рядов">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Теорема Римана о рядах</h2>
+   <p class="fade" style="--i:1">Если ряд сходится условно, то от порядка слагаемых зависит сумма. Переставляя члены, можно получить любое число — и даже расходимость.</p>
+   <div class="formula fade" style="--i:2">1 − ½ + ⅓ − ¼ + … = <span class="b">ln 2</span></div>
+   <p class="fade" style="--i:3">Те же числа по схеме «два плюса, один минус»:</p>
+   <div class="formula fade" style="--i:3">1 + ⅓ − ½ + ⅕ + ⅐ − ¼ + … = <span class="y">³⁄₂ ln 2</span></div>
+   <div class="ctrl fade" style="--i:4"><button class="btn" id="replayRe">Показать снова</button></div>
+  </div>
+  <div class="fade" style="--i:2">
+   <svg id="rearr" viewBox="0 0 520 320" role="img" aria-label="Частичные суммы ряда в двух порядках"></svg>
+   <div class="legend">
+    <span><i class="sw" style="background:var(--blue)"></i>обычный порядок: <b id="o1" style="color:var(--blue)"></b></span>
+    <span><i class="sw" style="background:var(--yellow)"></i>после перестановки: <b id="o2" style="color:var(--yellow)"></b></span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 5. ФУРЬЕ -->
+<section class="slide" id="s5" data-level="2" aria-label="Ряды Фурье">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Тригонометрические ряды: складываем волны</h2>
+   <p class="fade" style="--i:1">Хабилитационная работа Римана 1854 года — о том, когда функцию можно разложить в ряд синусов и косинусов. Чем больше гармоник, тем ближе плавная волна к ступеньке.</p>
+   <div class="formula fade" style="--i:2;font-size:1.3rem">f(x) = <span class="y">4/π</span> · ( sin x + sin 3x / 3 + sin 5x / 5 + … )</div>
+   <div class="ctrl fade" style="--i:3">
+    <label for="fRange">Гармоник: <b id="fN" style="color:var(--yellow)">3</b></label>
+    <input id="fRange" type="range" min="1" max="40" value="3">
+    <button class="btn" id="fPlay">Запустить</button>
+   </div>
+   <p class="dim fade" style="--i:4">Максимум суммы: <b id="fMax" style="color:var(--yellow)"></b>. У скачка остаётся выброс около 9% от его высоты — это явление Гиббса.</p>
+  </div>
+  <svg id="four" viewBox="0 0 520 320" role="img" aria-label="Частичная сумма ряда Фурье для ступеньки"></svg>
+ </div>
+</section>
+
+<!-- 6. КОМПЛЕКСНЫЙ АНАЛИЗ -->
+<section class="slide" id="s6" data-level="3" aria-label="Комплексный анализ">
+ <div class="wrap">
+  <h2 class="fade" style="--i:0">Комплексные числа: углы сохраняются</h2>
+  <div class="cols" style="align-items:start">
+   <div>
+    <p class="fade" style="--i:1">Функция f = u + iv дифференцируема в комплексном смысле, если выполнены уравнения Коши–Римана. Тогда отображение сохраняет углы — оно конформное.</p>
+    <div class="formula fade" style="--i:2"><span class="b">∂u/∂x = ∂v/∂y</span>,&nbsp; <span class="r">∂u/∂y = −∂v/∂x</span></div>
+    <p class="note fade" style="--i:3" id="pOut">w = z^1,0</p>
+    <svg id="conf" viewBox="0 0 300 320" role="img" aria-label="Сетка, деформируемая отображением w = z в степени p"></svg>
+    <p class="dim fade" style="--i:3">Прямые углы сетки остаются прямыми, пока степень p плавно растёт от 1 до 2.</p>
+   </div>
+   <div>
+    <p class="fade" style="--i:2">Риман добавил к плоскости одну точку ∞ и получил сферу. Каждая точка плоскости соответствует точке сферы, а северный полюс — бесконечности.</p>
+    <p class="note fade" style="--i:3" id="tOut">z = 0,0</p>
+    <svg id="sph" viewBox="0 0 320 300" role="img" aria-label="Стереографическая проекция сферы Римана"></svg>
+    <p class="dim fade" style="--i:3">Чем дальше точка z от нуля, тем ближе её образ на сфере к северному полюсу.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. РАСКРАСКА ФУНКЦИЙ -->
+<section class="slide" id="s7" data-level="2" aria-label="Раскраска комплексных функций">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Как «увидеть» комплексную функцию</h2>
+   <p class="fade" style="--i:1">Каждой точке z плоскости ставим в соответствие w = f(z). Цвет точки показывает угол числа w, а светлые и тёмные полосы — его модуль.</p>
+   <div class="ctrl fade" style="--i:2" id="dcBtns">
+    <button class="btn on" data-k="z">z</button>
+    <button class="btn" data-k="z2">z²</button>
+    <button class="btn" data-k="inv">1/z</button>
+    <button class="btn" data-k="mob">(z²−1)/(z²+1)</button>
+    <button class="btn" data-k="sin">sin z</button>
+    <button class="btn" data-k="cub">z³ − 1</button>
+   </div>
+   <p class="note fade" style="--i:3" id="dcName">f(z) = z</p>
+   <p class="dim fade" style="--i:3" id="dcText"></p>
+  </div>
+  <div class="fade" style="--i:2"><canvas id="dc" width="360" height="360" role="img" aria-label="Раскраска комплексной функции"></canvas></div>
+ </div>
+</section>
+
+<!-- 8. КОРЕНЬ -->
+<section class="slide" id="s8" data-level="2" aria-label="Риманова поверхность корня">
+ <div class="wrap">
+  <h2 class="fade" style="--i:0">Многозначность: почему нужна риманова поверхность</h2>
+  <p class="fade" style="--i:1">У √z два значения. Пусть z обходит нуль по окружности: после одного оборота √z приходит в противоположную точку и оказывается на другом «листе». Только после двух оборотов всё возвращается.</p>
+  <div class="fade" style="--i:2"><svg id="sqrt" viewBox="0 0 540 270" role="img" aria-label="Точка z обходит нуль, точка корня идёт по полуокружности"></svg></div>
+  <div class="ctrl fade" style="--i:3">
+    <button class="btn" id="sqPlay">Пауза</button>
+    <label for="sqRange">Угол обхода: <b id="sqDeg" style="color:var(--yellow)">0°</b></label>
+    <input id="sqRange" type="range" min="0" max="720" value="0">
+    <span class="readout" id="sqSheet"></span>
+  </div>
+ </div>
+</section>
+
+<!-- 9. ГЕОМЕТРИЯ -->
+<section class="slide" id="s9" data-level="2" aria-label="Геометрия Римана">
+ <div class="wrap">
+  <h2 class="fade" style="--i:0">Лекция 1854 года: пространство может быть кривым</h2>
+  <p class="fade" style="--i:1">Риман ввёл геометрию в пространстве любого числа измерений. Расстояния в ней задаёт метрика, а кривизна показывает, чем пространство отличается от плоского.</p>
+  <div class="formula fade" style="--i:2">ds² = Σ g<sub>ij</sub>(x) dx<sup>i</sup> dx<sup>j</sup></div>
+  <div class="three">
+   <figure class="fade" style="--i:3">
+    <svg viewBox="0 0 200 180" role="img" aria-label="Сфера с треугольником">
+     <circle cx="100" cy="90" r="62" fill="none" stroke="#b0bbb5" stroke-width="1.5"/>
+     <ellipse cx="100" cy="90" rx="62" ry="18" fill="none" stroke="#b0bbb5" stroke-width="1"/>
+     <ellipse cx="100" cy="90" rx="24" ry="62" fill="none" stroke="#b0bbb5" stroke-width="1"/>
+     <path d="M78,108 Q100,118 122,108 Q119,85 100,70 Q81,85 78,108Z" fill="rgba(243,215,122,.28)" stroke="#f3d77a" stroke-width="2.5"/>
+    </svg>
+    <figcaption><span class="note">Сфера: K &gt; 0</span>Сумма углов треугольника больше 180°.</figcaption>
+   </figure>
+   <figure class="fade" style="--i:4">
+    <svg viewBox="0 0 200 180" id="planeSvg" role="img" aria-label="Плоскость с треугольником">
+     <path d="M78,108 L122,108 L100,70Z" fill="rgba(243,215,122,.28)" stroke="#f3d77a" stroke-width="2.5"/>
+    </svg>
+    <figcaption><span class="note">Плоскость: K = 0</span>Сумма углов ровно 180°, как в школьной геометрии.</figcaption>
+   </figure>
+   <figure class="fade" style="--i:5">
+    <svg viewBox="0 0 200 180" id="saddleSvg" role="img" aria-label="Седло с треугольником">
+     <path d="M78,108 Q100,99 122,108 Q104,93 100,70 Q96,93 78,108Z" fill="rgba(243,215,122,.28)" stroke="#f3d77a" stroke-width="2.5"/>
+    </svg>
+    <figcaption><span class="note">Седло: K &lt; 0</span>Сумма углов меньше 180°.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<!-- 10. ТРЕУГОЛЬНИК НА СФЕРЕ -->
+<section class="slide" id="s10" data-level="2" aria-label="Треугольник на сфере">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Треугольник на сфере</h2>
+   <p class="fade" style="--i:1">Вершина на северном полюсе, две другие — на экваторе. Стороны — дуги больших кругов, две из них — меридианы. Двигайте угол φ и смотрите, как меняется сумма углов.</p>
+   <div class="ctrl fade" style="--i:2">
+    <button class="btn" id="trPlay">Пауза</button>
+    <label for="trRange">Угол φ при полюсе: <b id="trPhi" style="color:var(--yellow)">90°</b></label>
+    <input id="trRange" type="range" min="10" max="170" value="90">
+   </div>
+   <div class="formula fade" style="--i:3" id="trSum">φ + 90° + 90° = 270°</div>
+   <p class="dim fade" style="--i:4">Избыток над 180° равен площади треугольника, делённой на R². При φ = 90° это ровно восьмая часть сферы с тремя прямыми углами.</p>
+  </div>
+  <svg id="tri" viewBox="0 0 340 320" role="img" aria-label="Сферический треугольник"></svg>
+ </div>
+</section>
+
+<!-- 11. ДЗЕТА -->
+<section class="slide" id="s11" data-level="2" aria-label="Дзета-функция">
+ <div class="wrap">
+  <h2 class="fade" style="--i:0">Дзета-функция: мост между числами и простыми</h2>
+  <div class="formula fade" style="--i:1">ζ(s) = Σ <sup style="font-size:.6em">1</sup>⁄<sub>n<sup>s</sup></sub> = <span class="y">Π</span> <sup style="font-size:.6em">1</sup>⁄<sub>1 − p<sup>−s</sup></sub></div>
+  <p class="fade" style="--i:2">Сумма идёт по всем натуральным n, а произведение Эйлера — только по простым p. Риман рассмотрел s как комплексное число и продолжил ζ(s) на всю плоскость, кроме точки s = 1.</p>
+  <p class="note fade" style="--i:3">Пример: s = 2 — слагаемые 1, ¼, ⅑, 1⁄16… складываются в π²/6</p>
+  <div class="stack" id="stack" aria-hidden="true"></div>
+  <div class="stack-cap fade" style="--i:4"><span>0</span><span id="stackInfo"></span><span>π²/6 ≈ 1,6449</span></div>
+  <p class="dim fade" style="--i:5">Забавный факт: у продолжения ζ(−1) = −1/12. Это значение функции, а не сумма расходящегося ряда 1 + 2 + 3 + …</p>
+ </div>
+</section>
+
+<!-- 12. ГИПОТЕЗА -->
+<section class="slide" id="s12" data-level="3" aria-label="Гипотеза Римана">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Гипотеза Римана</h2>
+   <p class="fade" style="--i:1">Все нетривиальные нули ζ(s) лежат на одной вертикальной прямой — Re s = ½.</p>
+   <div class="formula fade" style="--i:2">ζ(s) = 0 &nbsp;⇒&nbsp; s = <span class="y">½</span> + i·t</div>
+   <p class="fade" style="--i:3">Риман сформулировал её в 1859 году и проверил на нескольких первых нулях. Сегодня она проверена для первых 10¹³ нулей, но не доказана. Институт Клэя назначил за доказательство миллион долларов.</p>
+   <p class="readout fade" style="--i:4" id="zRead">Наведите на жёлтую точку</p>
+  </div>
+  <svg id="zeta" viewBox="0 0 360 460" role="img" aria-label="Критическая полоса и нули дзета-функции"></svg>
+ </div>
+</section>
+
+<!-- 13. РЕШЕТО -->
+<section class="slide" id="s13" data-level="1" aria-label="Решето Эратосфена">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Решето Эратосфена</h2>
+   <p class="fade" style="--i:1">Старейший способ найти простые числа: берём наименьшее оставшееся число и вычёркиваем все его кратные. Достаточно дойти до √100 = 10.</p>
+   <div class="ctrl fade" style="--i:2">
+    <button class="btn" id="svStep">Шаг</button>
+    <button class="btn" id="svAuto">Авто</button>
+    <button class="btn" id="svReset">Сначала</button>
+   </div>
+   <p class="note fade" style="--i:3" id="svMsg">Нажмите «Шаг»</p>
+  </div>
+  <div class="sieve fade" style="--i:2" id="sieve" aria-label="Числа от 1 до 100"></div>
+ </div>
+</section>
+
+<!-- 14. ПРОСТЫЕ ЧИСЛА -->
+<section class="slide" id="s14" data-level="2" aria-label="Простые числа">
+ <div class="wrap">
+  <h2 class="fade" style="--i:0">Сколько простых чисел до x?</h2>
+  <div class="cols" style="align-items:start">
+   <div>
+    <p class="fade" style="--i:1">Обозначим через π(x) число простых до x. Гаусс заметил, что оно близко к x / ln x. Это доказали в 1896 году Адамар и Валле-Пуссен, опираясь на идеи Римана.</p>
+    <p class="fade" style="--i:2">Риман пошёл дальше и дал формулу, в которой каждый нуль дзета-функции добавляет свою «волну» в точный подсчёт простых:</p>
+    <div class="formula fade" style="--i:3">J(x) = Li(x) − <span class="y">Σ<sub>ρ</sub></span> Li(x<sup>ρ</sup>) − ln 2 + …</div>
+    <p class="dim fade" style="--i:3">ρ — нули ζ(s). Поэтому положение нулей так важно для простых.</p>
+   </div>
+   <div class="fade" style="--i:2">
+    <div class="ptab" id="ptab"></div>
+    <p class="dim" style="margin-top:.8em;font-size:.95rem">Красная черта — единица: отношение стремится к ней.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 15. НУЛИ КАК ВОЛНЫ -->
+<section class="slide" id="s15" data-level="3" aria-label="Нули как волны">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Нули — это ноты, из которых звучат простые числа</h2>
+   <p class="fade" style="--i:1">Функция ψ(x) — это сумма ln p по всем степеням простых pᵏ ≤ x. Она растёт ступеньками. Формула Римана–Мангольдта собирает эти ступеньки из волн, по одной на каждый нуль:</p>
+   <div class="formula fade" style="--i:2;font-size:1.2rem">ψ(x) = x − <span class="y">Σ<sub>ρ</sub> x<sup>ρ</sup>/ρ</span> − ln 2π − ½ ln(1 − x⁻²)</div>
+   <div class="ctrl fade" style="--i:3">
+    <label for="zrRange">Нулей учтено: <b id="zrN" style="color:var(--yellow)">0</b></label>
+    <input id="zrRange" type="range" min="0" max="30" value="0">
+    <button class="btn" id="zrPlay">Запустить</button>
+   </div>
+   <div class="legend fade" style="--i:4">
+    <span><i class="sw" style="background:var(--blue)"></i>точное ψ(x)</span>
+    <span><i class="sw" style="background:var(--yellow)"></i>формула с N нулями</span>
+   </div>
+  </div>
+  <svg id="zrs" viewBox="0 0 560 340" role="img" aria-label="Ступенчатая функция ψ(x) и её приближение волнами"></svg>
+ </div>
+</section>
+
+<!-- 16. ВРАЩАЮЩИЕСЯ КРУГИ -->
+<section class="slide" id="s18" data-level="3" aria-label="Вращающиеся круги">
+ <div class="wrap cols">
+  <div>
+   <h2 class="fade" style="--i:0">Вращающиеся круги рисуют звезду</h2>
+   <p class="fade" style="--i:1">Любую замкнутую кривую на комплексной плоскости можно составить из вращающихся кругов — это ряд Фурье для комплексных чисел. Каждый круг вращается со своей частотой. Чем их больше, тем острее углы.</p>
+   <div class="formula fade" style="--i:2;font-size:1.2rem">z(t) = Σ <span class="y">c<sub>k</sub></span> · e<sup>2πikt</sup></div>
+   <div class="ctrl fade" style="--i:3">
+    <label for="epRange">Кругов: <b id="epN" style="color:var(--yellow)">1</b></label>
+    <input id="epRange" type="range" min="1" max="64" value="1">
+    <button class="btn" id="epPlay">Запустить</button>
+   </div>
+  </div>
+  <div class="fade" style="--i:2"><canvas id="epi" width="460" height="460" role="img" aria-label="Вращающиеся круги рисуют пятиконечную звезду"></canvas></div>
+ </div>
+</section>
+
+<!-- 17. НАСЛЕДИЕ -->
+<section class="slide" id="s16" aria-label="Наследие">
+ <div class="wrap">
+  <h2 class="fade" style="--i:0">Что осталось после Римана</h2>
+  <div class="grid4">
+   <div class="fade" style="--i:1"><span class="note">1915</span><h3>Общая теория относительности</h3><p>Эйнштейн описывает гравитацию как кривизну пространства-времени — на языке римановой геометрии.</p></div>
+   <div class="fade" style="--i:2"><span class="note">1851</span><h3>Теорема об отображении</h3><p>Любую односвязную область плоскости, кроме всей плоскости, можно конформно отобразить на круг.</p></div>
+   <div class="fade" style="--i:3"><span class="note">1857</span><h3>Римановы поверхности</h3><p>Многозначные функции становятся однозначными на специальных многолистных поверхностях.</p></div>
+   <div class="fade" style="--i:4"><span class="note">1859</span><h3>Нерешённая задача</h3><p>Гипотеза Римана входит в список задач тысячелетия и остаётся открытой.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 18. ФИНАЛ -->
+<section class="slide" id="s17" aria-label="Финал">
+ <div class="wrap end">
+  <div>
+   <h1 class="fade" style="--i:0">Спасибо за внимание</h1>
+   <p class="sub fade" style="--i:1;font-size:1.3rem">Риман прожил 39 лет и опубликовал совсем немного, но почти каждая его работа открыла новый раздел математики.</p>
+   <p class="note fade" style="--i:2">Вопросы?</p>
+  </div>
+  <div class="orbit fade" style="--i:1" aria-hidden="true">
+   <div class="ring"><i></i></div>
+   <div class="ring r2"><i></i></div>
+   <div class="z">ζ</div>
+  </div>
+ </div>
+</section>
+
+<nav class="nav" aria-label="Навигация по слайдам">
+ <button class="arrow" id="prev" aria-label="Назад">←</button>
+ <div class="dots" id="dots"></div>
+ <button class="arrow" id="next" aria-label="Вперёд">→</button>
+ <div class="count" id="count">1 / 18</div>
+</nav>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=(x,d=4)=>x.toFixed(d).replace('.',',');
+const slides=[...document.querySelectorAll('.slide')];
+const on=id=>$('#'+id).classList.contains('active');
+const hooks={};
+const dotsBox=$('#dots');
+let cur=0;
+
+/* ---------- метки сложности ---------- */
+const LV=['простой','средний','сложный'];
+slides.forEach(s=>{
+  const l=+s.dataset.level;if(!l)return;
+  const d=document.createElement('div');d.className='lvl';d.title='Сложность: '+LV[l-1];
+  d.innerHTML=[1,2,3].map(i=>`<i class="${i<=l?'on':''}"></i>`).join('')+`<span>${LV[l-1]}</span>`;
+  s.appendChild(d);
+});
+
+/* ---------- навигация ---------- */
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.setAttribute('aria-label','Слайд '+(i+1));
+  b.onclick=()=>go(i);
+  dotsBox.appendChild(b);
+});
+const dots=[...dotsBox.children];
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('past',i<n)});
+  dots.forEach((d,i)=>{d.classList.toggle('cur',i===n);d.classList.toggle('done',i<n)});
+  $('#prev').disabled=n===0;$('#next').disabled=n===slides.length-1;
+  $('#count').textContent=(n+1)+' / '+slides.length;
+  cur=n;
+  history.replaceState(null,'','#'+(n+1));
+  slides[n].scrollTop=0;
+  const h=hooks[slides[n].id];if(h)h();
+}
+$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{
+  const tag=e.target.tagName;if(tag==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&tag!=='BUTTON')){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){go(cur-1)}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{
+  if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));
+},{passive:true});
+
+/* ---------- 1. Титул ---------- */
+(function(){
+  const svg=$('#hero'),W=800,base=380,N=26,w=(W-40)/N;
+  const f=t=>150+70*Math.sin(5*t+.5)+40*Math.sin(11*t);
+  let h='';
+  for(let i=0;i<N;i++){
+    const t=(i+.5)/N,ht=f(t);
+    h+=`<rect class="bar" style="--d:${(.5+i*.06).toFixed(2)}s" x="${20+i*w+1}" y="${base-ht}" width="${w-2}" height="${ht}" fill="rgba(143,199,234,.2)" stroke="#8fc7ea" stroke-width="1.2"/>`;
+  }
+  let d='';
+  for(let k=0;k<=200;k++){const t=k/200;d+=(k?'L':'M')+(20+t*(W-40)).toFixed(1)+' '+(base-f(t)).toFixed(1)}
+  h+=`<path d="${d}" pathLength="1" class="draw" fill="none" stroke="#f3d77a" stroke-width="3" stroke-linecap="round"/>`;
+  h+=`<line x1="20" y1="${base}" x2="${W-20}" y2="${base}" stroke="#eef0e8" stroke-width="1.5"/>`;
+  svg.innerHTML=h;
+})();
+
+/* ---------- 3. Интеграл Римана ---------- */
+(function(){
+  const svg=$('#integ'),A=0,B=6,L=34,Wd=470,bot=282,Y=70;
+  const FN={
+    wave:{f:x=>2+Math.sin(1.3*x)+.5*Math.cos(.5*x),F:(a,b)=>2*(b-a)+(Math.cos(1.3*a)-Math.cos(1.3*b))/1.3+(Math.sin(.5*b)-Math.sin(.5*a))},
+    par:{f:x=>.1*x*x,F:(a,b)=>.1*(b**3-a**3)/3},
+    sqrt:{f:x=>1.4*Math.sqrt(x),F:(a,b)=>1.4*2/3*(b**1.5-a**1.5)}
+  };
+  let key='wave',n=6,mode='l',timer=null;
+  const sx=x=>L+(x-A)/(B-A)*Wd, sy=y=>bot-y*Y;
+  svg.innerHTML=`<g id="rects"></g>
+   <line x1="${L}" y1="${bot}" x2="${L+Wd+8}" y2="${bot}" stroke="#eef0e8" stroke-width="1.5"/>
+   <line x1="${L}" y1="${bot}" x2="${L}" y2="16" stroke="#eef0e8" stroke-width="1.5"/>
+   <path id="crv" fill="none" stroke="#f3d77a" stroke-width="3" stroke-linecap="round"/>
+   <text x="${L+Wd-30}" y="30">f(x)</text><text x="${L-4}" y="${bot+20}">a</text><text x="${L+Wd-4}" y="${bot+20}">b</text>`;
+  const g=$('#rects'),crv=$('#crv');
+  function render(){
+    const {f,F}=FN[key],exact=F(A,B);
+    let c='';
+    for(let k=0;k<=240;k++){const x=A+(B-A)*k/240;c+=(k?'L':'M')+sx(x).toFixed(1)+' '+sy(f(x)).toFixed(1)}
+    crv.setAttribute('d',c);
+    const dx=(B-A)/n;let s=0,h='';
+    for(let i=0;i<n;i++){
+      const x0=A+i*dx,xs=mode==='l'?x0:mode==='r'?x0+dx:x0+dx/2,v=f(xs);
+      s+=v*dx;
+      h+=`<rect x="${sx(x0).toFixed(1)}" y="${sy(v).toFixed(1)}" width="${(dx/(B-A)*Wd).toFixed(1)}" height="${(v*Y).toFixed(1)}" fill="rgba(143,199,234,.28)" stroke="#8fc7ea" stroke-width="1.2"/>`;
+    }
+    g.innerHTML=h;
+    $('#nOut').textContent=n;$('#nRange').value=n;
+    $('#sumOut').textContent=fmt(s);$('#exOut').textContent=fmt(exact);$('#errOut').textContent=fmt(Math.abs(s-exact));
+  }
+  $('#nRange').oninput=e=>{clearInterval(timer);n=+e.target.value;render()};
+  $('#modes').addEventListener('click',e=>{
+    const b=e.target.closest('[data-m]');if(!b)return;
+    mode=b.dataset.m;[...$('#modes').querySelectorAll('[data-m]')].forEach(x=>x.classList.toggle('on',x===b));render();
+  });
+  $('#fns').addEventListener('click',e=>{
+    const b=e.target.closest('[data-f]');if(!b)return;
+    key=b.dataset.f;[...$('#fns').querySelectorAll('[data-f]')].forEach(x=>x.classList.toggle('on',x===b));render();
+  });
+  $('#playInt').onclick=()=>{
+    clearInterval(timer);n=1;render();
+    timer=setInterval(()=>{n++;render();if(n>=60)clearInterval(timer)},reduce?20:120);
+  };
+  render();
+})();
+
+/* ---------- 4. Перестановка ряда ---------- */
+(function(){
+  const svg=$('#rearr'),M=600,L=40,Wd=460,bot=290,top=24,y0=.4,y1=1.5;
+  const sx=k=>L+k/M*Wd, sy=v=>bot-(v-y0)/(y1-y0)*(bot-top);
+  const a=[];let s=0;
+  for(let j=1;j<=M;j++){s+=(j%2?1:-1)/j;a.push(s)}
+  const b=[];s=0;
+  for(let m=1;m<=M/3;m++){s+=1/(4*m-3);b.push(s);s+=1/(4*m-1);b.push(s);s-=1/(2*m);b.push(s)}
+  const path=arr=>arr.map((v,k)=>(k?'L':'M')+sx(k+1).toFixed(1)+' '+sy(v).toFixed(1)).join('');
+  const ln2=Math.LN2;
+  function build(){
+    svg.innerHTML=`
+     <line x1="${L}" y1="${bot}" x2="${L+Wd}" y2="${bot}" stroke="#eef0e8" stroke-width="1.5"/>
+     <line x1="${L}" y1="${bot}" x2="${L}" y2="${top-6}" stroke="#eef0e8" stroke-width="1.5"/>
+     <line x1="${L}" x2="${L+Wd}" y1="${sy(ln2)}" y2="${sy(ln2)}" stroke="#8fc7ea" stroke-dasharray="5 5" opacity=".7"/>
+     <line x1="${L}" x2="${L+Wd}" y1="${sy(1.5*ln2)}" y2="${sy(1.5*ln2)}" stroke="#f3d77a" stroke-dasharray="5 5" opacity=".7"/>
+     <text x="${L+6}" y="${sy(ln2)+18}" style="fill:#8fc7ea">ln 2 ≈ 0,693</text>
+     <text x="${L+6}" y="${sy(1.5*ln2)-8}" style="fill:#f3d77a">1,5·ln 2 ≈ 1,040</text>
+     <text x="${L+Wd-130}" y="${bot+22}">число слагаемых</text>
+     <path class="draw" pathLength="1" d="${path(a)}" fill="none" stroke="#8fc7ea" stroke-width="2.2" stroke-linejoin="round"/>
+     <path class="draw" pathLength="1" d="${path(b)}" fill="none" stroke="#f3d77a" stroke-width="2.2" stroke-linejoin="round"/>`;
+    $('#o1').textContent=fmt(a[M-1]);$('#o2').textContent=fmt(b[M-1]);
+  }
+  build();
+  const play=()=>{
+    build();
+    if(reduce)return;
+    svg.querySelectorAll('.draw').forEach(p=>{p.style.animation='none';p.getBoundingClientRect();p.style.animation='draw 3s ease forwards .3s'});
+  };
+  hooks.s4=play;
+  $('#replayRe').onclick=play;
+})();
+
+/* ---------- 5. Ряд Фурье ---------- */
+(function(){
+  const svg=$('#four'),L=30,Wd=470,P=Math.PI;
+  const sx=x=>L+(x+P)/(2*P)*Wd, sy=y=>160-y*105;
+  let N=3,timer=null;
+  const part=(x,n)=>{let s=0;for(let k=1;k<=n;k++){const m=2*k-1;s+=Math.sin(m*x)/m}return 4/P*s};
+  const pathOf=fn=>{let d='';for(let i=0;i<=500;i++){const x=-P+2*P*i/500;d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(fn(x)).toFixed(1)}return d};
+  function render(){
+    const m=2*N-1;let mx=0;
+    for(let i=0;i<=400;i++)mx=Math.max(mx,part(P*i/400,N));
+    svg.innerHTML=`
+     <line x1="${L}" y1="${sy(0)}" x2="${L+Wd}" y2="${sy(0)}" stroke="#eef0e8" stroke-width="1.5"/>
+     <line x1="${sx(0)}" y1="14" x2="${sx(0)}" y2="306" stroke="#b0bbb5" stroke-width="1" opacity=".5"/>
+     <text x="${L}" y="${sy(1)-6}">+1</text><text x="${L}" y="${sy(-1)+18}">−1</text>
+     <text x="${sx(-P)}" y="${sy(0)+20}">−π</text><text x="${sx(P)-14}" y="${sy(0)+20}">π</text>
+     <path d="M${sx(-P)} ${sy(-1)}L${sx(0)} ${sy(-1)}L${sx(0)} ${sy(1)}L${sx(P)} ${sy(1)}" fill="none" stroke="#8fc7ea" stroke-width="2" stroke-dasharray="6 5"/>
+     <path d="${pathOf(x=>4/P*Math.sin(m*x)/m)}" fill="none" stroke="#ee9fae" stroke-width="1.4" opacity=".75"/>
+     <path d="${pathOf(x=>part(x,N))}" fill="none" stroke="#f3d77a" stroke-width="2.8" stroke-linejoin="round"/>
+     <text x="${L+Wd-170}" y="26" style="fill:#ee9fae">последняя гармоника sin ${m}x</text>`;
+    $('#fN').textContent=N;$('#fRange').value=N;$('#fMax').textContent=fmt(mx,3);
+  }
+  function play(){
+    clearInterval(timer);N=1;render();
+    if(reduce){N=15;render();return}
+    timer=setInterval(()=>{if(!on('s5')||N>=40){clearInterval(timer);return}N++;render()},450);
+  }
+  $('#fRange').oninput=e=>{clearInterval(timer);N=+e.target.value;render()};
+  $('#fPlay').onclick=play;
+  hooks.s5=play;
+  render();
+})();
+
+/* ---------- 6. Конформное отображение и сфера ---------- */
+(function(){
+  const gsvg=$('#conf'),ssvg=$('#sph'),s=36,ox=60,oy=160;
+  gsvg.innerHTML=`<g id="gv" fill="none" stroke="#8fc7ea" stroke-width="1.6"></g><g id="gh" fill="none" stroke="#ee9fae" stroke-width="1.6"></g><circle cx="${ox}" cy="${oy}" r="3" fill="#eef0e8"/>`;
+  const gv=$('#gv'),gh=$('#gh');
+  function drawGrid(p){
+    const map=(x,y)=>{const r=Math.hypot(x,y),th=Math.atan2(y,x),R=Math.pow(r,p),T=th*p;return [ox+s*R*Math.cos(T),oy-s*R*Math.sin(T)]};
+    let v='',h='';
+    for(let i=0;i<7;i++){
+      const x=.3*(i+1);let d='';
+      for(let k=0;k<=30;k++){const [X,Y]=map(x,-1+2*k/30);d+=(k?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}
+      v+=`<path d="${d}"/>`;
+    }
+    for(let j=0;j<9;j++){
+      const y=-1+.25*j;let d='';
+      for(let k=0;k<=30;k++){const [X,Y]=map(.3+1.8*k/30,y);d+=(k?'L':'M')+X.toFixed(1)+' '+Y.toFixed(1)}
+      h+=`<path d="${d}"/>`;
+    }
+    gv.innerHTML=v;gh.innerHTML=h;
+    $('#pOut').textContent='w = z^'+p.toFixed(2).replace('.',',');
+  }
+  const cx=160,cy=150,R=70;
+  ssvg.innerHTML=`
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(143,199,234,.08)" stroke="#8fc7ea" stroke-width="2"/>
+    <line x1="10" y1="${cy}" x2="310" y2="${cy}" stroke="#eef0e8" stroke-width="1.5"/>
+    <line id="ray" x1="${cx}" y1="${cy-R}" x2="${cx}" y2="${cy}" stroke="#f3d77a" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="${cx}" cy="${cy-R}" r="4.5" fill="#ee9fae"/>
+    <text x="${cx+10}" y="${cy-R-8}" style="fill:#ee9fae">N = ∞</text>
+    <circle id="pp" cx="${cx}" cy="${cy}" r="5" fill="#f3d77a"/>
+    <circle id="qq" cx="${cx}" cy="${cy+R}" r="6" fill="#9fdcc0"/>
+    <text id="pl" x="${cx}" y="${cy-12}" style="fill:#f3d77a">z</text>
+    <text id="ql" x="${cx+10}" y="${cy+R+4}" style="fill:#9fdcc0">образ на сфере</text>`;
+  const ray=$('#ray'),pp=$('#pp'),qq=$('#qq'),pl=$('#pl'),ql=$('#ql');
+  function drawSphere(t){
+    const px=cx+R*t,py=cy,qx=cx+R*2*t/(1+t*t),qy=cy-R*(t*t-1)/(1+t*t);
+    ray.setAttribute('x2',px);ray.setAttribute('y2',py);
+    pp.setAttribute('cx',px);qq.setAttribute('cx',qx);qq.setAttribute('cy',qy);
+    pl.setAttribute('x',px+6);ql.setAttribute('x',qx+(t>=0?-84:10));ql.setAttribute('y',qy+(Math.abs(t)>1.5?18:4));
+    $('#tOut').textContent='z = '+t.toFixed(1).replace('.',',');
+  }
+  drawGrid(2);drawSphere(1);
+  function loop(ts){
+    if(on('s6')){
+      const t=ts/1000;
+      if(reduce){drawGrid(1.6);drawSphere(1.2)}
+      else{drawGrid(1.5-.5*Math.cos(t*.9));drawSphere(2.6*Math.sin(t*.6))}
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ---------- 7. Раскраска комплексных функций ---------- */
+(function(){
+  const cv=$('#dc'),ctx=cv.getContext('2d'),S=cv.width;
+  const div=(a,b,c,d)=>{const q=c*c+d*d;return [(a*c+b*d)/q,(b*c-a*d)/q]};
+  const F={
+    z:{n:'f(z) = z',t:'Самый простой пример: цвет делает ровно один оборот вокруг нуля — значит, это простой нуль.',f:(x,y)=>[x,y]},
+    z2:{n:'f(z) = z²',t:'Цвета обходят нуль дважды: это нуль кратности 2. Угол аргумента удваивается, поэтому прямые углы остаются прямыми.',f:(x,y)=>[x*x-y*y,2*x*y]},
+    inv:{n:'f(z) = 1/z',t:'Полюс в нуле: цвета обходят его в обратную сторону. Чем ближе к нулю, тем больше модуль — полосы сгущаются.',f:(x,y)=>{const d=x*x+y*y;return [x/d,-y/d]}},
+    mob:{n:'f(z) = (z² − 1) / (z² + 1)',t:'Два нуля (±1) и два полюса (±i). Нули и полюса видны как точки, в которых сходятся все цвета, но вращение у них противоположное.',f:(x,y)=>div(x*x-y*y-1,2*x*y,x*x-y*y+1,2*x*y)},
+    sin:{n:'f(z) = sin z',t:'Бесконечно много нулей вдоль вещественной оси: πk. Вдоль мнимой оси модуль растёт экспоненциально.',f:(x,y)=>[Math.sin(x)*Math.cosh(y),Math.cos(x)*Math.sinh(y)]},
+    cub:{n:'f(z) = z³ − 1',t:'Три нуля — кубические корни из единицы: они стоят в вершинах правильного треугольника.',f:(x,y)=>[x*x*x-3*x*y*y-1,3*x*x*y-y*y*y]}
+  };
+  const hsl=(h,s,l)=>{const a=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return (l-a*Math.max(-1,Math.min(k-3,9-k,1)))*255};return [f(0),f(8),f(4)]};
+  function render(k){
+    const img=ctx.createImageData(S,S),fn=F[k].f;
+    for(let j=0;j<S;j++)for(let i=0;i<S;i++){
+      const x=(i/S-.5)*4,y=(.5-j/S)*4,[u,v]=fn(x,y);
+      const h=((Math.atan2(v,u)/(2*Math.PI))+1)%1;
+      const b=Math.log2(Math.hypot(u,v)+1e-12),fr=b-Math.floor(b);
+      const [r,g,bl]=hsl(h,.8,.3+.4*fr),p=4*(j*S+i);
+      img.data[p]=r;img.data[p+1]=g;img.data[p+2]=bl;img.data[p+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+    $('#dcName').textContent=F[k].n;$('#dcText').textContent=F[k].t;
+  }
+  $('#dcBtns').addEventListener('click',e=>{
+    const b=e.target.closest('[data-k]');if(!b)return;
+    [...$('#dcBtns').querySelectorAll('[data-k]')].forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.k);
+  });
+  render('z');
+})();
+
+/* ---------- 8. Корень и два листа ---------- */
+(function(){
+  const svg=$('#sqrt'),cz=[135,135],cw=[405,135],r=85,TAU=2*Math.PI;
+  let th=0,playing=true,last=0;
+  const pt=(c,a)=>[c[0]+r*Math.cos(a),c[1]-r*Math.sin(a)];
+  const arc=(c,a0,a1)=>{let d='';const n=Math.max(2,Math.ceil((a1-a0)/.05));for(let i=0;i<=n;i++){const [x,y]=pt(c,a0+(a1-a0)*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+  svg.innerHTML=`
+    <g stroke="#b0bbb5" stroke-width="1" opacity=".6">
+     <line x1="25" y1="135" x2="245" y2="135"/><line x1="135" y1="25" x2="135" y2="245"/>
+     <line x1="295" y1="135" x2="515" y2="135"/><line x1="405" y1="25" x2="405" y2="245"/>
+    </g>
+    <circle cx="135" cy="135" r="${r}" fill="none" stroke="#b0bbb5" stroke-width="1" stroke-dasharray="3 5" opacity=".6"/>
+    <circle cx="405" cy="135" r="${r}" fill="none" stroke="#b0bbb5" stroke-width="1" stroke-dasharray="3 5" opacity=".6"/>
+    <text x="30" y="22">плоскость z</text><text x="300" y="22">плоскость w = √z</text>
+    <path id="z1" fill="none" stroke="#8fc7ea" stroke-width="3" stroke-linecap="round"/>
+    <path id="z2" fill="none" stroke="#ee9fae" stroke-width="3" stroke-linecap="round"/>
+    <path id="w1" fill="none" stroke="#8fc7ea" stroke-width="3" stroke-linecap="round"/>
+    <path id="w2" fill="none" stroke="#ee9fae" stroke-width="3" stroke-linecap="round"/>
+    <line id="zl" stroke="#f3d77a" stroke-width="1.5" x1="135" y1="135"/><line id="wl" stroke="#f3d77a" stroke-width="1.5" x1="405" y1="135"/>
+    <circle id="zp" r="6" fill="#f3d77a"/><circle id="wp" r="6" fill="#f3d77a"/>
+    <circle id="wq" r="6" fill="none" stroke="#f3d77a" stroke-width="2" stroke-dasharray="3 3"/>
+    <text id="wqt" style="fill:#b0bbb5">−√z</text>`;
+  const g=id=>svg.querySelector('#'+id);
+  function render(){
+    const a=Math.min(th,TAU),b=Math.max(0,th-TAU);
+    g('z1').setAttribute('d',arc(cz,0,a));g('z2').setAttribute('d',b>0?arc(cz,TAU,TAU+b):'');
+    g('w1').setAttribute('d',arc(cw,0,a/2));g('w2').setAttribute('d',b>0?arc(cw,Math.PI,Math.PI+b/2):'');
+    const zp=pt(cz,th),wp=pt(cw,th/2),wq=pt(cw,th/2+Math.PI);
+    g('zp').setAttribute('cx',zp[0]);g('zp').setAttribute('cy',zp[1]);
+    g('wp').setAttribute('cx',wp[0]);g('wp').setAttribute('cy',wp[1]);
+    g('wq').setAttribute('cx',wq[0]);g('wq').setAttribute('cy',wq[1]);
+    g('zl').setAttribute('x2',zp[0]);g('zl').setAttribute('y2',zp[1]);
+    g('wl').setAttribute('x2',wp[0]);g('wl').setAttribute('y2',wp[1]);
+    g('wqt').setAttribute('x',wq[0]+10);g('wqt').setAttribute('y',wq[1]+4);
+    const deg=Math.round(th*180/Math.PI);
+    $('#sqDeg').textContent=deg+'°';$('#sqRange').value=deg;
+    $('#sqSheet').textContent=th<TAU?'лист 1':'лист 2';
+  }
+  function loop(ts){
+    const dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(on('s8')&&playing&&!reduce){th+=dt*.8;if(th>2*TAU)th=0;render()}
+    requestAnimationFrame(loop);
+  }
+  $('#sqPlay').onclick=()=>{playing=!playing;$('#sqPlay').textContent=playing?'Пауза':'Продолжить'};
+  $('#sqRange').oninput=e=>{playing=false;$('#sqPlay').textContent='Продолжить';th=+e.target.value*Math.PI/180;render()};
+  hooks.s8=()=>{th=0;playing=!reduce;$('#sqPlay').textContent=playing?'Пауза':'Продолжить';render()};
+  render();requestAnimationFrame(loop);
+})();
+
+/* ---------- 9. Геометрия: плоскость и седло ---------- */
+(function(){
+  let g='';
+  for(let i=0;i<=6;i++){
+    const t=i/6;
+    g+=`<line x1="${40+t*100}" y1="140" x2="${70+t*100}" y2="40" stroke="#b0bbb5" stroke-width="1"/>`;
+    g+=`<line x1="${40+t*30}" y1="${140-t*100}" x2="${140+t*30}" y2="${140-t*100}" stroke="#b0bbb5" stroke-width="1"/>`;
+  }
+  $('#planeSvg').insertAdjacentHTML('afterbegin',g);
+  let sd='';
+  const pr=(u,v)=>{const z=u*u-v*v;return [100+46*(u+.45*v),95+22*v-42*z*.8].map(n=>n.toFixed(1))};
+  for(let i=0;i<=8;i++){
+    const c=-1+i/4;let d1='',d2='';
+    for(let k=0;k<=24;k++){
+      const t=-1+k/12,[a,b]=pr(c,t),[e,f]=pr(t,c);
+      d1+=(k?'L':'M')+a+' '+b;d2+=(k?'L':'M')+e+' '+f;
+    }
+    sd+=`<path d="${d1}" fill="none" stroke="#b0bbb5" stroke-width="1"/><path d="${d2}" fill="none" stroke="#b0bbb5" stroke-width="1"/>`;
+  }
+  $('#saddleSvg').insertAdjacentHTML('afterbegin',sd);
+})();
+
+/* ---------- 10. Сферический треугольник ---------- */
+(function(){
+  const svg=$('#tri'),cx=170,cy=160,R=118,tilt=.38;
+  let phi=90,playing=true,dir=1,last=0,yaw=0;
+  const rot=p=>{
+    const [x,y,z]=p,xp=x*Math.cos(yaw)-y*Math.sin(yaw),yp=x*Math.sin(yaw)+y*Math.cos(yaw);
+    return {X:cx+R*xp,Y:cy-R*(z*Math.cos(tilt)+yp*Math.sin(tilt)),d:-yp*Math.cos(tilt)+z*Math.sin(tilt)};
+  };
+  const slerp=(p,q,n=48)=>{
+    const dot=Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2])),O=Math.acos(dot),pts=[];
+    for(let i=0;i<=n;i++){const t=i/n,a=Math.sin((1-t)*O)/Math.sin(O),b=Math.sin(t*O)/Math.sin(O);pts.push([a*p[0]+b*q[0],a*p[1]+b*q[1],a*p[2]+b*q[2]])}
+    return pts;
+  };
+  const split=pts=>{
+    let f='',b='';const r=pts.map(rot);
+    for(let i=0;i<r.length-1;i++){
+      const s=`M${r[i].X.toFixed(1)} ${r[i].Y.toFixed(1)}L${r[i+1].X.toFixed(1)} ${r[i+1].Y.toFixed(1)}`;
+      if((r[i].d+r[i+1].d)/2>=0)f+=s;else b+=s;
+    }
+    return [f,b];
+  };
+  const stroke=(pts,col,w,op=1)=>{const [f,b]=split(pts);return `<path d="${f}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${op}" stroke-linecap="round"/><path d="${b}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${op*.55}" stroke-dasharray="4 5"/>`};
+  const TAUc=2*Math.PI;
+  function render(){
+    const a=phi*Math.PI/180;yaw=-Math.PI/2-a/2;
+    const N=[0,0,1],A=[1,0,0],B=[Math.cos(a),Math.sin(a),0];
+    const eq=[];for(let i=0;i<=96;i++){const t=TAUc*i/96;eq.push([Math.cos(t),Math.sin(t),0])}
+    const pN=rot(N),pA=rot(A),pB=rot(B);
+    svg.innerHTML=`
+     <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(143,199,234,.07)" stroke="#8fc7ea" stroke-width="2"/>
+     ${stroke(eq,'#b0bbb5',1,.6)}
+     ${stroke(slerp(N,A),'#f3d77a',3)}${stroke(slerp(N,B),'#f3d77a',3)}${stroke(slerp(A,B),'#f3d77a',3)}
+     <circle cx="${pN.X}" cy="${pN.Y}" r="5" fill="#ee9fae"/><circle cx="${pA.X}" cy="${pA.Y}" r="5" fill="#9fdcc0"/><circle cx="${pB.X}" cy="${pB.Y}" r="5" fill="#9fdcc0"/>
+     <text x="${pN.X+10}" y="${pN.Y-6}" style="fill:#ee9fae">${Math.round(phi)}°</text>
+     <text x="${pA.X-34}" y="${pA.Y+20}" style="fill:#9fdcc0">90°</text>
+     <text x="${pB.X+10}" y="${pB.Y+20}" style="fill:#9fdcc0">90°</text>`;
+    $('#trPhi').textContent=Math.round(phi)+'°';$('#trRange').value=Math.round(phi);
+    $('#trSum').innerHTML=`φ + 90° + 90° = <span class="y">${Math.round(180+phi)}°</span>`;
+  }
+  function loop(ts){
+    const dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(on('s10')&&playing&&!reduce){phi+=dir*dt*28;if(phi>170){phi=170;dir=-1}if(phi<10){phi=10;dir=1}render()}
+    requestAnimationFrame(loop);
+  }
+  $('#trPlay').onclick=()=>{playing=!playing;$('#trPlay').textContent=playing?'Пауза':'Продолжить'};
+  $('#trRange').oninput=e=>{playing=false;$('#trPlay').textContent='Продолжить';phi=+e.target.value;render()};
+  hooks.s10=()=>{phi=90;dir=1;playing=!reduce;$('#trPlay').textContent=playing?'Пауза':'Продолжить';render()};
+  render();requestAnimationFrame(loop);
+})();
+
+/* ---------- 11. Дзета: базельская сумма ---------- */
+(function(){
+  const total=Math.PI*Math.PI/6,K=12;
+  let h='',sum=0;
+  for(let n=1;n<=K;n++){
+    const t=1/(n*n);sum+=t;
+    h+=`<div class="seg" style="--i:${n-1};flex:0 0 ${(t/total*100).toFixed(3)}%;background:hsl(${195-n*9} 55% ${68-n*1.6}%)" title="1/${n}² = ${fmt(t)}"></div>`;
+  }
+  $('#stack').innerHTML=h;
+  $('#stackInfo').textContent='первые '+K+' слагаемых дают '+fmt(sum);
+})();
+
+/* ---------- 12. Нули на критической прямой ---------- */
+(function(){
+  const svg=$('#zeta');
+  const T=[14.134725,21.022040,25.010858,30.424876,32.935062,37.586178,40.918719,43.327073,48.005151,49.773832];
+  const sx=re=>40+(re+.5)*140, sy=t=>230-t*4.3;
+  let h=`<rect x="${sx(0)}" y="10" width="${sx(1)-sx(0)}" height="440" fill="rgba(143,199,234,.09)"/>
+   <line x1="20" y1="230" x2="340" y2="230" stroke="#eef0e8" stroke-width="1.5"/>
+   <line x1="${sx(0)}" y1="10" x2="${sx(0)}" y2="450" stroke="#b0bbb5" stroke-width="1"/>
+   <line x1="${sx(1)}" y1="10" x2="${sx(1)}" y2="450" stroke="#b0bbb5" stroke-width="1"/>
+   <line class="crit" x1="${sx(.5)}" y1="10" x2="${sx(.5)}" y2="450" stroke="#f3d77a" stroke-width="2"/>
+   <text x="${sx(0)-10}" y="246" text-anchor="end">0</text>
+   <text x="${sx(1)+8}" y="246">1</text>
+   <text x="${sx(.5)+8}" y="26" style="fill:#f3d77a">Re s = ½</text>
+   <text x="326" y="222" text-anchor="end">Re</text>
+   <text x="${sx(0)+8}" y="44" style="fill:#b0bbb5" font-size="13">критическая полоса</text>`;
+  T.forEach((t,i)=>{
+    [[t,'+'],[-t,'−']].forEach(([v,sg])=>{
+      h+=`<circle class="zero" data-t="${t}" data-s="${sg}" style="--d:${(.5+i*.18).toFixed(2)}s" cx="${sx(.5)}" cy="${sy(v)}" r="5.5" fill="#f3d77a"><title>s = ½ ${sg} ${fmt(t,4)}i</title></circle>`;
+    });
+  });
+  svg.innerHTML=h;
+  const show=e=>{const c=e.target.closest('.zero');if(!c)return;$('#zRead').textContent='s = ½ '+c.dataset.s+' '+fmt(+c.dataset.t,4)+' i'};
+  svg.addEventListener('mouseover',show);svg.addEventListener('click',show);
+})();
+
+/* ---------- 13. Решето Эратосфена ---------- */
+(function(){
+  const box=$('#sieve'),msg=$('#svMsg'),LIM=100,PR=[2,3,5,7];
+  let step=0,timer=null,cells=[];
+  function build(){
+    clearInterval(timer);$('#svAuto').classList.remove('on');
+    box.innerHTML='';cells=[null];step=0;
+    for(let i=1;i<=LIM;i++){const c=document.createElement('div');c.className='cell'+(i===1?' one':'');c.textContent=i;box.appendChild(c);cells.push(c)}
+    msg.textContent='Нажмите «Шаг»';
+  }
+  function next(){
+    if(step>PR.length)return false;
+    if(step===PR.length){
+      let cnt=0;
+      for(let i=2;i<=LIM;i++)if(!cells[i].classList.contains('comp')){cells[i].classList.remove('cur','kept');cells[i].classList.add('prime');cnt++}
+      msg.textContent='Осталось '+cnt+' простых чисел до 100.';
+      step++;return false;
+    }
+    const p=PR[step];
+    cells.forEach(c=>c&&c.classList.remove('cur'));
+    if(step>0)cells[PR[step-1]].classList.add('kept');
+    cells[p].classList.add('cur');
+    let k=0;const list=[];
+    for(let m=p*p;m<=LIM;m+=p){
+      if(!cells[m].classList.contains('comp')){cells[m].style.setProperty('--td',(k*.04)+'s');cells[m].classList.add('comp');k++;list.push(m)}
+    }
+    msg.textContent='p = '+p+': вычёркиваем '+(list.length?list.slice(0,4).join(', ')+(list.length>4?', …':''):'ничего нового')+' (начиная с '+p+'² = '+p*p+')';
+    step++;return true;
+  }
+  $('#svStep').onclick=()=>{clearInterval(timer);$('#svAuto').classList.remove('on');next()};
+  $('#svAuto').onclick=()=>{
+    const b=$('#svAuto');
+    if(timer&&b.classList.contains('on')){clearInterval(timer);b.classList.remove('on');return}
+    b.classList.add('on');
+    timer=setInterval(()=>{if(!on('s13')||!next()&&step>PR.length){clearInterval(timer);b.classList.remove('on')}},1500);
+  };
+  $('#svReset').onclick=build;
+  hooks.s13=build;
+  build();
+})();
+
+/* ---------- 14. Простые числа ---------- */
+(function(){
+  const P=[4,25,168,1229,9592,78498,664579,5761455],max=1.25;
+  let h=`<div class="h">x</div><div class="h num">π(x)</div><div class="h num">x / ln x</div><div class="h">π(x) ÷ (x / ln x)</div>`;
+  P.forEach((p,i)=>{
+    const x=Math.pow(10,i+1),a=x/Math.log(x),r=p/a;
+    h+=`<div>10<sup style="font-size:.65em">${i+1}</sup></div><div class="num">${p.toLocaleString('ru-RU')}</div><div class="num">${Math.round(a).toLocaleString('ru-RU')}</div>
+    <div class="pbar" style="--w:${(r/max*100).toFixed(1)}%;--one:${(1/max*100).toFixed(1)}%;--i:${i}" title="${fmt(r,3)}"><i></i></div>`;
+  });
+  $('#ptab').innerHTML=h;
+})();
+
+/* ---------- 15. Нули как волны ---------- */
+(function(){
+  const svg=$('#zrs');
+  const G=[14.134725,21.022040,25.010858,30.424876,32.935062,37.586178,40.918719,43.327073,48.005151,49.773832,52.970321,56.446248,59.347044,60.831779,65.112544,67.079811,69.546402,72.067158,75.704691,77.144840,79.337375,82.910381,84.735493,87.425275,88.809111,92.491899,94.651344,95.870634,98.831194,101.317851];
+  const X0=1.4,X1=40,L=44,Wd=496,bot=300,top=20,YM=45;
+  const sx=x=>L+(x-X0)/(X1-X0)*Wd, sy=y=>bot-y/YM*(bot-top);
+  const ps=[0,0];
+  for(let n=2;n<=40;n++){
+    let p=0;for(let q=2;q<=n;q++)if(n%q===0){p=q;break}
+    let m=n;while(m%p===0)m/=p;
+    ps[n]=ps[n-1]+(m===1?Math.log(p):0);
+  }
+  let stairs=`M${sx(X0).toFixed(1)} ${sy(0).toFixed(1)}`;
+  for(let n=2;n<=40;n++)stairs+=`L${sx(n).toFixed(1)} ${sy(ps[n-1]).toFixed(1)}L${sx(n).toFixed(1)} ${sy(ps[n]).toFixed(1)}`;
+  stairs+=`L${sx(X1).toFixed(1)} ${sy(ps[40]).toFixed(1)}`;
+  const approx=(x,N)=>{
+    let s=x-Math.log(2*Math.PI)-.5*Math.log(1-1/(x*x));const lx=Math.log(x);
+    for(let k=0;k<N;k++){const g=G[k];s-=2*Math.sqrt(x)*(.5*Math.cos(g*lx)+g*Math.sin(g*lx))/(.25+g*g)}
+    return s;
+  };
+  let N=0,timer=null;
+  function render(){
+    let d='';
+    for(let i=0;i<=900;i++){const x=X0+(X1-X0)*i/900;d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(approx(x,N)).toFixed(1)}
+    let ticks='';
+    [10,20,30,40].forEach(v=>{ticks+=`<text x="${sx(v)-8}" y="${bot+22}">${v}</text><line x1="${sx(v)}" x2="${sx(v)}" y1="${bot}" y2="${bot+5}" stroke="#eef0e8"/>`});
+    [10,20,30,40].forEach(v=>{ticks+=`<text x="${L-30}" y="${sy(v)+5}">${v}</text><line x1="${L}" x2="${L+Wd}" y1="${sy(v)}" y2="${sy(v)}" stroke="#eef0e8" opacity=".08"/>`});
+    svg.innerHTML=`<defs><clipPath id="zcl"><rect x="${L}" y="${top-6}" width="${Wd}" height="${bot-top+12}"/></clipPath></defs>
+      <line x1="${L}" y1="${bot}" x2="${L+Wd}" y2="${bot}" stroke="#eef0e8" stroke-width="1.5"/>
+      <line x1="${L}" y1="${bot}" x2="${L}" y2="${top-6}" stroke="#eef0e8" stroke-width="1.5"/>
+      ${ticks}
+      <g clip-path="url(#zcl)">
+       <path d="${stairs}" fill="none" stroke="#8fc7ea" stroke-width="2.6" stroke-linejoin="round"/>
+       <path d="${d}" fill="none" stroke="#f3d77a" stroke-width="2.2" stroke-linejoin="round"/>
+      </g>
+      <text x="${L+Wd-30}" y="${bot+22}">x</text>`;
+    $('#zrN').textContent=N;$('#zrRange').value=N;
+  }
+  function play(){
+    clearInterval(timer);N=0;render();
+    if(reduce){N=30;render();return}
+    timer=setInterval(()=>{if(!on('s15')||N>=30){clearInterval(timer);return}N++;render()},450);
+  }
+  $('#zrRange').oninput=e=>{clearInterval(timer);N=+e.target.value;render()};
+  $('#zrPlay').onclick=play;
+  hooks.s15=play;
+  render();
+})();
+
+/* ---------- 16. Вращающиеся круги ---------- */
+(function(){
+  const cv=$('#epi'),x=cv.getContext('2d'),S=cv.width,M=128,K=Math.PI*2,U=S/40;
+  const V=[0,1,2,3,4].map(i=>{const a=(-90+144*i)*Math.PI/180;return [15*Math.cos(a),15*Math.sin(a)]});
+  const z=[];
+  for(let k=0;k<M;k++){const s=k/M*5,i=Math.floor(s),u=s-i,A=V[i],B=V[(i+1)%5];z.push([A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u])}
+  const C=[];
+  for(let q=0;q<M;q++){
+    const f=q<M/2?q:q-M;let a=0,b=0;
+    for(let k=0;k<M;k++){const w=-K*f*k/M,c=Math.cos(w),s=Math.sin(w);a+=z[k][0]*c-z[k][1]*s;b+=z[k][0]*s+z[k][1]*c}
+    C.push({f,r:Math.hypot(a/M,b/M),p:Math.atan2(b,a)});
+  }
+  C.sort((p,q)=>q.r-p.r);
+  let n=1,tt=0,last=0,timer=null;
+  function at(t,m,d){
+    let px=S/2,py=S/2;
+    for(let i=0;i<m;i++){
+      const c=C[i],a=K*c.f*t+c.p,nx=px+U*c.r*Math.cos(a),ny=py+U*c.r*Math.sin(a);
+      if(d&&i>0){x.beginPath();x.arc(px,py,U*c.r,0,K);x.stroke();x.beginPath();x.moveTo(px,py);x.lineTo(nx,ny);x.stroke()}
+      px=nx;py=ny;
+    }
+    return [px,py];
+  }
+  function setN(v){n=v;$('#epN').textContent=n;$('#epRange').value=n}
+  function frame(ts){
+    const dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(on('s18')){
+      if(!reduce)tt=(tt+dt/9)%1;
+      x.clearRect(0,0,S,S);
+      x.shadowBlur=0;x.lineWidth=1.5;x.strokeStyle='rgba(238,159,174,.35)';x.beginPath();
+      for(let j=0;j<=240;j++){const p=at(j/240,n,false);j?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])}
+      x.stroke();
+      x.lineWidth=1;x.strokeStyle='rgba(143,199,234,.4)';
+      const tip=at(tt,n,true);
+      x.lineWidth=3.5;x.lineCap='round';x.shadowColor='#f3d77a';x.shadowBlur=12;
+      let prev=at(tt-.25,n,false);
+      for(let j=1;j<=40;j++){
+        const p=at(tt-.25*(1-j/40),n,false);
+        x.strokeStyle=`rgba(243,215,122,${j/40})`;
+        x.beginPath();x.moveTo(prev[0],prev[1]);x.lineTo(p[0],p[1]);x.stroke();prev=p;
+      }
+      x.fillStyle='#fff';x.beginPath();x.arc(tip[0],tip[1],5,0,K);x.fill();x.shadowBlur=0;
+    }
+    requestAnimationFrame(frame);
+  }
+  function play(){
+    clearInterval(timer);
+    if(reduce){setN(64);return}
+    setN(1);tt=0;
+    timer=setInterval(()=>{if(!on('s18')||n>=64){clearInterval(timer);return}setN(Math.min(64,n+(n<10?1:2)))},280);
+  }
+  $('#epRange').oninput=e=>{clearInterval(timer);setN(+e.target.value)};
+  $('#epPlay').onclick=play;
+  hooks.s18=play;
+  requestAnimationFrame(frame);
+})();
+
+/* старт */
+const start=parseInt(location.hash.slice(1),10);
+go(isNaN(start)?0:start-1);
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

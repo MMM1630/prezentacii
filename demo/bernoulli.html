@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Семья Бернулли</title>
+<style>
+:root{--bg:#0b1020;--panel:rgba(255,255,255,.07);--text:#f5f6ff;--muted:#aab2cc;--gold:#ffbd59;--cyan:#61e6ef;--border:rgba(255,255,255,.13)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 10%,#1d2850,var(--bg) 65%);min-height:100vh;overflow:hidden}
+.orb{position:fixed;width:400px;height:400px;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none;animation:float 12s infinite alternate ease-in-out}
+.orb.one{background:var(--gold);top:-180px;right:-100px}.orb.two{background:var(--cyan);bottom:-200px;left:-100px}
+@keyframes float{to{transform:translate(80px,60px) scale(1.2)}}
+.sym{position:fixed;font:italic 700 clamp(30px,5vw,60px) Georgia,serif;color:#fff;opacity:.05;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--cyan));width:0;z-index:100;transition:.5s;box-shadow:0 0 14px var(--gold)}
+#deck{height:calc(100vh - 75px);position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:clamp(22px,5vw,70px);display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateX(60px) scale(.97);transition:.65s ease}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.97)}
+.slide.active>*{animation:appear .7s both}
+.slide.active>:nth-child(2){animation-delay:.1s}.slide.active>:nth-child(3){animation-delay:.2s}.slide.active>:nth-child(4){animation-delay:.3s}.slide.active>:nth-child(5){animation-delay:.4s}.slide.active>:nth-child(n+6){animation-delay:.5s}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(40px,8vw,90px);line-height:1.05;margin:15px 0;background:linear-gradient(100deg,var(--gold),var(--cyan),var(--gold));background-size:200% auto;color:transparent;-webkit-background-clip:text;background-clip:text;animation:appear .7s both,shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+h2{font-size:clamp(26px,4vw,46px);margin:10px 0 20px}
+h3{margin:0 0 8px}
+p,li{color:var(--muted);font-size:clamp(15px,1.6vw,19px);line-height:1.6;margin:8px 0}
+b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:15px}
+.card{padding:20px;border:1px solid var(--border);background:var(--panel);border-radius:20px;backdrop-filter:blur(12px);transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 15px 40px #0004}
+.card p{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.tag{padding:9px 15px;border-radius:30px;color:#161626;background:var(--gold);font-weight:700;font-size:13px}
+.author{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+.author div{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px 18px;min-width:160px}
+.author span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tree .card{text-align:center}.tree b{display:block;color:var(--gold)}
+
+/* ФОРМУЛЫ */
+.formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;padding:18px 14px;text-align:center;color:var(--gold);background:var(--panel);border:1px solid var(--border);border-radius:16px;font:clamp(19px,3vw,30px) Georgia,serif;margin:14px 0;overflow-x:auto}
+.formula.sm{font-size:clamp(17px,2vw,22px);padding:12px 10px}
+.formula var{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25}
+.fr>i{font-style:normal;padding:0 5px}.fr>i:first-child{border-bottom:2px solid currentColor}
+.bn{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;font-size:.7em;padding:0 .9em;position:relative}
+.bn::before,.bn::after{content:"";position:absolute;top:-4px;bottom:-4px;width:.5em;border:2px solid currentColor}
+.bn::before{left:0;border-right:0;border-radius:.6em 0 0 .6em}.bn::after{right:0;border-left:0;border-radius:0 .6em .6em 0}
+.lim{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}.lim small{font-size:.5em;color:var(--muted)}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps>div{counter-increment:s;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.steps>div::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#151522;font-weight:800;display:grid;place-items:center;font-size:14px}
+.steps .formula{margin:0;flex:1;min-width:180px}
+
+/* ДЕМО */
+.demo{margin-top:16px;padding:20px;border-radius:22px;background:linear-gradient(135deg,rgba(97,230,239,.08),rgba(255,189,89,.08));border:1px solid rgba(97,230,239,.25)}
+.dh{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;border:none;border-radius:12px;padding:11px 18px;background:var(--gold);color:#151522;font-weight:800;font-size:14px;transition:.2s}
+button.ghost{background:var(--panel);color:var(--text);border:1px solid var(--border)}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 20px #ffbd5940}button:active{transform:scale(.96)}
+canvas{width:100%;display:block;border-radius:14px;background:#0003}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{text-align:center;padding:12px;border-radius:15px;background:var(--panel)}
+.stat strong{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+.track{height:12px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:12px 0}
+.fill{width:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:.6s;box-shadow:0 0 12px var(--gold)}
+.result{color:#fff;font-weight:700;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:14px 0}
+.big{font:700 clamp(26px,5vw,48px) Georgia,serif;color:var(--cyan);text-align:center}
+
+/* МОНЕТЫ */
+.coin-area{min-height:200px;display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:14px;padding:20px 10px 26px}
+.c3{width:62px;height:62px;perspective:500px;position:relative}
+.in{width:100%;height:100%;transform-style:preserve-3d;position:relative}
+.f{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#6b3f00;border:3px solid #ffe9a8;
+background:conic-gradient(from 30deg,#fff1b0,#f5b940,#b86f0f,#f8d675,#fff1b0,#f5b940,#b86f0f,#fff1b0);
+box-shadow:inset 0 0 0 4px #c98a1c,inset 0 0 0 6px #ffe9a8aa,inset 0 0 14px #fff9,0 4px 14px #0006;overflow:hidden}
+.f::after{content:"";position:absolute;top:-50%;left:-80%;width:50%;height:200%;background:linear-gradient(90deg,transparent,#fffa,transparent);transform:rotate(20deg);animation:glint 2.6s infinite}
+@keyframes glint{to{left:160%}}
+.f b{font-size:24px;line-height:1;color:#7a4700;text-shadow:0 1px 0 #fff9,0 -1px 0 #0003}
+.f small{font-size:7px;font-weight:800;letter-spacing:1px}
+.f.t{transform:rotateY(180deg)}
+.sh{position:absolute;left:8%;right:8%;bottom:-16px;height:9px;background:#0007;filter:blur(5px);border-radius:50%}
+
+/* КУБИКИ */
+.dice-area{display:flex;justify-content:center;gap:10px;padding:10px;min-height:80px}
+.die{font-size:62px;line-height:1;color:#fff;text-shadow:0 0 18px var(--cyan);animation:pop .35s ease}
+.die.six{color:var(--gold);text-shadow:0 0 22px var(--gold)}
+@keyframes pop{from{transform:scale(.3) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
+.chart{display:flex;align-items:end;height:120px;gap:4px;border-bottom:1px solid var(--muted);padding:8px 3px 0}
+.chart i{flex:1;background:linear-gradient(0deg,var(--gold),var(--cyan));border-radius:4px 4px 0 0;height:0;transition:height .7s ease}
+
+nav{height:75px;display:flex;justify-content:center;align-items:center;gap:20px;position:relative;z-index:5}
+nav button{width:45px;height:45px;border-radius:50%;padding:0;font-size:24px}
+#counter{color:var(--muted);min-width:65px;text-align:center;font-weight:700}
+.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.4;cursor:pointer;transition:.3s}
+.dots i.active{opacity:1;background:var(--gold);transform:scale(1.5)}
+@media(max-width:600px){.slide{padding:22px 16px;justify-content:flex-start}.slide:first-of-type{justify-content:center}.dots{display:none}.author{display:grid;grid-template-columns:1fr 1fr}.author div:last-child{grid-column:1/-1}.demo{padding:14px}.stats{gap:6px}.c3{width:50px;height:50px}.f b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div><div id="progress"></div>
+<div id="syms"></div>
+
+<main id="deck">
+
+<section class="slide">
+  <div class="eyebrow">Математика · Презентация</div>
+  <h1>Семья Бернулли</h1>
+  <p>Династия учёных из Базеля, которая создала основы математического анализа, теории вероятностей и гидродинамики.</p>
+  <div class="author">
+    <div><span>Дисциплина</span><b>Математика</b></div>
+    <div><span>Группа</span><b>Ваша группа</b></div>
+    <div><span>Выполнила</span><b>Ваше имя</b></div>
+  </div>
+  <div class="tags"><span class="tag">XVII–XVIII века</span><span class="tag">Швейцария</span><span class="tag">8 учёных</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">01 · Кто они</div>
+  <h2>Династия гениев</h2>
+  <p>За три поколения семья дала около 8 известных математиков и физиков. Все жили в Базеле, многие работали в университете и Петербургской академии наук.</p>
+  <div class="tree">
+    <div class="card"><b>Якоб I</b>1654–1705<p>Вероятность, число e</p></div>
+    <div class="card"><b>Иоганн I</b>1667–1748<p>Анализ, брахистохрона</p></div>
+    <div class="card"><b>Николаус II</b>1687–1759<p>Теория вероятностей</p></div>
+    <div class="card"><b>Даниил I</b>1700–1782<p>Гидродинамика</p></div>
+  </div>
+  <p>Интересно: отец хотел сделать Якоба богословом, а Иоганна — купцом. Но оба выбрали математику.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 · Якоб Бернулли</div>
+  <h2>Отец теории вероятностей</h2>
+  <div class="grid">
+    <div class="card"><h3>Закон больших чисел</h3><p>Чем больше опытов, тем ближе частота события к его вероятности.</p></div>
+    <div class="card"><h3>Число e</h3><p>Изучал его в контексте сложных процентов по вкладу.</p></div>
+    <div class="card"><h3>Ars Conjectandi</h3><p>Книга «Искусство предположений» (1713) — основа теории вероятностей.</p></div>
+    <div class="card"><h3>Спираль</h3><p>Изучал логарифмическую спираль и завещал выгравировать её на надгробии.</p></div>
+  </div>
+  <div class="demo">
+    <div class="dh"><h3>🌀 Логарифмическая спираль</h3>
+      <div class="formula sm" style="margin:0"><var>r</var> = <var>a</var>·<var>e</var><sup><var>bθ</var></sup></div></div>
+    <canvas id="spiral" width="640" height="230"></canvas>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">03 · Формулы Якоба</div>
+  <h2>Главные формулы</h2>
+  <p><b>Схема Бернулли:</b> n одинаковых независимых опытов, в каждом успех с вероятностью p. Вероятность ровно k успехов:</p>
+  <div class="formula">
+    <var>P</var>(<var>k</var>) =
+    <span class="bn"><i><var>n</var></i><i><var>k</var></i></span>
+    · <var>p</var><sup><var>k</var></sup> · (1 − <var>p</var>)<sup><var>n</var>−<var>k</var></sup>
+  </div>
+  <p><b>Число e</b> — предел сложных процентов. Подвигай ползунок и посмотри, как сумма «упирается» в e:</p>
+  <div class="demo">
+    <div class="formula">
+      <var>e</var> =
+      <span class="lim"><i>lim</i><small><var>n</var>→∞</small></span>
+      (1 + <span class="fr"><i>1</i><i><var>n</var></i></span>)<sup><var>n</var></sup> ≈ 2,71828
+    </div>
+    <input type="range" id="eRange" min="0" max="6" step="0.01" value="0" aria-label="n">
+    <div class="big" id="eVal">—</div>
+    <div class="track"><div class="fill" id="eFill"></div></div>
+    <div class="result" id="eInfo"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">04 · Закон больших чисел</div>
+  <h2>Подбрось монеты</h2>
+  <div class="demo" style="margin-top:0">
+    <div class="dh"><h3>🪙 Частота орла стремится к 50%</h3>
+      <div class="btns"><button onclick="toss(10)">Бросить 10</button><button onclick="toss(100)">Бросить 100</button><button class="ghost" onclick="resetCoins()">Сброс</button></div>
+    </div>
+    <div class="coin-area" id="coins"></div>
+    <canvas id="lln" width="640" height="150"></canvas>
+    <div class="stats">
+      <div class="stat"><strong id="total">0</strong><span>Бросков</span></div>
+      <div class="stat"><strong id="heads">0</strong><span>Орлов</span></div>
+      <div class="stat"><strong id="rate">0%</strong><span>Частота</span></div>
+    </div>
+    <div class="track"><div class="fill" id="coinFill"></div></div>
+    <div class="result" id="coinResult">Теоретическая вероятность орла — 50%. Чем больше бросков, тем ближе линия к пунктиру.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">05 · Иоганн Бернулли</div>
+  <h2>Младший брат и соперник</h2>
+  <div class="grid">
+    <div class="card"><h3>Исчисление</h3><p>Развил дифференциальное и интегральное исчисление вместе с Лейбницем.</p></div>
+    <div class="card"><h3>Правило Лопиталя</h3><p>Метод для пределов вида 0/0 придумал Иоганн. Маркиз де Лопиталь опубликовал его в своей книге.</p></div>
+    <div class="card"><h3>Учитель Эйлера</h3><p>Заметил талант юного Леонарда Эйлера и учил его.</p></div>
+  </div>
+  <div class="demo">
+    <div class="dh"><h3>⚡ Брахистохрона: гонка шаров</h3><button onclick="race()">Старт</button></div>
+    <p>По какой кривой тело скатится быстрее всего? Не по прямой, а по циклоиде!</p>
+    <canvas id="brach" width="420" height="270" style="max-width:520px;margin:auto"></canvas>
+    <div class="result" id="raceInfo">Жёлтый шар — циклоида, голубой — прямая.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">06 · Даниил Бернулли</div>
+  <h2>Физика жидкостей и газов</h2>
+  <p>Сын Иоганна. Работал в Петербурге, в 1738 году издал «Гидродинамику».</p>
+  <div class="formula"><var>p</var> + <span class="fr"><i><var>ρv</var>²</i><i>2</i></span> + <var>ρgh</var> = const</div>
+  <p><b>Закон Бернулли:</b> где жидкость течёт быстрее, там давление меньше. Поэтому летает самолёт, а ветер срывает крыши.</p>
+  <div class="demo">
+    <h3>💧 В узком месте поток быстрее (светлее — быстрее)</h3>
+    <canvas id="pipe" width="640" height="190"></canvas>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h3>Газы</h3><p>Первым объяснил давление газа движением молекул.</p></div>
+    <div class="card"><h3>Петербургский парадокс</h3><p>Игра с бесконечным средним выигрышем, но никто не заплатит за неё много. Так появилась идея полезности.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">07 · Уравнение Бернулли</div>
+  <h2>Дифференциальное уравнение</h2>
+  <div class="formula"><var>y</var>′ + <var>P</var>(<var>x</var>)·<var>y</var> = <var>Q</var>(<var>x</var>)·<var>y</var><sup><var>n</var></sup></div>
+  <p><b>Идея:</b> заменой <var>z</var> = <var>y</var><sup>1−<var>n</var></sup> оно превращается в простое линейное.</p>
+  <div class="card">
+    <h3>Пример: <var>y</var>′ + <var>y</var> = <var>y</var>²</h3>
+    <div class="steps">
+      <div><span>Берём</span><div class="formula sm"><var>z</var> = <span class="fr"><i>1</i><i><var>y</var></i></span>, &nbsp; <var>z</var>′ = −<span class="fr"><i><var>y</var>′</i><i><var>y</var>²</i></span></div></div>
+      <div><span>Получаем</span><div class="formula sm"><var>z</var>′ − <var>z</var> = −1</div></div>
+      <div><span>Решаем</span><div class="formula sm"><var>z</var> = 1 + <var>C</var>·<var>e</var><sup><var>x</var></sup></div></div>
+      <div><span>Ответ</span><div class="formula sm"><var>y</var> = <span class="fr"><i>1</i><i>1 + <var>C</var>·<var>e</var><sup><var>x</var></sup></i></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">08 · Задачи</div>
+  <h2>Математика на практике</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Задача 1</h3>
+      <p>Монету бросили 10 раз. Какова вероятность ровно 3 орлов?</p>
+      <div class="formula sm"><span class="bn"><i>10</i><i>3</i></span>·<span class="fr"><i>1</i><i>2¹⁰</i></span> = <span class="fr"><i>120</i><i>1024</i></span> ≈ 0,117</div>
+    </div>
+    <div class="card">
+      <h3>Задача 2</h3>
+      <p>Вклад 100 ₽ под 100% годовых начисляется непрерывно. Сколько через год?</p>
+      <div class="formula sm">100 · <var>e</var> ≈ 271,8 ₽</div>
+      <div class="chart" id="growthChart"></div>
+      <div class="result" id="moneyResult">Через год: 100 ₽</div>
+      <button style="margin-top:8px" onclick="growMoney()">Запустить</button>
+    </div>
+    <div class="card">
+      <h3>Задача 3</h3>
+      <p>Кубик бросили 4 раза. Вероятность хотя бы одной шестёрки?</p>
+      <div class="formula sm">1 − (<span class="fr"><i>5</i><i>6</i></span>)<sup>4</sup> ≈ 0,518</div>
+      <div class="dice-area" id="dice"><span class="die">⚀</span><span class="die">⚁</span><span class="die">⚂</span><span class="die">⚃</span></div>
+      <div class="result" id="diceResult">Вероятность — 51,8%.</div>
+      <div class="btns" style="margin-top:8px"><button onclick="rollDice()">Бросить 4 раза</button><button class="ghost" onclick="rollMany()">×1000 серий</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">09 · Применение</div>
+  <h2>Где используют сегодня</h2>
+  <div class="grid">
+    <div class="card"><h3>✈️ Авиация</h3><p>Подъёмная сила крыла, расчёт полёта.</p></div>
+    <div class="card"><h3>🏥 Медицина</h3><p>Течение крови, испытания лекарств.</p></div>
+    <div class="card"><h3>💰 Финансы</h3><p>Страхование, кредиты, сложные проценты.</p></div>
+    <div class="card"><h3>🤖 ИИ и данные</h3><p>Распределение Бернулли в нейросетях и статистике.</p></div>
+    <div class="card"><h3>🚰 Инженерия</h3><p>Трубы, насосы, водопровод, карбюраторы.</p></div>
+    <div class="card"><h3>🎲 Прогнозы</h3><p>Опросы, качество продукции, погода.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">10 · Развитие науки</div>
+  <h2>Как Бернулли изменили науку</h2>
+  <ul>
+    <li>Вероятность стала настоящей математической наукой, а не гаданием.</li>
+    <li>Математический анализ получил новые методы и задачи.</li>
+    <li>Брахистохрона дала начало вариационному исчислению.</li>
+    <li>Ученики Бернулли, в первую очередь Эйлер, продолжили их дело.</li>
+    <li>Гидродинамика стала основой механики жидкостей и аэродинамики.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">11 · Итог</div>
+  <h1>Спасибо!</h1>
+  <div class="grid">
+    <div class="card"><h3>Якоб</h3><p>Вероятность и число e.</p></div>
+    <div class="card"><h3>Иоганн</h3><p>Анализ и брахистохрона.</p></div>
+    <div class="card"><h3>Даниил</h3><p>Закон Бернулли.</p></div>
+  </div>
+  <p>Семья Бернулли показала, что наука строится из любопытства, споров и упорного труда. Их идеи работают и сегодня.</p>
+</section>
+</main>
+
+<nav>
+  <button id="prev" aria-label="Назад">‹</button>
+  <div class="dots" id="dots"></div>
+  <span id="counter">1 / 12</span>
+  <button id="next" aria-label="Вперёд">›</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const slides = [...document.querySelectorAll('.slide')];
+const dots = $('dots');
+let current = 0, tok = 0;
+
+/* фоновые математические символы */
+'π e ∑ ∫ √ ∞ Δ % ≈'.split(' ').forEach((s,i)=>{
+  const el = document.createElement('div');
+  el.className = 'sym'; el.textContent = s;
+  el.style.left = (i*11+3)+'%';
+  el.style.animationDuration = (22+i*3)+'s';
+  el.style.animationDelay = (-i*4)+'s';
+  $('syms').appendChild(el);
+});
+
+/* ---------- Навигация ---------- */
+slides.forEach((_,i)=>{ const d=document.createElement('i'); d.onclick=()=>go(i); dots.appendChild(d); });
+
+const hooks = {2:spiral, 3:eAuto, 4:()=>drawLLN(), 5:()=>drawBrach(0,0), 6:pipe};
+
+function go(index){
+  if(index<0||index>=slides.length) return;
+  slides.forEach((s,i)=>{ s.classList.toggle('active',i===index); s.classList.toggle('prev',i<index); });
+  [...dots.children].forEach((d,i)=>d.classList.toggle('active',i===index));
+  slides[index].scrollTop = 0;
+  current = index; tok++;
+  $('counter').textContent = `${index+1} / ${slides.length}`;
+  $('progress').style.width = `${(index+1)/slides.length*100}%`;
+  if(hooks[index]) hooks[index](tok);
+}
+$('prev').onclick=()=>go(current-1);
+$('next').onclick=()=>go(current+1);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)) go(current+1);
+  if(['ArrowLeft','PageUp'].includes(e.key)) go(current-1);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>65) go(current+(d<0?1:-1));},{passive:true});
+
+/* ---------- Спираль ---------- */
+function spiral(t){
+  const c=$('spiral'), x=c.getContext('2d'), W=c.width, H=c.height;
+  const pts=[]; let th=0;
+  (function frame(){
+    if(t!==tok) return;
+    for(let k=0;k<2&&th<20;k++){ th+=.07; const r=1.6*Math.exp(.2*th); pts.push([W/2+r*Math.cos(th)*1.05, H/2+r*Math.sin(th)*1.05]); }
+    x.clearRect(0,0,W,H);
+    x.strokeStyle='rgba(97,230,239,.15)'; x.lineWidth=1;
+    x.beginPath(); x.moveTo(0,H/2); x.lineTo(W,H/2); x.moveTo(W/2,0); x.lineTo(W/2,H); x.stroke();
+    x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));
+    const g=x.createLinearGradient(0,0,W,0); g.addColorStop(0,'#ffbd59'); g.addColorStop(1,'#61e6ef');
+    x.strokeStyle=g; x.lineWidth=3; x.shadowColor='#ffbd59'; x.shadowBlur=12; x.stroke(); x.shadowBlur=0;
+    const p=pts[pts.length-1]; x.fillStyle='#fff'; x.beginPath(); x.arc(p[0],p[1],5,0,7); x.fill();
+    if(th<20) requestAnimationFrame(frame);
+  })();
+}
+
+/* ---------- Число e ---------- */
+let eTouched=false;
+function setE(v){
+  const n=Math.round(Math.pow(10,v)), val=Math.pow(1+1/n,n);
+  $('eVal').textContent = val.toFixed(6);
+  $('eFill').style.width = ((val-1)/(Math.E-1)*100)+'%';
+  $('eInfo').textContent = `n = ${n.toLocaleString('ru-RU')} · до e осталось ${(Math.E-val).toFixed(6)}`;
+}
+$('eRange').oninput=e=>{eTouched=true; setE(+e.target.value);};
+function eAuto(t){
+  eTouched=false; const s=performance.now();
+  (function f(now){
+    if(t!==tok||eTouched) return;
+    const p=Math.min((now-s)/4500,1), v=6*p*p*(3-2*p);
+    $('eRange').value=v; setE(v);
+    if(p<1) requestAnimationFrame(f);
+  })(s);
+}
+setE(0);
+
+/* ---------- Монеты ---------- */
+let hist=[], coinTotal=0, coinHeads=0;
+const mk=()=>`<div class="in"><div class="f"><b>★</b><small>ОРЁЛ</small></div><div class="f t"><b>1</b><small>РЕШКА</small></div></div><div class="sh"></div>`;
+
+function toss(n){
+  const res=[]; for(let i=0;i<n;i++){ const h=Math.random()<.5; res.push(h); coinTotal++; if(h) coinHeads++; hist.push(coinHeads/coinTotal*100); }
+  const shown=res.slice(-10), area=$('coins'); area.innerHTML='';
+  shown.forEach((h,i)=>{
+    const c=document.createElement('div'); c.className='c3'; c.innerHTML=mk(); area.appendChild(c);
+    const a=1080+(h?0:180), inn=c.firstChild, d=1000+Math.random()*400, dl=i*70;
+    inn.animate([{transform:'translateY(0) rotateY(0deg)'},{transform:`translateY(-120px) rotateY(${a/2}deg)`,offset:.5},{transform:`translateY(0) rotateY(${a}deg)`}],{duration:d,delay:dl,easing:'cubic-bezier(.3,.6,.4,1)',fill:'both'});
+    c.querySelector('.sh').animate([{transform:'scale(1)',opacity:1},{transform:'scale(.4)',opacity:.3,offset:.5},{transform:'scale(1)',opacity:1}],{duration:d,delay:dl,fill:'both'});
+  });
+  const rate=coinHeads/coinTotal*100;
+  $('total').textContent=coinTotal; $('heads').textContent=coinHeads; $('rate').textContent=rate.toFixed(1)+'%';
+  $('coinFill').style.width=rate+'%';
+  $('coinResult').textContent=`Частота орла: ${rate.toFixed(1)}%. Теоретическая вероятность: 50%.`;
+  drawLLN();
+}
+function resetCoins(){ hist=[];coinTotal=coinHeads=0; $('coins').innerHTML=''; ['total','heads'].forEach(i=>$(i).textContent=0); $('rate').textContent='0%'; $('coinFill').style.width=0; drawLLN(); }
+function drawLLN(){
+  const c=$('lln'), x=c.getContext('2d'), W=c.width, H=c.height, Y=v=>H-8-(v/100)*(H-16);
+  x.clearRect(0,0,W,H);
+  x.setLineDash([6,6]); x.strokeStyle='#61e6ef99'; x.lineWidth=1.5; x.beginPath(); x.moveTo(0,Y(50)); x.lineTo(W,Y(50)); x.stroke(); x.setLineDash([]);
+  x.fillStyle='#61e6ef'; x.font='12px sans-serif'; x.fillText('50%',6,Y(50)-6);
+  if(!hist.length) return;
+  const n=Math.max(hist.length,20);
+  x.beginPath(); hist.forEach((v,i)=>{const px=(i+1)/n*(W-10); i?x.lineTo(px,Y(v)):x.moveTo(px,Y(v));});
+  x.strokeStyle='#ffbd59'; x.lineWidth=2.5; x.shadowColor='#ffbd59'; x.shadowBlur=10; x.stroke(); x.shadowBlur=0;
+}
+
+/* ---------- Брахистохрона ---------- */
+const A=[30,30], B=[390,240], G=200;
+const ratio=(B[0]-A[0])/(B[1]-A[1]);
+let lo=.01, hi=Math.PI; for(let i=0;i<60;i++){ const m=(lo+hi)/2; ((m-Math.sin(m))/(1-Math.cos(m))<ratio)?lo=m:hi=m; }
+const TH=lo, R=(B[1]-A[1])/(1-Math.cos(TH)), Tc=TH*Math.sqrt(R/G);
+const L=Math.hypot(B[0]-A[0],B[1]-A[1]), Tl=Math.sqrt(2*L/(G*(B[1]-A[1])/L));
+function drawBrach(tc,tl){
+  const c=$('brach'), x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height);
+  const cyc=th=>[A[0]+R*(th-Math.sin(th)), A[1]+R*(1-Math.cos(th))];
+  x.lineWidth=2;
+  x.strokeStyle='#61e6ef66'; x.beginPath(); x.moveTo(...A); x.lineTo(...B); x.stroke();
+  x.strokeStyle='#ffbd5999'; x.beginPath(); for(let i=0;i<=60;i++){const p=cyc(TH*i/60); i?x.lineTo(...p):x.moveTo(...p);} x.stroke();
+  const th=Math.min(tc/Tc,1)*TH, pc=cyc(th), s=Math.min(tl/Tl,1), pl=[A[0]+(B[0]-A[0])*s*s, A[1]+(B[1]-A[1])*s*s];
+  [[pc,'#ffbd59'],[pl,'#61e6ef']].forEach(([p,col])=>{ x.fillStyle=col; x.shadowColor=col; x.shadowBlur=16; x.beginPath(); x.arc(p[0],p[1],9,0,7); x.fill(); });
+  x.shadowBlur=0; x.fillStyle='#fff'; x.font='12px sans-serif'; x.fillText('A',A[0]-16,A[1]); x.fillText('B',B[0]+8,B[1]);
+}
+function race(){
+  const t=++tok, s=performance.now(); $('raceInfo').textContent='Гонка идёт…';
+  (function f(now){
+    if(t!==tok) return;
+    const e=(now-s)/1000; drawBrach(e,e);
+    if(e<Tl+.1) requestAnimationFrame(f);
+    else $('raceInfo').textContent=`Циклоида: ${Tc.toFixed(2)} с, прямая: ${Tl.toFixed(2)} с. Кривая быстрее, хотя длиннее!`;
+  })(s);
+}
+
+/* ---------- Труба Бернулли ---------- */
+function pipe(t){
+  const c=$('pipe'), x=c.getContext('2d'), W=c.width, H=c.height, H0=130, H1=48, mid=H/2;
+  const w=px=>H0-(H0-H1)*Math.exp(-Math.pow((px-W/2)/110,2));
+  const P=Array.from({length:70},()=>({x:Math.random()*W,f:Math.random()*1.8-.9}));
+  (function f(){
+    if(t!==tok) return;
+    x.clearRect(0,0,W,H);
+    x.beginPath(); for(let px=0;px<=W;px+=8) px?x.lineTo(px,mid-w(px)/2):x.moveTo(px,mid-w(px)/2);
+    for(let px=W;px>=0;px-=8) x.lineTo(px,mid+w(px)/2);
+    x.closePath(); x.fillStyle='rgba(97,230,239,.07)'; x.fill(); x.strokeStyle='#aab2cc'; x.lineWidth=2.5; x.stroke();
+    P.forEach(p=>{
+      const sp=1.6*H0/w(p.x); p.x+=sp; if(p.x>W){p.x=0;p.f=Math.random()*1.8-.9;}
+      const y=mid+p.f*w(p.x)/2, k=Math.min((sp-1.6)/2.4,1);
+      x.fillStyle=`hsl(${190-k*140},95%,${55+k*20}%)`; x.shadowColor=x.fillStyle; x.shadowBlur=8;
+      x.beginPath(); x.arc(p.x,y,3,0,7); x.fill();
+    });
+    x.shadowBlur=0; x.fillStyle='#fff'; x.font='12px sans-serif';
+    x.fillText('медленно, давление выше',16,18); x.fillText('быстро, давление ниже',W/2-62,H-8);
+    requestAnimationFrame(f);
+  })();
+}
+
+/* ---------- Вклад ---------- */
+function growMoney(){
+  const ch=$('growthChart'), res=$('moneyResult'); ch.innerHTML='';
+  for(let i=1;i<=20;i++){
+    const b=document.createElement('i'); ch.appendChild(b);
+    setTimeout(()=>b.style.height=(Math.exp(i/20)/Math.E*100)+'%', i*60);
+  }
+  const s=performance.now();
+  (function a(now){
+    const p=Math.min((now-s)/1300,1);
+    res.textContent = p<1 ? `Текущая сумма: ${(100*Math.exp(p)).toFixed(2)} ₽` : `Через год: ${(100*Math.E).toFixed(2)} ₽`;
+    if(p<1) requestAnimationFrame(a);
+  })(s);
+}
+
+/* ---------- Кубики ---------- */
+const F='⚀⚁⚂⚃⚄⚅';
+function rollDice(){
+  const area=$('dice'), res=$('diceResult'); let n=0;
+  const iv=setInterval(()=>{
+    n++; const v=[0,0,0,0].map(()=>Math.floor(Math.random()*6));
+    area.innerHTML=v.map(i=>`<span class="die${n>9&&i==5?' six':''}">${F[i]}</span>`).join('');
+    if(n>9){ clearInterval(iv); const s=v.filter(i=>i==5).length;
+      res.textContent = s ? `🎉 Выпала шестёрка! Количество шестёрок: ${s}.` : 'В этот раз шестёрок нет. Попробуй ещё раз!'; }
+  },60);
+}
+function rollMany(){
+  let ok=0; for(let i=0;i<1000;i++){ for(let j=0;j<4;j++) if(Math.random()<1/6){ok++;break;} }
+  $('diceResult').textContent=`Из 1000 серий шестёрка была в ${ok} (${(ok/10).toFixed(1)}%). Теория: 51,8%.`;
+}
+
+go(0);
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

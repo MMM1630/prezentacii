@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Культура делового общения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Literata:opsz,wght@7..72,600;7..72,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F7; --ink:#13202C; --muted:#566574; --teal:#0E7C7B; --amber:#F2A93B;
+  --panel:#FFFFFF; --line:rgba(19,32,44,.14); --accent:#0E7C7B;
+  --serif:'Literata',Georgia,'Times New Roman',serif;
+  --sans:'Golos Text','Segoe UI',system-ui,sans-serif;
+}
+body.dark{
+  --paper:#0B2A33; --ink:#EAF2F3; --muted:#9FB8BD; --panel:rgba(255,255,255,.07);
+  --line:rgba(234,242,243,.22); --accent:#3FC1BE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);hyphens:auto;transition:background .5s ease,color .5s ease}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+body.dark :focus-visible{outline-color:var(--amber)}
+
+/* ---------- каркас ---------- */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(72px,10vh,110px) clamp(22px,7vw,110px) clamp(36px,6vh,70px);
+  opacity:0;visibility:hidden;overflow-y:auto;
+  transition:opacity .5s ease,visibility 0s linear .5s;
+}
+.slide.active{opacity:1;visibility:visible;transition-delay:0s}
+
+.progress{position:fixed;top:0;left:0;right:0;height:5px;background:var(--line);z-index:20}
+.progress i{display:block;height:100%;transform-origin:left;transform:scaleX(.09);
+  background:linear-gradient(90deg,var(--teal),var(--amber));transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.hud{position:fixed;top:18px;left:clamp(22px,4vw,48px);right:clamp(22px,4vw,48px);z-index:15;
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.cnt{font-weight:700;font-size:.9rem;color:var(--muted)}
+.hud nav{display:flex;gap:8px;pointer-events:auto}
+.hud button{width:40px;height:40px;display:grid;place-items:center;cursor:pointer;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.hud button:hover{background:var(--amber);color:#13202C;border-color:var(--amber)}
+.hud svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- типографика ---------- */
+.big{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,7vw,6rem);line-height:1;letter-spacing:-.02em}
+.slide h2{font-family:var(--serif);font-weight:800;font-size:clamp(1.8rem,4vw,3.4rem);line-height:1.08;
+  letter-spacing:-.015em;margin-bottom:clamp(1.2rem,4vh,2.2rem)}
+.lead{font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.55;color:var(--muted);max-width:28em;margin-top:1.3rem}
+.hint{font-size:.95rem;color:var(--muted);margin-top:1.2rem}
+.t{display:block;overflow:hidden;padding-bottom:.14em}
+.t>span{display:block;transform:translateY(110%)}
+.a{opacity:0}
+mark{color:inherit;background:linear-gradient(var(--amber),var(--amber)) no-repeat 0 94%/0% .3em}
+
+/* ---------- анимации ---------- */
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes rowin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes sweep{to{background-size:100% .3em}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes drawY{to{transform:scaleY(1)}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes dim{to{color:var(--muted)}}
+
+.slide.active .t>span{animation:rise .85s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*1s + .1s)}
+.slide.active .a{animation:fade .7s ease forwards;animation-delay:calc(var(--d,0)*1s + .3s)}
+.slide.active mark{animation:sweep .6s ease forwards;animation-delay:calc(var(--d,0)*1s)}
+
+.slide.leaving .t>span{animation:none;transform:none}
+.slide.leaving :is(.a,.ln,.rows li,.part,.ev){animation:none;opacity:1;transform:none;clip-path:none}
+.slide.leaving mark{animation:none;background-size:100% .3em}
+.slide.leaving .ev .n{animation:none;transform:scale(1)}
+.slide.leaving .tl-line{animation:none;transform:none}
+.slide.leaving .mistakes span::after{animation:none;transform:none}
+.slide.leaving .mistakes span{animation:none;color:var(--muted)}
+
+/* ---------- 1. титул + письмо ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.mail{background:#fff;color:#13202C;border-radius:14px;overflow:hidden;width:min(100%,470px);justify-self:end;
+  box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mail-top{background:#E4EBEF;padding:.7rem 1.1rem;font-weight:700;font-size:.9rem}
+.fld{padding:.6rem 1.1rem;border-bottom:1px solid #E4EBEF;font-size:.98rem}
+.fld em{font-style:normal;color:#5B6A77;margin-right:.5rem}
+.mail-body{padding:1.1rem 1.1rem 1.4rem;font-size:1.02rem;line-height:1.55}
+.mail-body p{margin-bottom:.8rem}
+.ln{clip-path:inset(0 100% 0 0)}
+.slide.active .ln{animation:wipe .8s ease forwards;animation-delay:calc(.9s + var(--i)*.85s)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.mail{justify-self:start}}
+
+/* ---------- 2. что такое ---------- */
+.def{font-size:clamp(1.15rem,2.1vw,1.7rem);line-height:1.5;max-width:34em;margin-bottom:clamp(1.4rem,4vh,2.4rem)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem clamp(1.2rem,4vw,3rem)}
+.feat div{border-left:4px solid var(--teal);padding:.2rem 0 .2rem 1rem}
+.feat b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(1.1rem,1.8vw,1.4rem);margin-bottom:.25rem}
+.feat span{color:var(--muted);font-size:clamp(.95rem,1.35vw,1.15rem);line-height:1.45}
+@media(max-width:700px){.feat{grid-template-columns:1fr}}
+
+/* ---------- 3. формы ---------- */
+.forms{display:grid;grid-template-columns:minmax(210px,300px) 1fr;gap:clamp(1.2rem,4vw,3rem)}
+.flist{display:flex;flex-direction:column;gap:8px}
+.fbtn{cursor:pointer;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:.8rem 1rem;font-weight:700;transition:background .2s,color .2s,transform .2s}
+.fbtn:hover{transform:translateX(4px)}
+.fbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.fpanel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(1.2rem,3vw,2.2rem);align-self:start}
+.fpanel h3{font-family:var(--serif);font-weight:800;font-size:clamp(1.4rem,2.6vw,2.2rem);margin-bottom:.7rem}
+.fpanel p{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.55}
+.fpanel .rule{margin-top:1.1rem;border-left:4px solid var(--amber);padding-left:.9rem;color:var(--muted)}
+.fpanel .sw{display:block;animation:swap .45s ease}
+@media(max-width:760px){.forms{grid-template-columns:1fr}.flist{flex-direction:row;flex-wrap:wrap}}
+
+/* ---------- 4. принципы ---------- */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:8px;padding:1.1rem 1.2rem 1.3rem}
+.pc:nth-child(even){border-top-color:var(--amber)}
+.pc b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(1.1rem,1.7vw,1.4rem);margin-bottom:.35rem}
+.pc span{color:var(--muted);font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.45}
+@media(max-width:900px){.pr{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.pr{grid-template-columns:1fr}}
+
+/* ---------- 5. таймлайн ---------- */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:clamp(1.2rem,4vh,2.4rem);padding-top:2.7rem}
+.tl-line{position:absolute;top:.8rem;left:0;right:0;height:2px;background:var(--line);transform-origin:left;transform:scaleX(0)}
+.tl-line::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--teal),var(--amber))}
+.slide.active .tl-line{animation:draw 1.8s .4s cubic-bezier(.6,.1,.2,1) forwards}
+.ev{position:relative;opacity:0}
+.ev .n{position:absolute;top:-2.7rem;left:0;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.9rem;transform:scale(0)}
+.slide.active .ev{animation:fade .7s ease forwards;animation-delay:calc(.5s + var(--i)*.32s)}
+.slide.active .ev .n{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(.5s + var(--i)*.32s)}
+.ev h3{font-family:var(--serif);font-weight:800;font-size:clamp(1.1rem,1.7vw,1.4rem);margin-bottom:.4rem}
+.ev p{color:var(--muted);font-size:clamp(.92rem,1.2vw,1.05rem);line-height:1.5}
+@media(max-width:860px){
+  .tl{grid-template-columns:1fr;padding-top:0;padding-left:2.8rem;gap:1.4rem}
+  .tl-line{top:0;bottom:0;left:.8rem;right:auto;width:2px;height:auto;transform-origin:top;transform:scaleY(0)}
+  .slide.active .tl-line{animation-name:drawY}
+  .ev .n{top:0;left:-2.8rem}
+}
+
+/* ---------- 6. невербалика ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{perspective:900px;background:none;border:0;cursor:pointer;height:clamp(150px,24vh,200px);text-align:left}
+.inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:1rem 1.1rem;
+  border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line)}
+.front{background:var(--panel)}
+.front b{font-family:var(--serif);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.8rem)}
+.front small{color:var(--muted);font-size:.9rem}
+.back{transform:rotateY(180deg);background:var(--teal);border-color:var(--teal);color:#fff;justify-content:center;
+  font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.5}
+.card:hover .front{border-color:var(--teal)}
+
+/* ---------- 7. письмо ---------- */
+.letter{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.part{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:6px;
+  padding:.65rem 1rem;margin-bottom:.55rem;opacity:0}
+.part:nth-child(even){border-left-color:var(--amber)}
+.slide.active .part{animation:rowin .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.14s)}
+.part b{display:block;font-family:var(--serif);font-weight:800;font-size:1.1rem}
+.part span{color:var(--muted);font-size:1rem;line-height:1.4}
+.rules{list-style:none}
+.rules li{display:flex;gap:.8rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--line);
+  font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.45}
+.rules li::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--amber);transform:translateY(-.05em)}
+@media(max-width:820px){.letter{grid-template-columns:1fr}}
+
+/* ---------- 8, 9. колонки ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,4vw,3rem)}
+.col h3{font-family:var(--serif);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.8rem);padding-bottom:.7rem;border-bottom:3px solid var(--teal)}
+.col.b h3{border-color:var(--amber)}
+.rows{list-style:none}
+.rows li{padding:.75rem 0;border-bottom:1px solid var(--line);font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.45;opacity:0}
+.slide.active .rows li{animation:rowin .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.4s + var(--i)*.13s)}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+
+.law{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:1.1rem}
+.seg button{cursor:pointer;border:0;background:none;border-radius:7px;padding:.6rem 1.1rem;font-weight:700;transition:background .25s,color .25s}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.bigmsg{border-radius:14px;padding:1.3rem 1.5rem;font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2.2vw,1.8rem);
+  line-height:1.4;min-height:8rem;display:flex;align-items:center;transition:background .3s,color .3s}
+.bigmsg.bad{background:#FBDCD7;color:#5A1A12}
+.bigmsg.good{background:#D2EFEC;color:#0A3F3E}
+.bigmsg span.sw{animation:swap .45s ease}
+.btn{margin-top:1.1rem;cursor:pointer;border:0;background:var(--teal);color:#fff;font-weight:700;
+  border-radius:10px;padding:.85rem 1.4rem;transition:transform .2s,background .2s}
+.btn:hover{background:#0A5958}.btn:active{transform:scale(.97)}
+@media(max-width:820px){.law{grid-template-columns:1fr}}
+
+/* ---------- 10. ошибки ---------- */
+.mistakes{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(1.5rem,4vw,3rem)}
+.mistakes li{padding:.95rem 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:600;font-size:clamp(1.1rem,1.8vw,1.5rem);line-height:1.3}
+.mistakes span{position:relative;display:inline-block}
+.mistakes span::after{content:"";position:absolute;left:-2%;top:54%;height:.1em;width:104%;background:var(--amber);transform:scaleX(0);transform-origin:left}
+.slide.active .mistakes span{animation:dim .4s forwards;animation-delay:calc(1s + var(--i)*.45s)}
+.slide.active .mistakes span::after{animation:draw .45s ease forwards;animation-delay:calc(.9s + var(--i)*.45s)}
+@media(max-width:700px){.mistakes{grid-template-columns:1fr}}
+
+/* ---------- 11. финал ---------- */
+.end-list{list-style:none;max-width:46rem;margin-top:.4rem}
+.end-list li{border-left:4px solid var(--amber);padding:.2rem 0 .2rem 1rem;margin-bottom:.9rem;font-size:clamp(1.05rem,1.8vw,1.45rem);line-height:1.45}
+.sign{margin-top:1.4rem;font-family:var(--serif);font-weight:600;font-size:clamp(1.1rem,2vw,1.6rem);color:var(--accent)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;
+    animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body class="dark">
+
+<div class="progress"><i id="bar"></i></div>
+<header class="hud">
+  <span class="cnt" id="cnt">1 / 11</span>
+  <nav>
+    <button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</header>
+
+<main class="deck">
+
+  <!-- 1. Титул -->
+  <section class="slide dark active">
+    <div class="hero">
+      <div>
+        <h1 class="big">
+          <span class="t"><span style="--d:.1">Культура</span></span>
+          <span class="t"><span style="--d:.25">делового</span></span>
+          <span class="t"><span style="--d:.4">общения</span></span>
+        </h1>
+        <p class="lead a" style="--d:.7">Как говорить, писать и вести себя так, чтобы вам доверяли.</p>
+        <p class="hint a" style="--d:.9">Выполнил: Ваше имя</p>
+      </div>
+      <div class="mail" aria-hidden="true">
+        <div class="mail-top">Новое письмо</div>
+        <div class="fld ln" style="--i:0"><em>Кому:</em>А. С. Ковалёва</div>
+        <div class="fld ln" style="--i:1"><em>Тема:</em><mark style="--d:2.3">Согласование времени встречи</mark></div>
+        <div class="mail-body">
+          <p class="ln" style="--i:2"><mark style="--d:3.1">Здравствуйте, Анна Сергеевна!</mark></p>
+          <p class="ln" style="--i:3">Предлагаю провести встречу в четверг в 15:00. Она займёт <mark style="--d:4">30 минут</mark>. Подойдёт ли вам это время?</p>
+          <p class="ln" style="--i:4">С уважением,<br>Иван Петров</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Что такое -->
+  <section class="slide">
+    <h2 class="t"><span>Что такое деловое общение</span></h2>
+    <p class="def a" style="--d:.3">Взаимодействие людей в профессиональной сфере ради общего результата: решить задачу, согласовать план, заключить договор.</p>
+    <div class="feat">
+      <div class="a" style="--d:.5"><b>У него есть цель</b><span>Разговор нужен для дела, а не ради самого разговора.</span></div>
+      <div class="a" style="--d:.65"><b>Оно регламентировано</b><span>Есть правила, роли и деловой этикет.</span></div>
+      <div class="a" style="--d:.8"><b>Оно официально</b><span>Сдержанный тон, обращение на «вы», уважение к статусу.</span></div>
+      <div class="a" style="--d:.95"><b>Оно ответственно</b><span>Сказанное и написанное создаёт обязательства.</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Формы -->
+  <section class="slide">
+    <h2 class="t"><span>Формы делового общения</span></h2>
+    <div class="forms">
+      <div class="flist a" style="--d:.3" id="flist"></div>
+      <div class="fpanel a" style="--d:.45" id="fpanel"></div>
+    </div>
+    <p class="hint a" style="--d:.8">Выберите форму слева, чтобы прочитать о ней</p>
+  </section>
+
+  <!-- 4. Принципы -->
+  <section class="slide">
+    <h2 class="t"><span>Принципы делового общения</span></h2>
+    <div class="pr">
+      <div class="pc a" style="--d:.3"><b>Вежливость и тактичность</b><span>Уважительный тон даже тогда, когда вы не согласны.</span></div>
+      <div class="pc a" style="--d:.42"><b>Пунктуальность</b><span>Время партнёра ценно. Приходите заранее, об опоздании предупреждайте.</span></div>
+      <div class="pc a" style="--d:.54"><b>Компетентность</b><span>Знайте предмет разговора и готовьтесь к нему заранее.</span></div>
+      <div class="pc a" style="--d:.66"><b>Ответственность</b><span>Обещали — выполните. Не успеваете — скажите заранее.</span></div>
+      <div class="pc a" style="--d:.78"><b>Конфиденциальность</b><span>Не разглашайте служебную информацию и чужие тайны.</span></div>
+      <div class="pc a" style="--d:.9"><b>Ясность и краткость</b><span>Говорите по делу, без лишних слов и двусмысленности.</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Первое впечатление -->
+  <section class="slide">
+    <h2 class="t"><span>Первая встреча по шагам</span></h2>
+    <div class="tl">
+      <div class="tl-line"></div>
+      <div class="ev" style="--i:0"><span class="n">1</span><h3>Приветствие</h3><p>Первым здоровается тот, кто входит или подходит, а также младший по положению.</p></div>
+      <div class="ev" style="--i:1"><span class="n">2</span><h3>Представление</h3><p>Младшего представляют старшему, сотрудника компании — клиенту. Назовите имя, должность, организацию.</p></div>
+      <div class="ev" style="--i:2"><span class="n">3</span><h3>Рукопожатие</h3><p>Руку первым протягивает старший по положению. Хват уверенный, без давления, взгляд в лицо.</p></div>
+      <div class="ev" style="--i:3"><span class="n">4</span><h3>Визитка</h3><p>Подавайте лицом к собеседнику. Полученную прочтите и уберите аккуратно.</p></div>
+      <div class="ev" style="--i:4"><span class="n">5</span><h3>Начало беседы</h3><p>Короткий нейтральный разговор, затем переход к делу.</p></div>
+    </div>
+  </section>
+
+  <!-- 6. Невербалика -->
+  <section class="slide">
+    <h2 class="t"><span>Язык тела в деловой беседе</span></h2>
+    <div class="cards">
+      <button class="card a" style="--d:.3"><span class="inner"><span class="face front"><b>Взгляд</b><small>нажмите</small></span><span class="face back">Смотрите в лицо собеседнику, но не сверлите его взглядом.</span></span></button>
+      <button class="card a" style="--d:.4"><span class="inner"><span class="face front"><b>Осанка</b><small>нажмите</small></span><span class="face back">Прямая спина и расслабленные плечи показывают уверенность.</span></span></button>
+      <button class="card a" style="--d:.5"><span class="inner"><span class="face front"><b>Жесты</b><small>нажмите</small></span><span class="face back">Спокойные и открытые. Не показывайте пальцем и не теребите предметы.</span></span></button>
+      <button class="card a" style="--d:.6"><span class="inner"><span class="face front"><b>Мимика</b><small>нажмите</small></span><span class="face back">Доброжелательное выражение лица, улыбка по ситуации.</span></span></button>
+      <button class="card a" style="--d:.7"><span class="inner"><span class="face front"><b>Дистанция</b><small>нажмите</small></span><span class="face back">Держитесь на комфортном расстоянии: в деловой беседе обычно около метра и больше.</span></span></button>
+      <button class="card a" style="--d:.8"><span class="inner"><span class="face front"><b>Голос</b><small>нажмите</small></span><span class="face back">Ровный темп, умеренная громкость, чёткая дикция.</span></span></button>
+    </div>
+  </section>
+
+  <!-- 7. Письмо -->
+  <section class="slide">
+    <h2 class="t"><span>Деловое письмо</span></h2>
+    <div class="letter">
+      <div>
+        <div class="part" style="--i:0"><b>Тема</b><span>Коротко и конкретно: о чём письмо.</span></div>
+        <div class="part" style="--i:1"><b>Обращение</b><span>По имени и отчеству, с приветствием.</span></div>
+        <div class="part" style="--i:2"><b>Суть</b><span>Одна мысль в абзаце, без лишних подробностей.</span></div>
+        <div class="part" style="--i:3"><b>Просьба или вывод</b><span>Что нужно от адресата и к какому сроку.</span></div>
+        <div class="part" style="--i:4"><b>Подпись</b><span>«С уважением», имя, должность, контакты.</span></div>
+      </div>
+      <ul class="rules">
+        <li class="a" style="--d:.7">Проверьте ошибки и вложения перед отправкой</li>
+        <li class="a" style="--d:.85">Отвечайте в разумный срок</li>
+        <li class="a" style="--d:1">Без капслока и лишних восклицательных знаков</li>
+        <li class="a" style="--d:1.15">«Ответить всем» — только когда это действительно нужно</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Телефон и онлайн -->
+  <section class="slide">
+    <h2 class="t"><span>Телефон и онлайн-встречи</span></h2>
+    <div class="cols">
+      <div class="col">
+        <h3>Телефонный разговор</h3>
+        <ul class="rows">
+          <li style="--i:0">Представьтесь и назовите организацию</li>
+          <li style="--i:1">Спросите, удобно ли сейчас говорить</li>
+          <li style="--i:2">Говорите чётко и не торопясь</li>
+          <li style="--i:3">В конце подведите итог договорённостей</li>
+          <li style="--i:4">Звоните в рабочее время</li>
+        </ul>
+      </div>
+      <div class="col b">
+        <h3>Онлайн-встреча</h3>
+        <ul class="rows">
+          <li style="--i:5">Заходите заранее и проверьте звук и камеру</li>
+          <li style="--i:6">Выключайте микрофон, когда не говорите</li>
+          <li style="--i:7">Не отвлекайтесь на посторонние дела</li>
+          <li style="--i:8">Заранее определите повестку и время</li>
+          <li style="--i:9">Отправьте итоги встречи письмом</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Слушать и спорить -->
+  <section class="slide">
+    <h2 class="t"><span>Слушать и разрешать разногласия</span></h2>
+    <div class="law">
+      <div class="a" style="--d:.3">
+        <div class="seg" id="seg">
+          <button class="on" data-m="bad">Обвинение</button>
+          <button data-m="good">Я-сообщение</button>
+        </div>
+        <div class="bigmsg bad" id="msgText"><span class="sw">Ты опять сорвал сроки!</span></div>
+        <button class="btn" id="msgNext">Следующая фраза</button>
+      </div>
+      <ul class="rules">
+        <li class="a" style="--d:.6">Не перебивайте: дайте договорить до конца</li>
+        <li class="a" style="--d:.8">Уточняйте и перефразируйте, чтобы убедиться, что поняли верно</li>
+        <li class="a" style="--d:1">Говорите о проблеме, а не о личности человека</li>
+        <li class="a" style="--d:1.2">Ищите решение, которое устроит обе стороны</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10. Ошибки -->
+  <section class="slide">
+    <h2 class="t"><span>Чего лучше избегать</span></h2>
+    <ul class="mistakes">
+      <li><span style="--i:0">Опоздание без предупреждения</span></li>
+      <li><span style="--i:1">Перебивание собеседника</span></li>
+      <li><span style="--i:2">Телефон в руках во время беседы</span></li>
+      <li><span style="--i:3">Резкий тон и грубость</span></li>
+      <li><span style="--i:4">Фамильярность и «ты» без разрешения</span></li>
+      <li><span style="--i:5">Письма с ошибками и без темы</span></li>
+    </ul>
+    <p class="sign a" style="--d:3.8">Вместо этого: уважение ко времени, словам и людям.</p>
+  </section>
+
+  <!-- 11. Финал -->
+  <section class="slide dark">
+    <h2 class="big t" style="font-size:clamp(2.2rem,6.2vw,5.2rem);margin-bottom:1.2rem"><span>Спасибо за внимание!</span></h2>
+    <ul class="end-list">
+      <li class="a" style="--d:.5">Деловое общение подчинено цели и держится на уважении к собеседнику.</li>
+      <li class="a" style="--d:.65">Этикет — это пунктуальность, вежливость, ясная речь и аккуратная переписка.</li>
+      <li class="a" style="--d:.8">Культура общения — часть профессиональной репутации.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.getElementById('bar'), cnt = document.getElementById('cnt');
+  let i = 0;
+
+  /* ---- формы делового общения ---- */
+  const FORMS = [
+    ['Деловая беседа', 'Разговор двух или нескольких людей, цель которого — обсудить вопрос и принять решение.', 'Подготовьте цель и вопросы заранее и дайте собеседнику высказаться.'],
+    ['Совещание', 'Коллективное обсуждение рабочих задач: есть повестка, регламент и итоговое решение.', 'Начинайте и заканчивайте вовремя, фиксируйте решения.'],
+    ['Переговоры', 'Поиск решения, которое устроит обе стороны, когда их интересы совпадают не полностью.', 'Выясняйте интересы сторон и ищите компромисс, а не победу любой ценой.'],
+    ['Телефонный разговор', 'Общение без зрительного контакта: всё держится на голосе, интонации и чёткости.', 'Представьтесь, спросите, удобно ли говорить, и подведите итог.'],
+    ['Деловая переписка', 'Письма и сообщения, которые фиксируют договорённости и остаются как документ.', 'Ясная тема, вежливое обращение, краткость и отсутствие ошибок.'],
+    ['Публичное выступление', 'Доклад или презентация перед аудиторией: нужно удержать внимание и донести главное.', 'Продумайте структуру, говорите уверенно и укладывайтесь во время.']
+  ];
+  const flist = document.getElementById('flist'), fpanel = document.getElementById('fpanel');
+  flist.innerHTML = FORMS.map((f, k) => `<button class="fbtn${k ? '' : ' on'}" data-k="${k}">${f[0]}</button>`).join('');
+  function showForm(k) {
+    [...flist.children].forEach((b, n) => b.classList.toggle('on', n === k));
+    const f = FORMS[k];
+    fpanel.innerHTML = `<span class="sw"><h3>${f[0]}</h3><p>${f[1]}</p><p class="rule">${f[2]}</p></span>`;
+  }
+  flist.addEventListener('click', e => { const b = e.target.closest('.fbtn'); if (b) showForm(+b.dataset.k); });
+  showForm(0);
+
+  /* ---- карточки языка тела ---- */
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => c.classList.toggle('flip')));
+
+  /* ---- обвинение → я-сообщение ---- */
+  const PAIRS = [
+    ['Ты опять сорвал сроки!', 'Меня беспокоят сроки. Давайте обсудим, как успеть.'],
+    ['Ты меня не слушаешь!', 'Мне важно, чтобы мою мысль услышали. Можно договорить?'],
+    ['Это бред, так не получится.', 'Я вижу риски в этом решении. Давайте их разберём.']
+  ];
+  const msgText = document.getElementById('msgText'), segBtns = [...document.querySelectorAll('#seg button')];
+  let pi = 0, mode = 'bad';
+  function renderMsg() {
+    msgText.className = 'bigmsg ' + mode;
+    msgText.innerHTML = `<span class="sw">${PAIRS[pi][mode === 'bad' ? 0 : 1]}</span>`;
+    segBtns.forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+  }
+  segBtns.forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; renderMsg(); }));
+  document.getElementById('msgNext').addEventListener('click', () => { pi = (pi + 1) % PAIRS.length; renderMsg(); });
+
+  function enter(s) {
+    document.body.classList.toggle('dark', s.classList.contains('dark'));
+    s.querySelectorAll('.card.flip').forEach(c => c.classList.remove('flip'));
+    if (s.querySelector('#flist')) showForm(0);
+    if (s.querySelector('#msgText')) { pi = 0; mode = 'bad'; renderMsg(); }
+  }
+
+  /* ---- навигация ---- */
+  function go(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === i) return;
+    const old = slides[i];
+    old.classList.add('leaving');
+    old.classList.remove('active');
+    setTimeout(() => old.classList.remove('leaving'), 600);
+    i = n;
+    slides[i].classList.add('active');
+    slides[i].scrollTop = 0;
+    bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
+    cnt.textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+    enter(slides[i]);
+  }
+
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start > 1 && start <= slides.length) {
+    slides[0].classList.remove('active');
+    i = start - 1;
+    slides[i].classList.add('active');
+    cnt.textContent = `${i + 1} / ${slides.length}`;
+    enter(slides[i]);
+  }
+  bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
+
+  document.getElementById('next').onclick = () => go(i + 1);
+  document.getElementById('prev').onclick = () => go(i - 1);
+  const toggleFs = () => document.fullscreenElement
+    ? document.exitFullscreen()
+    : document.documentElement.requestFullscreen?.();
+  document.getElementById('fs').onclick = toggleFs;
+
+  addEventListener('keydown', e => {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f' || e.key.toLowerCase() === 'а') toggleFs();
+  });
+
+  let sx = 0, sy = 0;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

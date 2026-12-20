@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колебания, волны и звук в медицине</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1e;--bg2:#0f1730;--card:#131c36;--card2:#1a2547;--ink:#eef2ff;--muted:#9aa6c7;--line:rgba(255,255,255,.12);
+  --teal:#2dd4bf;--coral:#fb7185;--amber:#fbbf24;--violet:#a78bfa;--sky:#60a5fa;--skin:#f1c7a1;--nail:#f8dcc6;
+  --fs:clamp(16px,0.55vw + 13px,20px);
+  --r:20px;
+}
+[data-theme="light"]{
+  --bg:#f4f6fb;--bg2:#e9eef8;--card:#ffffff;--card2:#eef2f9;--ink:#0f172a;--muted:#51607a;--line:rgba(15,23,42,.13);
+  --teal:#0d9488;--coral:#e11d48;--amber:#d97706;--violet:#7c3aed;--sky:#2563eb;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;}
+body{
+  background:radial-gradient(1200px 600px at 85% -10%,color-mix(in srgb,var(--teal) 14%,transparent),transparent 60%),
+             radial-gradient(900px 500px at -10% 110%,color-mix(in srgb,var(--violet) 14%,transparent),transparent 60%),var(--bg);
+  color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:var(--fs);line-height:1.6;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+b,strong{font-weight:800}
+
+/* ---------- bars ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(12px,3vw,28px);z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-family:Unbounded,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 var(--coral);animation:ping 1.2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.tools{display:flex;gap:8px}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:18px;transition:.2s}
+.ib:hover{border-color:var(--teal)}
+.progress{position:fixed;left:0;top:58px;height:3px;background:linear-gradient(90deg,var(--teal),var(--violet));z-index:21;transition:width .4s}
+.navbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:20;
+  padding:8px;border-radius:999px;background:color-mix(in srgb,var(--card) 85%,transparent);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.nb{height:46px;min-width:46px;padding:0 18px;border-radius:999px;border:none;background:var(--card2);font-weight:800;font-size:16px;transition:.2s}
+.nb.next{background:var(--teal);color:#04131a}
+.nb:disabled{opacity:.35;cursor:default}
+.count{font-weight:800;font-size:15px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- slides ---------- */
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:84px clamp(16px,5vw,72px) 110px;
+  opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease,visibility .45s;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.slide.left{transform:translateX(-40px)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.inner{max-width:1240px;margin:0 auto;min-height:100%;display:grid;gap:clamp(18px,3vw,44px);align-content:center}
+@media (min-width:980px){.inner.split{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}}
+.active .rv{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);
+  background:color-mix(in srgb,var(--teal) 13%,transparent);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.6vw,74px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,46px);font-weight:700}
+h3{font-size:clamp(17px,1.4vw,21px);font-weight:700;margin-bottom:8px}
+p{margin:0 0 14px}
+.lead{font-size:calc(var(--fs) * 1.12);font-weight:600}
+.mut{color:var(--muted)}
+.hl{color:var(--teal);font-weight:800}
+.hc{color:var(--coral);font-weight:800}
+.ha{color:var(--amber);font-weight:800}
+.hv{color:var(--violet);font-weight:800}
+
+.box{border-radius:16px;padding:14px 18px;margin:12px 0;border-left:5px solid;background:var(--card)}
+.box .t{display:block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.simple{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))}
+.simple .t{color:var(--teal)}
+.life{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 9%,var(--card))}
+.life .t{color:var(--amber)}
+.mem{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 9%,var(--card))}
+.mem .t{color:var(--coral)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,1.6vw,22px)}
+.vis{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;position:relative}
+.vis canvas{display:block;width:100%;height:clamp(250px,44vh,440px)}
+.vis .cap{font-size:14px;color:var(--muted);margin:10px 4px 2px;line-height:1.5}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mini canvas{display:block;width:100%;height:140px;border-radius:12px;background:var(--card2);margin-bottom:12px}
+.mini p{font-size:15px;margin:0 0 6px}
+.mini .ex{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--card2);color:var(--muted);margin-bottom:8px}
+
+/* stats */
+.trio{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .big{font-family:Unbounded;font-size:28px;font-weight:800}
+.stat .nm{font-weight:800}
+.stat .q{font-size:14px;color:var(--muted)}
+.ctrl{display:grid;gap:12px;margin-top:12px}
+.ctrl label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-weight:700;font-size:15px;align-items:center}
+.ctrl output{font-family:Unbounded;font-size:15px;color:var(--teal)}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--teal);height:28px}
+.readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.readout span{background:var(--card2);border-radius:10px;padding:6px 10px;font-weight:700;font-size:14px}
+
+.status{margin-top:10px;padding:10px 14px;border-radius:12px;font-weight:800;background:var(--card2);transition:.3s}
+.status.hot{background:color-mix(in srgb,var(--coral) 22%,var(--card));color:var(--coral)}
+.status.ok{background:color-mix(in srgb,var(--teal) 16%,var(--card));color:var(--teal)}
+.status.warn{background:color-mix(in srgb,var(--amber) 18%,var(--card));color:var(--amber)}
+.status.bad{background:color-mix(in srgb,var(--coral) 22%,var(--card));color:var(--coral)}
+
+/* plan */
+.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.plan button{all:unset;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.2s}
+.plan button:hover{border-color:var(--teal);transform:translateY(-2px)}
+.plan .n{font-family:Unbounded;font-weight:800;font-size:22px;color:var(--teal);min-width:38px}
+.plan .x{font-weight:800;font-size:17px;line-height:1.3}
+.plan .x small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+
+/* freq scale */
+.fscale{display:flex;gap:4px;border-radius:16px;overflow:hidden;margin:6px 0 6px}
+.seg{border:none;padding:12px 6px;text-align:center;font-weight:800;font-size:clamp(11px,1.1vw,15px);line-height:1.25;color:#06121a;opacity:.55;transition:.25s;min-width:0}
+.seg small{font-weight:700;font-size:.85em;display:block;opacity:.85}
+.seg.on{opacity:1;transform:scaleY(1.04)}
+.s0{background:var(--violet)}.s1{background:var(--teal)}.s2{background:var(--sky)}.s3{background:var(--amber)}
+.ear{display:flex;font-size:13px;font-weight:700;color:var(--muted)}
+.ear span{border-top:2px dashed var(--teal);padding-top:4px;text-align:center}
+.finfo{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+
+/* methods */
+.meth{all:unset;cursor:pointer;display:block;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.2s}
+.meth:hover{border-color:var(--teal);transform:translateY(-3px)}
+.meth .em{font-size:36px;line-height:1}
+.meth h3{margin-top:10px}
+.meth p{font-size:15px;color:var(--muted);margin:0}
+
+/* svg common */
+.svgbox svg{width:100%;height:auto;max-height:46vh;display:block;margin:auto}
+.svgl{fill:var(--ink);font:700 13px Manrope,sans-serif}
+.svgm{fill:var(--muted);font:600 12px Manrope,sans-serif}
+.badge{fill:var(--teal)}
+.badget{fill:#04131a;font:800 13px Manrope,sans-serif}
+.parts{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.parts li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.parts .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#04131a;font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:2px}
+
+/* stethoscope */
+.metal{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
+.tube{fill:none;stroke:var(--violet);stroke-width:10;stroke-linecap:round}
+.flow{fill:none;stroke:var(--amber);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:4 14;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:36}}
+.swave{fill:none;stroke:var(--amber);stroke-width:2.5;transform-origin:280px 348px;animation:swv 1.6s ease-out infinite;opacity:0}
+.swave.d2{animation-delay:.53s}.swave.d3{animation-delay:1.06s}
+@keyframes swv{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}
+
+/* lungs */
+.lungs{transform-origin:150px 160px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.94)}42%{transform:scale(1.05)}}
+.lobe{fill:color-mix(in srgb,var(--coral) 55%,transparent);stroke:var(--coral);stroke-width:3}
+.airw{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;opacity:.75}
+.breathlbl{animation:bl 4s infinite}
+@keyframes bl{0%,40%{opacity:1}45%,95%{opacity:0}}
+.breathlbl2{animation:bl2 4s infinite}
+@keyframes bl2{0%,42%{opacity:0}48%,95%{opacity:1}100%{opacity:0}}
+
+/* heart tones */
+.tone{transition:.15s}
+.tone.lit{transform:scale(1.02);box-shadow:0 0 0 3px var(--coral)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--card2);font-weight:800;transition:.15s;margin:4px 6px 0 0}
+.pill.lit{background:var(--teal);color:#04131a}
+#diaL.lit{background:var(--violet);color:#0b0620}
+
+/* percussion */
+.skinb{fill:color-mix(in srgb,var(--coral) 16%,var(--card2))}
+.finger{fill:var(--skin);stroke:#c99a75;stroke-width:2}
+.nail{fill:var(--nail);stroke:#d8b293;stroke-width:1.5}
+.hammer{animation:tap 1.4s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes tap{0%,25%{transform:translateY(-10px)}42%{transform:translateY(26px)}50%{transform:translateY(26px)}70%,100%{transform:translateY(-10px)}}
+.rip{fill:none;stroke:var(--amber);stroke-width:3;transform-origin:207px 197px;animation:rip 1.4s linear infinite;opacity:0}
+.rip.b{animation-delay:.12s}
+@keyframes rip{0%,40%{transform:scale(.05);opacity:0}43%{opacity:1}100%{transform:scale(1);opacity:0}}
+.snd{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:14px}
+.snd .card{display:flex;flex-direction:column;gap:6px}
+.meter{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.meter span{width:104px}
+.meter i{width:16px;height:8px;border-radius:3px;background:var(--card2)}
+.meter i.on{background:var(--teal)}
+.play{margin-top:auto;border:none;border-radius:12px;padding:10px 12px;background:var(--card2);font-weight:800;font-size:15px;transition:.2s}
+.play:hover{background:var(--teal);color:#04131a}
+.tones{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tones button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:800}
+.tones button:hover{border-color:var(--teal);color:var(--teal)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700;margin:8px 4px 0}
+
+/* noise */
+.lst{margin:6px 0 0;padding-left:20px}
+.lst li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:var(--card2);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.sm{font-size:15px}
+.btn2{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 14px;font-weight:800;font-size:14px;margin-top:8px}
+
+/* piezo */
+.pz{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.pz svg{width:100%;height:auto;display:block}
+.crys{fill:color-mix(in srgb,var(--sky) 35%,var(--card2));stroke:var(--sky);stroke-width:3}
+.latt{stroke:var(--sky);stroke-width:1;opacity:.5}
+.plate{fill:var(--muted)}
+.press{animation:press 2.6s ease-in-out infinite}
+@keyframes press{0%,20%{transform:translateY(0)}45%,65%{transform:translateY(12px)}90%,100%{transform:translateY(0)}}
+.squeeze{transform-origin:110px 140px;animation:sq 2.6s ease-in-out infinite}
+@keyframes sq{0%,20%{transform:scaleY(1)}45%,65%{transform:scaleY(.875)}90%,100%{transform:scaleY(1)}}
+.chg{animation:chg 2.6s ease-in-out infinite;font:800 18px Manrope}
+@keyframes chg{0%,30%{opacity:0}45%,65%{opacity:1}85%,100%{opacity:0}}
+.bulb{fill:var(--amber);animation:chg 2.6s ease-in-out infinite}
+.wire{fill:none;stroke:var(--muted);stroke-width:2.5}
+.vib{transform-origin:110px 100px;animation:vib .12s linear infinite alternate}
+@keyframes vib{from{transform:scaleY(1)}to{transform:scaleY(.93)}}
+.uw{fill:none;stroke:var(--teal);stroke-width:3;animation:uw 1.2s linear infinite;opacity:0}
+.uw.d2{animation-delay:.4s}.uw.d3{animation-delay:.8s}
+@keyframes uw{0%{transform:translateY(0);opacity:1}100%{transform:translateY(50px);opacity:0}}
+.zap{fill:var(--amber);animation:zap .5s steps(2) infinite}
+@keyframes zap{50%{opacity:.25}}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:calc(var(--fs) * .95)}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--card2);border:2px solid var(--teal);color:var(--teal);font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:1px}
+
+/* flip cards */
+.qgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.qc{all:unset;cursor:pointer;perspective:1000px;display:block;min-height:200px}
+.qi{position:relative;width:100%;height:100%;min-height:200px;transition:transform .6s;transform-style:preserve-3d}
+.qc.flip .qi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:16px 18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.front{background:var(--card)}
+.front .qn{font-family:Unbounded;color:var(--teal);font-weight:800;font-size:14px}
+.front .qq{font-weight:800;font-size:18px;line-height:1.35}
+.front .hint{margin-top:auto;font-size:13px;color:var(--muted)}
+.back{background:color-mix(in srgb,var(--teal) 14%,var(--card));transform:rotateY(180deg);font-size:15px;line-height:1.5;overflow:auto}
+.back b{color:var(--teal)}
+
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800}
+.chain span{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:14px}
+.chain em{font-style:normal;color:var(--teal)}
+.cta{border:none;background:var(--teal);color:#04131a;font-weight:800;border-radius:14px;padding:14px 22px;font-size:17px;margin-top:10px}
+.hint-swipe{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;padding:2px 8px;font-weight:800;font-size:13px;background:var(--card)}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:none;overflow:auto;padding:76px clamp(16px,5vw,72px) 40px}
+.menu.open{display:block}
+.menu .grid{max-width:1100px;margin:0 auto}
+.menu button.mi{all:unset;cursor:pointer;display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:15px}
+.menu button.mi.cur{border-color:var(--teal)}
+.menu .mi b{color:var(--teal);min-width:26px}
+.menu .close{position:fixed;top:12px;right:clamp(12px,3vw,28px)}
+
+@media (max-width:600px){
+  .slide{padding:74px 14px 100px}
+  .vis canvas{height:clamp(240px,46vh,380px)}
+  .brand span{display:none}
+  .nb{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.active .rv{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><i></i>Биоакустика<span>&nbsp;· медбиофизика</span></div>
+  <div class="tools">
+    <button class="ib" id="menuBtn" title="Все слайды" aria-label="Все слайды">☰</button>
+    <button class="ib" id="themeBtn" title="Светлая / тёмная тема" aria-label="Тема">🌓</button>
+    <button class="ib" id="fsBtn" title="Во весь экран" aria-label="Во весь экран">⛶</button>
+  </div>
+</header>
+<div class="progress" id="prog"></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-title="Титул">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">Медицинская биофизика</span>
+      <h1 class="rv" style="--d:1">Колебания, волны и звук в&nbsp;медицине</h1>
+      <p class="lead mut rv" style="--d:2">Как врач «слышит» и «видит» организм без скальпеля: от качелей до УЗИ.</p>
+      <div class="hint-swipe rv" style="--d:3">Листай: <span class="kbd">←</span><span class="kbd">→</span> стрелками, свайпом или кнопками внизу</div>
+    </div>
+    <div class="vis rv" style="--d:2"><canvas data-anim="hero"></canvas></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="План">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">План</span>
+      <h2 class="rv" style="--d:1">Что разберём</h2>
+      <p class="mut rv" style="--d:2">Нажми на тему, чтобы сразу перейти к ней.</p>
+    </div>
+    <div class="plan rv" style="--d:3">
+      <button data-go="3"><span class="n">01</span><span class="x">Механические колебания<small>амплитуда, период, частота, виды</small></span></button>
+      <button data-go="7"><span class="n">02</span><span class="x">Резонанс<small>почему качели «взлетают»</small></span></button>
+      <button data-go="8"><span class="n">03</span><span class="x">Механические волны<small>продольные и поперечные</small></span></button>
+      <button data-go="10"><span class="n">04</span><span class="x">Звук и биоакустика<small>инфра-, ультра-, гиперзвук</small></span></button>
+      <button data-go="13"><span class="n">05</span><span class="x">Аускультация<small>стетоскоп, лёгкие, тоны сердца</small></span></button>
+      <button data-go="17"><span class="n">06</span><span class="x">Перкуссия<small>три перкуторных звука</small></span></button>
+      <button data-go="18"><span class="n">07</span><span class="x">Аудиометрия и шум<small>как проверяют слух и чем вреден шум</small></span></button>
+      <button data-go="20"><span class="n">08</span><span class="x">УЗИ<small>пьезоэффект и эхо</small></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Механические колебания">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">01 · Колебания</span>
+      <h2 class="rv" style="--d:1">Механические колебания</h2>
+      <p class="lead rv" style="--d:2">Это движения тела, которые <span class="hl">повторяются</span> снова и снова около <span class="hl">положения равновесия</span>.</p>
+      <div class="box simple rv" style="--d:3"><span class="t">🧠 Простыми словами</span>Тело ходит «туда-сюда» вокруг точки, где оно спокойно висело бы, если его не трогать. Эта точка и есть положение равновесия.</div>
+      <div class="box life rv" style="--d:4"><span class="t">🎯 Примеры из жизни</span>Качели, маятник часов, струна гитары, барабанная перепонка в ухе, грудная клетка при дыхании.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="pendulum"></canvas>
+      <p class="cap">Маятник качается вокруг пунктира (положения равновесия). Если записать его движение во времени, получится волнистая линия — <b>синусоида</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Амплитуда, период, частота">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">01 · Колебания</span>
+      <h2 class="rv" style="--d:1">Три главных числа любого колебания</h2>
+      <div class="trio rv" style="--d:2">
+        <div class="stat"><div class="big hc">A</div><div class="nm">Амплитуда</div><div class="q">«Как <b>далеко</b>?» — максимальное отклонение от положения равновесия.</div></div>
+        <div class="stat"><div class="big ha">T</div><div class="nm">Период</div><div class="q">«Как <b>долго</b>?» — время одного полного колебания (туда и обратно). В секундах.</div></div>
+        <div class="stat"><div class="big hl">ν</div><div class="nm">Частота</div><div class="q">«Как <b>часто</b>?» — сколько колебаний за 1 секунду. В герцах (Гц).</div></div>
+      </div>
+      <div class="box mem rv" style="--d:3"><span class="t">📌 Запомни</span><b>ν = 1 / T</b>. Если одно колебание длится 0,5 с, то за секунду их 2 → частота 2 Гц. <br>1 Гц = 1 колебание в секунду.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="params"></canvas>
+      <div class="ctrl">
+        <label>Амплитуда (размах) <output id="oA">6 см</output><input type="range" id="ampR" min="1" max="10" value="6"></label>
+        <label>Частота (как часто) <output id="oF">1,0 Гц</output><input type="range" id="freqR" min="0.5" max="3" step="0.1" value="1"></label>
+      </div>
+      <div class="readout"><span>Период T = <b id="oT">1,00 с</b></span><span>Покрути ползунки 👆</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Виды колебаний по возникновению">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">01 · Колебания</span>
+      <h2 class="rv" style="--d:1">Откуда берутся колебания?</h2>
+      <p class="mut rv" style="--d:2">Виды колебаний по способу возникновения.</p>
+    </div>
+    <div class="grid">
+      <div class="card mini rv" style="--d:2"><canvas data-anim="free"></canvas><span class="tag">1</span><h3>Свободные</h3><p>Толкнули <b>один раз</b> и отпустили. Дальше система колеблется сама, без постоянной внешней силы.</p><p class="ex">Пример: дёрнули струну; толкнули качели и отошли.</p></div>
+      <div class="card mini rv" style="--d:3"><canvas data-anim="forced"></canvas><span class="tag">2</span><h3>Вынужденные</h3><p>Внешняя <b>периодическая сила</b> всё время раскачивает систему.</p><p class="ex">Пример: рука ритмично дёргает пружину; вибрирующий пол от стиральной машины.</p></div>
+      <div class="card mini rv" style="--d:4"><canvas data-anim="auto"></canvas><span class="tag">3</span><h3>Автоколебания</h3><p>Поддерживаются <b>внутренним источником энергии</b> — свой «моторчик» внутри.</p><p class="ex">Пример: сердце само задаёт себе ритм; часы на батарейке.</p></div>
+      <div class="card mini rv" style="--d:5"><canvas data-anim="param"></canvas><span class="tag">4</span><h3>Параметрические</h3><p>Периодически меняется <b>параметр системы</b> (например, длина маятника).</p><p class="ex">Пример: раскачиваешься на качелях сам — приседаешь и встаёшь.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Виды колебаний по форме">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">01 · Колебания</span>
+      <h2 class="rv" style="--d:1">Какой формы бывают колебания?</h2>
+      <p class="mut rv" style="--d:2">Виды по характеру изменения во времени.</p>
+    </div>
+    <div class="grid">
+      <div class="card mini rv" style="--d:2"><canvas data-anim="harm"></canvas><h3 class="hl">Гармонические</h3><p>Идут по <b>синусоидальному</b> закону — ровная «идеальная» волна.</p></div>
+      <div class="card mini rv" style="--d:3"><canvas data-anim="nonharm"></canvas><h3 class="hv">Негармонические</h3><p>Имеют <b>более сложную</b> форму — не синусоида.</p><p class="ex">Пример: ЭКГ, человеческая речь.</p></div>
+      <div class="card mini rv" style="--d:4"><canvas data-anim="damp"></canvas><h3 class="hc">Затухающие</h3><p>Амплитуда <b>постепенно уменьшается</b> — энергия теряется (трение, сопротивление).</p></div>
+      <div class="card mini rv" style="--d:5"><canvas data-anim="undamp"></canvas><h3 class="ha">Незатухающие</h3><p>Амплитуда <b>остаётся постоянной</b> — потери энергии всё время восполняются.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Резонанс">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">02 · Резонанс</span>
+      <h2 class="rv" style="--d:1">Резонанс</h2>
+      <p class="lead rv" style="--d:2"><span class="hc">Резкое увеличение амплитуды</span> колебаний, когда частота внешнего воздействия <b>совпадает</b> с собственной частотой системы.</p>
+      <div class="box simple rv" style="--d:3"><span class="t">🧠 Простыми словами</span>У каждой системы есть своя «любимая» частота. Если толкать именно с ней, каждый толчок добавляет энергии, и размах становится огромным.</div>
+      <div class="box life rv" style="--d:4"><span class="t">🎯 Примеры из жизни</span>Качели: толкаешь в такт — взлетают всё выше. Певец может разбить бокал голосом. Солдаты по мосту идут не в ногу, чтобы не раскачать его.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="res"></canvas>
+      <div class="ctrl"><label>Как часто толкаем качели <output id="resOut2">—</output><input type="range" id="resR" min="0.2" max="2" step="0.01" value="0.45"></label></div>
+      <div class="readout"><span id="resOut">—</span></div>
+      <div class="status" id="resSt">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Механические волны">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">03 · Волны</span>
+      <h2 class="rv" style="--d:1">Механическая волна</h2>
+      <p class="lead rv" style="--d:2">Распространение механических колебаний в упругой среде с <span class="hl">переносом энергии</span>.</p>
+      <div class="box simple rv" style="--d:3"><span class="t">🧠 Простыми словами</span>Частицы никуда не уезжают: каждая только дрожит на своём месте и толкает соседа. Бежит не вещество, а энергия. Следи за <span class="hc">красной точкой</span> 👀</div>
+      <div class="grid2 rv" style="--d:4">
+        <div class="card"><h3 class="hl">Продольная</h3><p class="sm">Частицы колеблются <b>вдоль</b> направления волны (сжатия и разрежения).<br><span class="mut">Пример: звук в воздухе, пружинка-«слинки».</span></p></div>
+        <div class="card"><h3 class="hv">Поперечная</h3><p class="sm">Частицы колеблются <b>перпендикулярно</b> направлению волны.<br><span class="mut">Пример: волна по верёвке, «волна» на стадионе.</span></p></div>
+      </div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <h3 class="hl" style="margin:4px 6px">Продольная ⟷</h3>
+      <canvas data-anim="longi" style="height:clamp(150px,22vh,210px)"></canvas>
+      <h3 class="hv" style="margin:12px 6px 4px">Поперечная ↕</h3>
+      <canvas data-anim="trans" style="height:clamp(150px,22vh,210px)"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Форма волнового фронта">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">03 · Волны</span>
+      <h2 class="rv" style="--d:1">Форма волнового фронта</h2>
+      <div class="box simple rv" style="--d:2"><span class="t">🧠 Простыми словами</span><b>Фронт</b> — это «передний край» волны, граница, до которой волна уже добежала. По его форме волны бывают трёх видов.</div>
+    </div>
+    <div class="grid">
+      <div class="card mini rv" style="--d:3"><canvas data-anim="plane"></canvas><h3 class="hl">Плоская</h3><p>Фронт — ровная плоскость, волна идёт в одну сторону.</p><p class="ex">Как волны на море, далеко от источника.</p></div>
+      <div class="card mini rv" style="--d:4"><canvas data-anim="sphere"></canvas><h3 class="hv">Сферическая</h3><p>Расходится от <b>точки</b> во все стороны, как раздувающийся шар.</p><p class="ex">Как звук от хлопка в ладоши.</p></div>
+      <div class="card mini rv" style="--d:5"><canvas data-anim="cyl"></canvas><h3 class="hc">Цилиндрическая</h3><p>Расходится от <b>линии</b> (длинного источника) в виде цилиндров.</p><p class="ex">Как шум от длинной трубы или вдоль дороги.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Звук и биоакустика">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">04 · Звук</span>
+      <h2 class="rv" style="--d:1">Звук и биоакустика</h2>
+      <p class="lead rv" style="--d:2"><span class="hl">Звук</span> — механические колебания, которые распространяются упругими волнами в <b>твёрдых, жидких и газообразных</b> средах.</p>
+      <div class="box simple rv" style="--d:3"><span class="t">🧠 Простыми словами</span>Звуку нужна среда, которую можно «толкать». В вакууме (в космосе) звука нет — там нечему колебаться.</div>
+      <div class="box mem rv" style="--d:4"><span class="t">📌 Биоакустика</span>Раздел биофизики, который изучает <b>звуковые явления в живых организмах</b>: тоны сердца, дыхательные шумы, голос, слух.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="speed"></canvas>
+      <p class="cap">Гонка звука: в разных средах он бежит с разной скоростью (примерные значения). Чем плотнее и упругее среда, тем быстрее. Цифру ≈1540 м/с для мягких тканей использует аппарат УЗИ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Частоты звука">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">04 · Звук</span>
+      <h2 class="rv" style="--d:1">Какой бывает звук по частоте</h2>
+      <table class="rv" style="--d:2">
+        <tr><th>Вид</th><th>Частота</th></tr>
+        <tr><td class="hv">Инфразвук</td><td>меньше 20 Гц</td></tr>
+        <tr><td class="hl">Слышимый звук</td><td>20 Гц – 20 кГц</td></tr>
+        <tr><td style="color:var(--sky);font-weight:800">Ультразвук</td><td>20 кГц – 1 ГГц</td></tr>
+        <tr><td class="ha">Гиперзвук</td><td>более 1 ГГц</td></tr>
+      </table>
+      <div class="box mem rv" style="--d:3"><span class="t">📌 Запомни</span>Человек слышит только <b>20 Гц – 20 кГц</b>. Ниже — инфразвук, выше — ультразвук. На ультразвуке работает <b>УЗИ</b>.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <div class="ear"><span style="flex:13"></span><span style="flex:30">👂 это слышит человек</span><span style="flex:57;border:none"></span></div>
+      <div class="fscale" id="fscale">
+        <button class="seg s0" data-f="0" style="flex:13">Инфра<small>&lt;20 Гц</small></button>
+        <button class="seg s1 on" data-f="1" style="flex:30">Слышимый<small>20 Гц–20 кГц</small></button>
+        <button class="seg s2" data-f="2" style="flex:45">Ультразвук<small>20 кГц–1 ГГц</small></button>
+        <button class="seg s3" data-f="3" style="flex:12">Гипер<small>&gt;1 ГГц</small></button>
+      </div>
+      <canvas data-anim="fwave" style="height:clamp(130px,20vh,190px)"></canvas>
+      <div class="box simple finfo" id="fInfo"></div>
+      <p class="cap">Нажимай на полосы шкалы 👆 Чем выше частота, тем «гуще» волна.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Зачем врачу звук">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">05 · Медицина</span>
+      <h2 class="rv" style="--d:1">Зачем врачу понимать звук?</h2>
+      <p class="lead rv" style="--d:2">Звук позволяет исследовать внутренние органы <span class="hl">без хирургического вмешательства</span>. Основные методы:</p>
+    </div>
+    <div class="grid">
+      <button class="meth rv" style="--d:3" data-go="13"><div class="em">🩺</div><h3>Аускультация</h3><p>Слушаем органы стетоскопом</p></button>
+      <button class="meth rv" style="--d:4" data-go="17"><div class="em">✋</div><h3>Перкуссия</h3><p>Стучим по телу и слушаем отклик</p></button>
+      <button class="meth rv" style="--d:5" data-go="18"><div class="em">🎧</div><h3>Аудиометрия</h3><p>Проверяем, как человек слышит</p></button>
+      <button class="meth rv" style="--d:6" data-go="21"><div class="em">📡</div><h3>УЗИ</h3><p>«Видим» органы ультразвуком</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Аускультация и стетоскоп">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">05 · Аускультация</span>
+      <h2 class="rv" style="--d:1">Аускультация</h2>
+      <p class="lead rv" style="--d:2">Выслушивание звуков внутренних органов с помощью <span class="hl">стетоскопа</span>. Так слушают <b>сердце и лёгкие</b>.</p>
+      <ul class="parts rv" style="--d:3">
+        <li><span class="num">1</span><div><b>Головка</b> — прикладывается к телу пациента, собирает звук.</div></li>
+        <li><span class="num">2</span><div><b>Трубки</b> — передают звуковые колебания.</div></li>
+        <li><span class="num">3</span><div><b>Ушные оливы</b> — направляют звук в уши врача.</div></li>
+      </ul>
+      <div class="box simple rv" style="--d:4"><span class="t">🧠 Простыми словами</span>Стетоскоп — это «звуковод». Он собирает слабый звук с кожи и по трубкам несёт прямо в уши врача, не давая ему рассеяться в комнате.</div>
+    </div>
+    <div class="vis svgbox rv" style="--d:2">
+      <svg viewBox="0 0 400 380" role="img" aria-label="Стетоскоп">
+        <rect x="0" y="348" width="400" height="32" rx="6" class="skinb"/>
+        <text x="16" y="369" class="svgm">тело пациента</text>
+        <circle class="swave" cx="280" cy="348" r="60"/><circle class="swave d2" cx="280" cy="348" r="60"/><circle class="swave d3" cx="280" cy="348" r="60"/>
+        <path class="metal" d="M140 40 C132 100 160 140 200 160"/>
+        <path class="metal" d="M260 40 C268 100 240 140 200 160"/>
+        <path class="flow" d="M140 40 C132 100 160 140 200 160"/>
+        <path class="flow" d="M260 40 C268 100 240 140 200 160"/>
+        <path class="tube" d="M200 160 C200 230 100 230 112 290 C122 340 220 336 248 318"/>
+        <path class="flow" d="M200 160 C200 230 100 230 112 290 C122 340 220 336 248 318"/>
+        <circle cx="140" cy="36" r="13" fill="var(--teal)"/><circle cx="260" cy="36" r="13" fill="var(--teal)"/>
+        <circle cx="280" cy="318" r="32" fill="var(--muted)"/><circle cx="280" cy="318" r="22" fill="var(--card2)" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="310" cy="282" r="13" class="badge"/><text x="310" y="287" text-anchor="middle" class="badget">1</text>
+        <circle cx="88" cy="250" r="13" class="badge"/><text x="88" y="255" text-anchor="middle" class="badget">2</text>
+        <circle cx="200" cy="30" r="13" class="badge"/><text x="200" y="35" text-anchor="middle" class="badget">3</text>
+        <text x="296" y="52" class="svgm">звук идёт</text><text x="296" y="68" class="svgm">в уши врача ↑</text>
+      </svg>
+      <p class="cap">Жёлтые штрихи — это звук: от тела → через головку и трубки → в оливы.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="Аускультация лёгких">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">05 · Аускультация</span>
+      <h2 class="rv" style="--d:1">Аускультация лёгких</h2>
+      <div class="card rv" style="--d:2"><h3 class="hl">✅ Везикулярное дыхание — норма</h3><p class="sm" style="margin:0">Нормальный <b>мягкий дыхательный шум</b> над большей частью лёгких. Звучит как тихое, ровное «ффф» на вдохе.</p></div>
+      <div style="height:12px"></div>
+      <div class="card rv" style="--d:3"><h3 class="hc">⚠️ Хрипы</h3><p class="sm" style="margin:0"><b>Дополнительные звуки</b> (треск, свист, бульканье), которые могут указывать на заболевания дыхательной системы.</p></div>
+      <div class="box simple rv" style="--d:4"><span class="t">🧠 Простыми словами</span>Здоровые лёгкие «шуршат» мягко и ровно. Если врач слышит лишний треск или свист — это сигнал, что внутри что-то не так.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <div class="svgbox">
+        <svg viewBox="0 0 300 270" style="max-height:28vh" role="img" aria-label="Лёгкие">
+          <g class="lungs">
+            <path class="lobe" d="M118 92 C80 80 44 140 42 200 C40 244 74 254 104 242 C120 236 126 220 126 200 L126 108 C126 98 124 94 118 92Z"/>
+            <path class="lobe" d="M182 92 C220 80 256 140 258 200 C260 244 226 254 196 242 C180 236 174 220 174 200 L174 108 C174 98 176 94 182 92Z"/>
+          </g>
+          <path class="airw" d="M150 14 L150 96 M150 96 L124 120 M150 96 L176 120"/>
+          <text x="150" y="266" text-anchor="middle" class="svgl breathlbl">вдох — «ффф»</text>
+          <text x="150" y="266" text-anchor="middle" class="svgm breathlbl2">выдох</text>
+        </svg>
+      </div>
+      <canvas data-anim="breath" style="height:clamp(180px,26vh,240px)"></canvas>
+      <p class="cap">Сверху — ровный шум нормы. Снизу — тот же шум, но с лишними «щелчками» хрипов.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-title="Сердечные тоны">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">05 · Аускультация</span>
+      <h2 class="rv" style="--d:1">Сердечные тоны: «ЛУБ — ДАБ»</h2>
+      <p class="rv" style="--d:2">Звук сердца дают <b>захлопывающиеся клапаны</b> — «дверцы» между камерами и сосудами.</p>
+      <div class="card tone rv" id="tone1" style="--d:3"><h3 class="hc">I тон — «ЛУБ»</h3><p class="sm" style="margin:0">Закрываются <b>атриовентрикулярные клапаны</b> (митральный и трёхстворчатый) в <b>начале систолы</b>.</p></div>
+      <div style="height:10px"></div>
+      <div class="card tone rv" id="tone2" style="--d:4"><h3 class="hv">II тон — «ДАБ»</h3><p class="sm" style="margin:0">Закрываются <b>полулунные клапаны</b> (аортальный и лёгочного ствола) в <b>начале диастолы</b>.</p></div>
+      <p class="rv" style="--d:5;margin-top:12px"><span class="pill" id="sysL">Систола — сокращение сердца</span><span class="pill" id="diaL">Диастола — расслабление</span></p>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="heartpcg"></canvas>
+      <p class="cap">Хлопнула первая пара «дверей» → <b>I тон</b> → сердце сжимается (систола). Хлопнула вторая пара → <b>II тон</b> → сердце расслабляется (диастола).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-title="ФКГ и ЭКГ">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">05 · Аускультация</span>
+      <h2 class="rv" style="--d:1">ФКГ ≠ ЭКГ</h2>
+      <p class="lead rv" style="--d:2"><span class="hc">Фонокардиография (ФКГ)</span> — метод регистрации <b>звуковых явлений</b> сердца.</p>
+      <div class="grid2 rv" style="--d:3">
+        <div class="card"><h3 class="hl">⚡ ЭКГ</h3><p class="sm" style="margin:0">Записывает <b>электрическую активность</b> сердца. Работает через электроды.</p></div>
+        <div class="card"><h3 class="hc">🔊 ФКГ</h3><p class="sm" style="margin:0">Записывает <b>звуки</b> сердца (тоны, шумы). Работает через микрофон.</p></div>
+      </div>
+      <div class="box mem rv" style="--d:4"><span class="t">📌 Частый вопрос на паре</span>ЭКГ — <b>электричество</b>, ФКГ — <b>звук</b>. Сначала приходит электрический сигнал (команда), а уже потом сердце сокращается и хлопают клапаны.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="ecgpcg"></canvas>
+      <p class="cap">Один и тот же удар сердца, записанный двумя способами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-title="Перкуссия">
+  <div class="inner">
+    <div class="inner split" style="min-height:0">
+      <div>
+        <span class="kicker rv">06 · Перкуссия</span>
+        <h2 class="rv" style="--d:1">Перкуссия</h2>
+        <p class="lead rv" style="--d:2">Метод обследования: <span class="hl">выстукивание</span> участков тела и анализ звука, который получается.</p>
+        <div class="box simple rv" style="--d:3"><span class="t">🧠 Простыми словами</span>Как стучать по арбузу или по стене, чтобы найти пустоту. Где воздух — звук громкий и гулкий, где плотно или жидкость — тихий и глухой.</div>
+        <p class="sm rv" style="--d:4"><b>Палец-плессиметр</b> прикладывают к телу, а <b>пальцем-молоточком</b> наносят по нему удар.</p>
+      </div>
+      <div class="vis svgbox rv" style="--d:2">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Техника перкуссии">
+          <rect x="0" y="208" width="400" height="92" class="skinb"/>
+          <text x="16" y="288" class="svgm">грудная клетка</text>
+          <circle class="rip" cx="207" cy="197" r="80"/><circle class="rip b" cx="207" cy="197" r="80"/>
+          <rect x="100" y="186" width="220" height="22" rx="11" class="finger"/>
+          <rect x="294" y="189" width="20" height="16" rx="6" class="nail"/>
+          <g class="hammer"><rect x="196" y="30" width="22" height="130" rx="11" class="finger"/><rect x="199" y="140" width="16" height="16" rx="6" class="nail"/></g>
+          <text x="232" y="70" class="svgl">палец-молоточек</text>
+          <text x="232" y="88" class="svgm">наносит удар</text>
+          <text x="100" y="236" class="svgl">палец-плессиметр</text>
+          <text x="100" y="254" class="svgm">лежит на теле</text>
+        </svg>
+      </div>
+    </div>
+    <div class="snd">
+      <div class="card rv" style="--d:3"><h3 class="hl">Ясный лёгочный</h3>
+        <div class="meter"><span>Громкость</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="meter"><span>Длительность</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="meter"><span>Высота</span>низкий</div>
+        <p class="sm mut" style="margin:4px 0">В норме — над <b>лёгкими</b> (там воздух).</p>
+        <button class="play" data-snd="clear">▶ Послушать</button></div>
+      <div class="card rv" style="--d:4"><h3 class="hc">Тупой</h3>
+        <div class="meter"><span>Громкость</span><i class="on"></i><i></i><i></i></div>
+        <div class="meter"><span>Длительность</span><i class="on"></i><i></i><i></i></div>
+        <div class="meter"><span>Высота</span>высокий</div>
+        <p class="sm mut" style="margin:4px 0">В норме — над <b>плотными органами</b>, например печенью.</p>
+        <button class="play" data-snd="dull">▶ Послушать</button></div>
+      <div class="card rv" style="--d:5"><h3 class="hv">Тимпанический</h3>
+        <div class="meter"><span>Громкость</span><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="meter"><span>Характер</span>музыкальный 🥁</div>
+        <div class="meter"><span>Похож на</span>барабан</div>
+        <p class="sm mut" style="margin:4px 0">В норме — над <b>желудком и кишечником</b> (полые, с газом).</p>
+        <button class="play" data-snd="tymp">▶ Послушать</button></div>
+    </div>
+    <div class="box mem rv" style="--d:6"><span class="t">📌 Зачем перкуссия</span>Определить <b>границы органов</b>, обнаружить <b>уплотнения</b> и <b>скопление жидкости</b>. <span class="mut">(Звуки по кнопкам — упрощённая имитация.)</span></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-title="Аудиометрия">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">07 · Аудиометрия</span>
+      <h2 class="rv" style="--d:1">Аудиометрия</h2>
+      <p class="lead rv" style="--d:2">Исследование слуха: определяет <span class="hl">чувствительность</span> человека к звукам разной <b>частоты</b> и <b>интенсивности</b>. Проводится <b>аудиометром</b>.</p>
+      <ol class="steps rv" style="--d:3">
+        <li>Пациент надевает наушники.</li>
+        <li>Аудиометр подаёт тоны разной высоты и громкости.</li>
+        <li>Услышал — нажимаешь кнопку.</li>
+        <li>Самый тихий звук, который ты слышишь, — <b>порог слышимости</b>.</li>
+        <li>Всё рисуют на графике — <b>аудиограмме</b>.</li>
+      </ol>
+      <div class="box simple rv" style="--d:4"><span class="t">🧠 Аудиограмма показывает</span>частоту звука · порог слышимости · слух <b>правого и левого</b> уха отдельно. Помогает выявить <b>снижение слуха</b> и его степень.</div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="audio"></canvas>
+      <div class="legend"><span style="color:var(--coral)">○ правое ухо — норма</span><span style="color:var(--sky)">✕ левое ухо — пример снижения слуха</span></div>
+      <p class="cap">Чем <b>ниже</b> точка на графике, тем громче нужно дать звук, чтобы человек его услышал, — значит, слух хуже.</p>
+      <div class="sm" style="margin:6px 4px 0;font-weight:700">🎧 Послушай тоны разной частоты (сначала убавь громкость):</div>
+      <div class="tones"><button data-tone="250">250 Гц</button><button data-tone="1000">1 000 Гц</button><button data-tone="4000">4 000 Гц</button><button data-tone="8000">8 000 Гц</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-title="Влияние шума">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">07 · Шум</span>
+      <h2 class="rv" style="--d:1">Как шум влияет на организм</h2>
+      <p class="rv" style="--d:2"><b>Шум</b> — нежелательные звуки, которые могут отрицательно влиять на организм. Действие бывает двух видов:</p>
+      <div class="grid2 rv" style="--d:3">
+        <div class="card"><h3 class="hc">👂 Специфическое — на слух</h3><ul class="lst sm"><li>утомление слуха</li><li>временное снижение слуха</li><li>повреждение волосковых клеток внутреннего уха</li><li>тугоухость</li></ul></div>
+        <div class="card"><h3 class="ha">🧍 Неспецифическое — на весь организм</h3><ul class="lst sm"><li>утомляемость, раздражительность</li><li>снижение внимания</li><li>стресс</li><li>повышение давления</li><li>учащение сердцебиения</li></ul></div>
+      </div>
+      <div class="rv" style="--d:4"><b class="sm">🛡 Защита:</b><div class="chips"><span>Беруши, противошумные наушники</span><span>Звукоизоляция помещений</span><span>Меньше времени в шуме</span><span>Регулярные медосмотры</span></div></div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="hair"></canvas>
+      <div class="ctrl"><label>Громкость шума <output id="noiseLv">—</output><input type="range" id="noiseR" min="10" max="120" value="50"></label></div>
+      <div class="status" id="noiseOut">—</div>
+      <p class="cap">Это <b>волосковые клетки</b> внутреннего уха — «микрофоны», которые превращают звук в нервный сигнал. Подними громкость и подержи 🔊</p>
+      <button class="btn2" id="noiseReset">↺ Начать заново (в жизни так нельзя!)</button>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-title="Пьезоэлектрический эффект">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">08 · УЗИ</span>
+      <h2 class="rv" style="--d:1">Пьезоэлектрический эффект</h2>
+      <p class="lead rv" style="--d:2">Возникновение <span class="hl">электрического заряда</span> при <b>механической деформации</b> определённых кристаллов. На нём основана работа УЗИ.</p>
+      <div class="box simple rv" style="--d:3"><span class="t">🧠 Простыми словами</span><b>Сжал кристалл → появилось электричество.</b> И наоборот: <b>подал электричество → кристалл дрожит.</b> Датчик УЗИ умеет и то, и другое: сам «кричит» ультразвуком и сам «слышит» эхо.</div>
+      <div class="box life rv" style="--d:4"><span class="t">🎯 Пример из жизни</span>Пьезозажигалка: нажимаешь кнопку — кристалл сжимается — проскакивает искра.</div>
+    </div>
+    <div class="vis rv pz" style="--d:2">
+      <div class="card" style="background:var(--card2)">
+        <h3 class="hl">Сжали → ток</h3>
+        <svg viewBox="0 0 220 190" role="img" aria-label="Прямой пьезоэффект">
+          <g class="press"><rect x="60" y="44" width="100" height="14" rx="4" class="plate"/><path d="M110 8 L110 36 M100 26 L110 38 L120 26" stroke="var(--amber)" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g class="squeeze"><rect x="70" y="60" width="80" height="80" rx="8" class="crys"/><path class="latt" d="M90 60V140M110 60V140M130 60V140M70 80H150M70 100H150M70 120H150"/></g>
+          <g class="chg"><text x="110" y="82" text-anchor="middle" fill="var(--coral)">+ + +</text><text x="110" y="134" text-anchor="middle" fill="var(--sky)">− − −</text></g>
+          <path class="wire" d="M150 100 H186 V150 M186 150 V172 H40 V100 H70"/>
+          <circle cx="186" cy="150" r="12" class="bulb"/><circle cx="186" cy="150" r="12" fill="none" stroke="var(--muted)" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card" style="background:var(--card2)">
+        <h3 class="hv">Ток → ультразвук</h3>
+        <svg viewBox="0 0 220 190" role="img" aria-label="Обратный пьезоэффект">
+          <path class="zap" d="M28 40 L44 40 L36 58 L50 58 L26 88 L32 64 L20 64Z"/>
+          <path class="wire" d="M50 50 H70 M150 50 H170 V20 H40"/>
+          <g class="vib"><rect x="70" y="40" width="80" height="60" rx="8" class="crys"/><path class="latt" d="M90 40V100M110 40V100M130 40V100M70 60H150M70 80H150"/></g>
+          <path class="uw" d="M80 112 Q110 126 140 112"/><path class="uw d2" d="M80 112 Q110 126 140 112"/><path class="uw d3" d="M80 112 Q110 126 140 112"/>
+          <text x="110" y="182" text-anchor="middle" class="svgm">ультразвуковые волны ↓</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-title="Как работает УЗИ">
+  <div class="inner split">
+    <div>
+      <span class="kicker rv">08 · УЗИ</span>
+      <h2 class="rv" style="--d:1">Как работает УЗИ</h2>
+      <p class="rv" style="--d:2"><b>УЗИ</b> — исследование внутренних органов с помощью ультразвуковых волн. Работает как <span class="hl">эхо в горах</span>.</p>
+      <ol class="steps rv" style="--d:3">
+        <li>В датчике находятся специальные кристаллы.</li>
+        <li>От электрического импульса они колеблются и создают ультразвук.</li>
+        <li>Ультразвук проходит через ткани организма.</li>
+        <li>На границах разных тканей часть волн отражается.</li>
+        <li>Датчик принимает отражённые волны (эхо).</li>
+        <li>Компьютер обрабатывает сигналы и строит изображение.</li>
+      </ol>
+      <div class="box simple rv" style="--d:4"><span class="t">🧠 Главная идея</span>Чем <b>позже</b> вернулось эхо — тем <b>глубже</b> граница. Чем <b>сильнее</b> отразилось — тем <b>ярче</b> точка на экране. Жидкость почти не отражает — она на экране <b>чёрная</b>.</div>
+      <div class="box life rv" style="--d:5"><span class="t">🎯 Где применяют</span>Внутренние органы, сердце, сосуды, наблюдение за развитием плода. <span class="mut">Гель нужен, чтобы убрать воздух между датчиком и кожей: воздух почти полностью отражает ультразвук.</span></div>
+    </div>
+    <div class="vis rv" style="--d:2">
+      <canvas data-anim="echo" style="height:clamp(320px,56vh,500px)"></canvas>
+      <p class="cap"><span style="color:var(--teal)">Бирюзовая</span> дуга — посланный ультразвук, <span style="color:var(--amber)">жёлтые</span> — эхо от границ тканей. Справа картинка строится линия за линией.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-title="Шпаргалка к паре">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">Подготовка</span>
+      <h2 class="rv" style="--d:1">Что обязательно уметь объяснить</h2>
+      <p class="mut rv" style="--d:2">Сначала ответь сам вслух, потом нажми на карточку и проверь себя. <button class="btn2" id="flipAll" style="margin:0 0 0 6px">Показать все ответы</button></p>
+    </div>
+    <div class="qgrid rv" style="--d:3" id="qgrid"></div>
+  </div>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-title="Итог">
+  <div class="inner">
+    <div>
+      <span class="kicker rv">Итог</span>
+      <h2 class="rv" style="--d:1">Вся тема в одной цепочке</h2>
+    </div>
+    <div class="chain rv" style="--d:2">
+      <span>Колебания</span><em>→</em><span>передаются в среде = волна</span><em>→</em><span>волна 20 Гц–20 кГц = звук</span><em>→</em><span>врач слушает и анализирует звук</span>
+    </div>
+    <div class="grid rv" style="--d:3">
+      <div class="card"><h3>🩺 Аускультация</h3><p class="sm mut" style="margin:0">Слушаем сердце (I и II тоны) и лёгкие (везикулярное дыхание, хрипы).</p></div>
+      <div class="card"><h3>✋ Перкуссия</h3><p class="sm mut" style="margin:0">Стучим: ясный лёгочный, тупой, тимпанический.</p></div>
+      <div class="card"><h3>🎧 Аудиометрия</h3><p class="sm mut" style="margin:0">Порог слышимости на разных частотах → аудиограмма.</p></div>
+      <div class="card"><h3>📡 УЗИ</h3><p class="sm mut" style="margin:0">Пьезокристалл → ультразвук → эхо от границ тканей → картинка.</p></div>
+    </div>
+    <div class="rv" style="--d:4"><button class="cta" data-go="1">↺ В начало</button> <button class="cta" data-go="22" style="background:var(--card2);color:var(--ink)">Повторить вопросы</button></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="navbar">
+  <button class="nb" id="prevBtn" aria-label="Назад">←</button>
+  <span class="count" id="count">1 / 23</span>
+  <button class="nb next" id="nextBtn" aria-label="Вперёд">Далее →</button>
+</nav>
+
+<div class="menu" id="menu">
+  <button class="ib close" id="menuClose" aria-label="Закрыть">✕</button>
+  <div class="grid" id="menuGrid"></div>
+</div>
+
+<script>
+(()=>{
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const TAU=Math.PI*2;
+const slides=$$('.slide'); let cur=-1;
+
+/* ---------- colors ---------- */
+let C={};
+function readC(){const cs=getComputedStyle(document.documentElement);['bg','card','card2','ink','muted','line','teal','coral','amber','violet','sky'].forEach(k=>C[k]=cs.getPropertyValue('--'+k).trim());}
+function alpha(hex,a){if(!hex||hex[0]!=='#')return hex;const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+readC();
+
+/* ---------- theme ---------- */
+try{const th=localStorage.getItem('bio-theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}
+readC();
+$('#themeBtn').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('bio-theme',h.dataset.theme)}catch(e){}readC();};
+$('#fsBtn').onclick=()=>{try{if(document.fullscreenElement){document.exitFullscreen();}else{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{});}}catch(e){}};
+
+/* ---------- navigation ---------- */
+function go(n){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  if(n===cur)return;
+  slides.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('left',i<n);});
+  cur=n;slides[n].scrollTop=0;
+  $('#count').textContent=`${n+1} / ${slides.length}`;
+  $('#prog').style.width=((n+1)/slides.length*100)+'%';
+  $('#prevBtn').disabled=n===0;$('#nextBtn').disabled=n===slides.length-1;
+  $('#nextBtn').textContent=window.innerWidth<420?'→':'Далее →';
+  $$('.mi').forEach((b,i)=>b.classList.toggle('cur',i===n));
+  try{if(location.hash!=='#slide-'+(n+1))history.replaceState(null,'','#slide-'+(n+1));}catch(e){}
+}
+const hashN=()=>{const m=location.hash.match(/slide-(\d+)/);return m?(+m[1]-1):0;};
+window.addEventListener('hashchange',()=>go(hashN()));
+$('#prevBtn').onclick=()=>go(cur-1);$('#nextBtn').onclick=()=>go(cur+1);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go-1);$('#menu').classList.remove('open');}});
+document.addEventListener('keydown',e=>{
+  if($('#menu').classList.contains('open')&&e.key==='Escape'){$('#menu').classList.remove('open');return;}
+  const a=document.activeElement;if(a&&a.type==='range')return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+});
+let tx=0,ty=0,tok=false;
+document.addEventListener('touchstart',e=>{tok=!e.target.closest('input,.fscale,canvas');tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',e=>{if(!tok)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));},{passive:true});
+// menu
+$('#menuGrid').innerHTML=slides.map((s,i)=>`<button class="mi" data-go="${i+1}"><b>${i+1}</b>${s.dataset.title}</button>`).join('');
+$('#menuBtn').onclick=()=>$('#menu').classList.add('open');$('#menuClose').onclick=()=>$('#menu').classList.remove('open');
+
+/* ---------- helpers ---------- */
+const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const cd=(q,m)=>((q-m+1.5)%1)-0.5;
+const gg=(q,m,s)=>Math.exp(-(cd(q,m)**2)/(2*s*s));
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function line(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function dot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=col;c.fill();}
+function txt(c,s,x,y,col,sz=13,al='left',wt=700){c.font=`${wt} ${sz}px Manrope,system-ui,sans-serif`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function arrow(c,x1,y1,x2,y2,col,lw=2.5,both=false){c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw;line(c,x1,y1,x2,y2);const head=(xa,ya,xb,yb)=>{const a=Math.atan2(yb-ya,xb-xa),s=8+lw;c.beginPath();c.moveTo(xb,yb);c.lineTo(xb-s*Math.cos(a-0.45),yb-s*Math.sin(a-0.45));c.lineTo(xb-s*Math.cos(a+0.45),yb-s*Math.sin(a+0.45));c.closePath();c.fill();};head(x1,y1,x2,y2);if(both)head(x2,y2,x1,y1);}
+function heart(c,cx,cy,s,col){c.beginPath();c.moveTo(cx,cy+s*0.62);c.bezierCurveTo(cx-s*1.15,cy-s*0.1,cx-s*0.55,cy-s*0.98,cx,cy-s*0.38);c.bezierCurveTo(cx+s*0.55,cy-s*0.98,cx+s*1.15,cy-s*0.1,cx,cy+s*0.62);c.fillStyle=col;c.fill();}
+function pend(c,px,py,L,th,col,r=11){const bx=px+L*Math.sin(th),by=py+L*Math.cos(th);c.strokeStyle=C.ink;c.lineWidth=2;line(c,px,py,bx,by);dot(c,px,py,4,C.ink);dot(c,bx,by,r,col);return[bx,by];}
+function spring(c,x,y1,y2,n,wd){c.beginPath();c.moveTo(x,y1);const seg=(y2-y1)/(n*2+2);let y=y1+seg;c.lineTo(x,y);for(let i=0;i<n*2;i++){y+=seg;c.lineTo(x+(i%2?-wd:wd),y);}y+=seg;c.lineTo(x,y);c.strokeStyle=C.ink;c.lineWidth=2;c.stroke();}
+function wave(c,w,h,fn,col,upto=1){c.strokeStyle=C.line;c.lineWidth=1;line(c,8,h/2,w-8,h/2);const xe=8+(w-16)*upto;c.beginPath();for(let x=8;x<=xe;x+=2){const u=(x-8)/(w-16);const y=h/2-fn(u)*h*0.38;x===8?c.moveTo(x,y):c.lineTo(x,y);}c.strokeStyle=col;c.lineWidth=3;c.lineJoin='round';c.stroke();if(upto<1)dot(c,xe,h/2-fn(upto)*h*0.38,5,col);}
+
+/* ---------- animations ---------- */
+const A={};
+A.hero=(c,w,h,t)=>{const cols=[C.teal,C.sky,C.violet,C.coral];for(let k=0;k<4;k++){c.beginPath();for(let x=0;x<=w;x+=3){const u=x/w,env=Math.sin(Math.PI*u);const y=h/2+env*(h*0.3-k*h*0.055)*Math.sin(TAU*(u*(1.4+k*0.7)-t*(0.22+k*0.07))+k);x?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=cols[k];c.globalAlpha=0.9-k*0.16;c.lineWidth=3.4-k*0.5;c.stroke();}c.globalAlpha=1;
+  const p=(t*1.1)%1,b=g(p,0.08,0.04)+0.55*g(p,0.28,0.04);heart(c,w/2,h/2,Math.min(w,h)*0.1*(1+0.18*b),C.coral);};
+
+A.pendulum=(c,w,h,t)=>{const px=w/2,py=22,L=Math.min(h*0.48,w*0.42),T=2.2,th0=0.5,th=th0*Math.cos(TAU*t/T);
+  c.setLineDash([6,6]);c.strokeStyle=C.muted;c.lineWidth=1.5;line(c,px,py,px,py+L+24);c.strokeStyle=C.teal;c.beginPath();c.arc(px,py,L,Math.PI/2-th0,Math.PI/2+th0);c.stroke();c.setLineDash([]);
+  for(const q of[-th0,th0]){c.globalAlpha=.16;dot(c,px+L*Math.sin(q),py+L*Math.cos(q),16,C.teal);c.globalAlpha=1;}
+  const ax=px+L*Math.sin(th0),ay=py+L*Math.cos(th0);
+  arrow(c,px,ay+26,ax,ay+26,C.teal,2,true);txt(c,'амплитуда',(px+ax)/2,ay+42,C.teal,12,'center',800);
+  pend(c,px,py,L,th,C.coral,16);
+  txt(c,'равновесие',px-8,py+L+20,C.muted,12,'right',700);
+  const gy0=py+L+58,gh=h-gy0-8;if(gh<50)return;const gy=gy0+gh/2+6,ga=gh*0.36,x0=14,x1=w-14;
+  c.strokeStyle=C.line;c.lineWidth=1;line(c,x0,gy,x1,gy);
+  c.beginPath();for(let x=x0;x<=x1;x+=3){const tau=t-(x1-x)/(x1-x0)*4.4;const y=gy-Math.cos(TAU*tau/T)*ga;x===x0?c.moveTo(x,y):c.lineTo(x,y);}c.strokeStyle=C.coral;c.lineWidth=2.5;c.stroke();
+  dot(c,x1,gy-Math.cos(TAU*t/T)*ga,5,C.coral);txt(c,'запись движения во времени →',x0,gy0+2,C.muted,12);};
+
+A.params=(c,w,h,t,dt,s)=>{if(!s.a){s.a=$('#ampR');s.f=$('#freqR');s.oA=$('#oA');s.oF=$('#oF');s.oT=$('#oT');}
+  const av=+s.a.value,nu=+s.f.value,Ap=av/10*(h*0.34),x0=50,pps=(w-x0-12)/3,cy=h/2+10;
+  s.oA.textContent=av+' см';s.oF.textContent=nu.toFixed(1).replace('.',',')+' Гц';s.oT.textContent=(1/nu).toFixed(2).replace('.',',')+' с';
+  c.setLineDash([5,6]);c.strokeStyle=C.muted;c.lineWidth=1.2;line(c,x0,cy,w-8,cy);c.setLineDash([]);
+  c.beginPath();for(let x=x0;x<=w-8;x+=2){const tau=t-(x-x0)/pps;const y=cy-Ap*Math.sin(TAU*nu*tau);x===x0?c.moveTo(x,y):c.lineTo(x,y);}c.strokeStyle=C.teal;c.lineWidth=3;c.stroke();
+  c.strokeStyle=C.line;c.lineWidth=6;c.lineCap='round';line(c,x0-28,cy-Ap,x0-28,cy+Ap);c.lineCap='butt';
+  const by=cy-Ap*Math.sin(TAU*nu*t);c.globalAlpha=.5;c.strokeStyle=C.coral;c.lineWidth=1;line(c,x0-28,by,x0,by);c.globalAlpha=1;dot(c,x0-28,by,11,C.coral);
+  const m=30,k=Math.floor(nu*(t-m/pps)-0.25),tk=(0.25+k)/nu,x1=x0+pps*(t-tk),x2=x1+pps/nu;
+  arrow(c,x1,cy,x1,cy-Ap,C.coral,2.5,true);txt(c,'A',x1+9,cy-Ap/2,C.coral,17,'left',800);
+  if(x2<w-12){const yb=cy-Ap-16;c.strokeStyle=C.amber;c.lineWidth=2;line(c,x1,yb,x2,yb);line(c,x1,yb-6,x1,yb+6);line(c,x2,yb-6,x2,yb+6);txt(c,'T — одно колебание',(x1+x2)/2,yb-13,C.amber,13,'center',800);}
+  txt(c,'время →',w-10,h-12,C.muted,12,'right',600);};
+
+A.free=(c,w,h,t)=>{const tau=t%7,th=0.7*Math.exp(-0.28*tau)*Math.cos(TAU*tau/1.5);c.strokeStyle=C.muted;c.lineWidth=3;line(c,w/2-40,10,w/2+40,10);pend(c,w/2,10,h*0.72,th,C.teal);if(tau<0.8)txt(c,'отпустили!',w-10,h-14,C.amber,13,'right',800);};
+A.forced=(c,w,h,t)=>{const f=0.9,cx=w/2,ya=24+12*Math.sin(TAU*f*t),ym=h*0.7+20*Math.sin(TAU*f*t-0.9);c.fillStyle=C.amber;rr(c,cx-32,ya-14,64,14,5);c.fill();arrow(c,cx+46,ya-16,cx+46,ya+10,C.amber,2,true);txt(c,'сила',cx+56,ya-3,C.amber,12);spring(c,cx,ya,ym-14,8,13);c.fillStyle=C.sky;rr(c,cx-18,ym-14,36,28,6);c.fill();};
+A.auto=(c,w,h,t)=>{const p=(t*1.15)%1,b=g(p,0.08,0.04)+0.55*g(p,0.28,0.04);heart(c,w/2,h*0.48,h*0.34*(1+0.16*b),C.coral);if(b>0.4)txt(c,'тук',w/2+h*0.42,h*0.2,C.coral,14,'left',800);};
+A.param=(c,w,h,t)=>{const tau=t%10,P=1.7,ph=TAU*tau/P,th=(0.06+0.06*tau)*Math.cos(ph),L=h*0.66*(1-0.07*Math.cos(2*ph));c.strokeStyle=C.muted;c.lineWidth=3;line(c,w/2-40,10,w/2+40,10);pend(c,w/2,10,L,th,C.violet,9+3*Math.cos(2*ph));txt(c,'размах растёт ↗',w-10,h-14,C.violet,12,'right',800);};
+
+A.harm=(c,w,h,t)=>wave(c,w,h,u=>Math.sin(TAU*(3*u-t*0.5)),C.teal);
+A.nonharm=(c,w,h,t)=>wave(c,w,h,u=>{const p=3*u-t*0.5;return 0.5*Math.sin(TAU*p)+0.3*Math.sin(2*TAU*p+1)+0.22*Math.sin(5*TAU*p);},C.violet);
+A.damp=(c,w,h,t)=>wave(c,w,h,u=>Math.exp(-3*u)*Math.sin(TAU*7*u),C.coral,Math.min(1,(t%5)/4));
+A.undamp=(c,w,h,t)=>wave(c,w,h,u=>0.85*Math.sin(TAU*7*u),C.amber,Math.min(1,(t%5)/4));
+
+A.res=(c,w,h,t,dt,s)=>{if(!s.r){s.r=$('#resR');s.o=$('#resOut');s.o2=$('#resOut2');s.st=$('#resSt');s.amp=1;s.ph=0;}
+  const r=+s.r.value,f0=0.7,tg=1/Math.sqrt((1-r*r)**2+(2*0.08*r)**2);
+  s.amp+=(tg-s.amp)*Math.min(1,dt*0.9);s.ph+=dt*TAU*f0*r;
+  const th=Math.min(1.1,0.13*s.amp)*Math.sin(s.ph);
+  const px=w*0.42,py=18,L=Math.min(h*0.6,w*0.36);
+  c.strokeStyle=C.muted;c.lineWidth=5;c.lineCap='round';line(c,px-60,py,px+60,py);c.lineCap='butt';
+  const bx=px+L*Math.sin(th),by=py+L*Math.cos(th),ex=18*Math.cos(th),ey=-18*Math.sin(th);
+  c.strokeStyle=C.ink;c.lineWidth=2;line(c,px-10,py,bx-ex,by-ey);line(c,px+10,py,bx+ex,by+ey);
+  c.strokeStyle=C.amber;c.lineWidth=7;c.lineCap='round';line(c,bx-ex,by-ey,bx+ex,by+ey);c.lineCap='butt';
+  const hx=bx-30*Math.sin(th),hy=by-30*Math.cos(th);c.strokeStyle=C.coral;c.lineWidth=5;line(c,bx,by-2,hx,hy);dot(c,hx-6*Math.sin(th),hy-6*Math.cos(th),9,C.coral);
+  const push=Math.max(0,Math.cos(s.ph))**8;if(push>0.2){c.globalAlpha=push;arrow(c,bx-70,by,bx-26,by,C.teal,4);txt(c,'толчок',bx-72,by-16,C.teal,12,'left',800);c.globalAlpha=1;}
+  const mx=w-30,mt=26,mb=h-30,fr=Math.min(1,s.amp/6.25);c.fillStyle=C.card2;rr(c,mx-10,mt,20,mb-mt,10);c.fill();c.fillStyle=fr>0.6?C.coral:C.teal;rr(c,mx-10,mb-(mb-mt)*fr,20,(mb-mt)*fr,10);c.fill();txt(c,'размах',mx,h-12,C.muted,11,'center');
+  s.o2.textContent=(f0*r).toFixed(2).replace('.',',')+' раз/с';
+  s.o.textContent='Собственная («любимая») частота качелей — 0,70 раз/с';
+  const hot=r>0.93&&r<1.07;s.st.className='status '+(hot?'hot':'');s.st.textContent=hot?'🔥 РЕЗОНАНС! Толкаем в такт — размах огромный':(r<0.93?'Толкаем слишком редко — размах маленький. Двигай ползунок вправо →':'Толкаем слишком часто — толчки мешают друг другу. ← Двигай влево');};
+
+A.longi=(c,w,h,t)=>{const dx=Math.max(12,w/34),cols=Math.floor((w-30)/dx),rows=5,top=30,rh=(h-top-10)/rows,a=dx*0.42,k=TAU/(w*0.42),om=TAU*0.55,hi=Math.floor(cols/2);
+  txt(c,'волна бежит →',w-12,14,C.muted,12,'right');txt(c,'частицы ⟷ вдоль',12,14,C.coral,12,'left',800);
+  for(let i=0;i<=cols;i++){const x0=15+i*dx,x=x0+a*Math.sin(k*x0-om*t);if(i===hi){c.strokeStyle=C.coral;c.globalAlpha=.45;c.setLineDash([3,4]);c.lineWidth=1;line(c,x0,top,x0,h-8);c.setLineDash([]);c.globalAlpha=1;}for(let j=0;j<rows;j++)dot(c,x,top+j*rh+rh/2,i===hi?6:3.6,i===hi?C.coral:C.sky);}};
+A.trans=(c,w,h,t)=>{const dx=Math.max(12,w/34),cols=Math.floor((w-30)/dx),cy=h*0.56,a=h*0.28,k=TAU/(w*0.42),om=TAU*0.55,hi=Math.floor(cols/2);
+  txt(c,'волна бежит →',w-12,14,C.muted,12,'right');txt(c,'частицы ↕ поперёк',12,14,C.coral,12,'left',800);
+  c.beginPath();for(let i=0;i<=cols;i++){const x0=15+i*dx,y=cy+a*Math.sin(k*x0-om*t);i?c.lineTo(x0,y):c.moveTo(x0,y);}c.strokeStyle=C.line;c.lineWidth=2;c.stroke();
+  for(let i=0;i<=cols;i++){const x0=15+i*dx,y=cy+a*Math.sin(k*x0-om*t);if(i===hi){c.strokeStyle=C.coral;c.globalAlpha=.45;c.setLineDash([3,4]);c.lineWidth=1;line(c,x0,cy-a-4,x0,cy+a+4);c.setLineDash([]);c.globalAlpha=1;}dot(c,x0,y,i===hi?6.5:4,i===hi?C.coral:C.violet);}};
+
+A.plane=(c,w,h,t)=>{for(let j=0;j<6;j++){const x=(t*45+j*(w/6))%w;c.globalAlpha=1-x/w*0.85;c.strokeStyle=C.teal;c.lineWidth=3;line(c,x,14,x,h-14);}c.globalAlpha=1;arrow(c,w*0.36,h/2,w*0.64,h/2,C.amber,3);};
+A.sphere=(c,w,h,t)=>{const cx=w/2,cy=h/2,R=Math.hypot(w,h)/2;for(let j=0;j<6;j++){const r=(t*40+j*R/6)%R;c.globalAlpha=Math.max(0,1-r/R);c.strokeStyle=C.violet;c.lineWidth=3;c.beginPath();c.arc(cx,cy,r,0,TAU);c.stroke();}c.globalAlpha=1;dot(c,cx,cy,6,C.coral);};
+A.cyl=(c,w,h,t)=>{const cx=w/2,y1=h*0.2,y2=h*0.8,R=w*0.46;for(let j=0;j<5;j++){const rx=(t*32+j*R/5)%R,ry=rx*0.25;c.globalAlpha=Math.max(0,1-rx/R);c.strokeStyle=C.coral;c.lineWidth=2.5;c.beginPath();c.ellipse(cx,y1,rx,ry,0,0,TAU);c.stroke();c.beginPath();c.ellipse(cx,y2,rx,ry,0,0,TAU);c.stroke();line(c,cx-rx,y1,cx-rx,y2);line(c,cx+rx,y1,cx+rx,y2);}c.globalAlpha=1;c.strokeStyle=C.amber;c.lineWidth=6;c.lineCap='round';line(c,cx,h*0.1,cx,h*0.9);c.lineCap='butt';};
+
+A.speed=(c,w,h,t)=>{const L=[['Воздух',340,C.sky],['Вода',1480,C.teal],['Мягкие ткани',1540,C.violet],['Кость',4000,C.coral]];const lx=Math.min(140,w*0.34),x0=lx+6,x1=w-18,rh=h/L.length,tt=t%3.4;
+  L.forEach(([n,v,col],i)=>{const y=i*rh+rh*0.55;txt(c,n,8,y-10,C.ink,14,'left',800);txt(c,'≈ '+v.toLocaleString('ru-RU')+' м/с',8,y+11,C.muted,12,'left',700);c.strokeStyle=C.line;c.lineWidth=2;line(c,x0,y,x1,y);
+    c.strokeStyle=C.muted;c.lineWidth=2;line(c,x1,y-12,x1,y+12);const p=Math.min(1,tt*v/4000),x=x0+(x1-x0)*p;const gr=c.createLinearGradient(Math.max(x0,x-80),0,x,0);gr.addColorStop(0,alpha(col,0));gr.addColorStop(1,alpha(col,.9));c.strokeStyle=gr;c.lineWidth=6;line(c,Math.max(x0,x-80),y,x,y);dot(c,x,y,8,col);if(p>=1)txt(c,'🏁',x1-4,y-22,C.ink,15,'right');});};
+
+let fSel=1;
+const fData=[
+ ['Инфразвук · меньше 20 Гц','Человек его <b>не слышит</b>, но может ощущать телом. Источники: землетрясения, шторм, киты, мощная техника.'],
+ ['Слышимый звук · 20 Гц – 20 кГц','То, что <b>слышит человек</b>: речь, музыка, тоны сердца и дыхательные шумы в стетоскопе.'],
+ ['Ультразвук · 20 кГц – 1 ГГц','Человек не слышит. Им «видят» летучие мыши и дельфины. <b>Используется в медицинской диагностике (УЗИ)</b> — обычно несколько мегагерц.'],
+ ['Гиперзвук · более 1 ГГц','Очень высокие частоты — колебания внутри кристаллов и твёрдых тел. Человек его не слышит.']];
+function setF(i){fSel=i;$$('.seg').forEach(b=>b.classList.toggle('on',+b.dataset.f===i));$('#fInfo').innerHTML=`<span class="t">${fData[i][0]}</span>${fData[i][1]}`;}
+$$('.seg').forEach(b=>b.onclick=()=>setF(+b.dataset.f));setF(1);
+A.fwave=(c,w,h,t)=>{const cyc=[1.2,5,15,38][fSel],col=[C.violet,C.teal,C.sky,C.amber][fSel];c.beginPath();for(let x=0;x<=w;x++){const u=x/w,y=h/2-Math.sin(TAU*(cyc*u-t*0.5*(fSel+1)))*h*0.36;x?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=col;c.lineWidth=fSel>2?1.6:2.8;c.stroke();};
+
+A.breath=(c,w,h,t)=>{const rows=[['Везикулярное дыхание — норма',false,C.teal],['С хрипами',true,C.coral]],rh=h/2;
+  rows.forEach(([n,cr,col],r)=>{const cy=r*rh+rh*0.58,amp=rh*0.34;txt(c,n,10,r*rh+14,col,13,'left',800);c.strokeStyle=C.line;c.lineWidth=1;line(c,8,cy,w-8,cy);
+    c.strokeStyle=col;c.lineWidth=1.4;c.beginPath();const sp=[];
+    for(let x=8;x<w-8;x+=2){const X=x+t*70,q=(X/(w*0.6))%1,env=q<0.42?Math.sin(Math.PI*q/0.42):0.3*Math.sin(Math.PI*(q-0.42)/0.58);const v=env*(0.25+0.75*hash(Math.floor(X/2)))*amp*0.55;c.moveTo(x,cy-v);c.lineTo(x,cy+v);
+      if(cr&&q<0.55&&hash(Math.floor(X/5)+77)>0.93)sp.push([x,amp*(0.7+0.3*hash(Math.floor(X/5)))]);}
+    c.stroke();if(sp.length){c.strokeStyle=C.amber;c.lineWidth=2.6;c.beginPath();sp.forEach(([x,a])=>{c.moveTo(x,cy-a);c.lineTo(x,cy+a*0.6);});c.stroke();}});};
+
+const pcg=q=>{const e1=g(q,0.085,0.02),e2=0.75*g(q,0.365,0.014);return(e1+e2)*Math.sin(TAU*q*34)+0.03*Math.sin(TAU*q*140);};
+const ecg=q=>0.15*gg(q,0.90,0.022)-0.12*gg(q,0.005,0.006)+1.0*gg(q,0.02,0.007)-0.25*gg(q,0.037,0.008)+0.3*gg(q,0.25,0.035);
+A.heartpcg=(c,w,h,t,dt,s)=>{if(!s.i){s.i=$('#tone1');s.ii=$('#tone2');s.sy=$('#sysL');s.di=$('#diaL');}
+  const P=1.15,p=(t%P)/P,cyc=Math.floor(t/P)%2,stack=w<560;
+  const hb=stack?{x:0,y:0,w:w,h:h*0.42}:{x:0,y:0,w:w*0.36,h:h};
+  const gb=stack?{x:8,y:h*0.46,w:w-16,h:h*0.52}:{x:w*0.38,y:14,w:w*0.6,h:h-28};
+  const sys=p>=0.04&&p<0.35,sc=sys?1-0.13*Math.sin(Math.PI*(p-0.04)/0.31):1,hs=Math.min(hb.w,hb.h)*0.4;
+  heart(c,hb.x+hb.w/2,hb.y+hb.h*0.52,hs*sc,C.coral);
+  const l1=p>=0.04&&p<0.2,l2=p>=0.33&&p<0.48;
+  if(l1)txt(c,'ЛУБ',hb.x+hb.w/2,hb.y+hb.h*0.48,'#fff',Math.max(16,hs*0.4),'center',800);
+  if(l2)txt(c,'ДАБ',hb.x+hb.w/2,hb.y+hb.h*0.48,'#fff',Math.max(16,hs*0.4),'center',800);
+  txt(c,sys?'систола — сжатие':'диастола — расслабление',hb.x+hb.w/2,hb.y+hb.h*0.52+hs*0.85,sys?C.teal:C.violet,13,'center',800);
+  s.i.classList.toggle('lit',l1);s.ii.classList.toggle('lit',l2);s.sy.classList.toggle('lit',sys);s.di.classList.toggle('lit',!sys);
+  const{x,y,w:gw,h:gh}=gb,cy=y+gh*0.6,half=gw/2;
+  c.fillStyle=alpha(C.violet,.09);rr(c,x,y+22,gw,gh-22,10);c.fill();
+  for(let k=0;k<2;k++){const ox=x+k*half;c.fillStyle=alpha(C.teal,.16);c.fillRect(ox+half*0.04,y+22,half*0.31,gh-22);txt(c,'систола',ox+half*0.195,y+34,C.teal,11,'center',800);txt(c,'диастола',ox+half*0.68,y+34,C.violet,11,'center',800);
+    txt(c,'I',ox+half*0.085,y+gh*0.22,C.coral,15,'center',800);txt(c,'II',ox+half*0.365,y+gh*0.22,C.coral,15,'center',800);}
+  txt(c,'ФКГ — запись звуков сердца',x,y+8,C.muted,12);
+  c.beginPath();for(let i=0;i<=gw;i++){const q=(i/gw*2)%1,yy=cy-pcg(q)*gh*0.3;i?c.lineTo(x+i,yy):c.moveTo(x+i,yy);}c.strokeStyle=C.ink;c.lineWidth=1.5;c.stroke();
+  const cx=x+gw*((cyc+p)/2);c.strokeStyle=C.amber;c.lineWidth=2;line(c,cx,y+22,cx,y+gh);};
+
+A.ecgpcg=(c,w,h,t)=>{const P=1.15,ph=(t%(2*P))/(2*P),sh=h/2;
+  [['ЭКГ — электрическая активность',ecg,C.teal,0.32],['ФКГ — звуки сердца',pcg,C.coral,0.3]].forEach(([n,fn,col,k],i)=>{const y0=i*sh,cy=y0+sh*0.62,amp=sh*k*1.6,cx=8+(w-16)*ph;
+    txt(c,n,10,y0+14,col,13,'left',800);
+    const draw=(xe,a,lw)=>{c.beginPath();for(let x=8;x<=xe;x++){const q=((x-8)/(w-16)*2)%1,yy=cy-fn(q)*amp;x===8?c.moveTo(x,yy):c.lineTo(x,yy);}c.strokeStyle=alpha(col,a);c.lineWidth=lw;c.stroke();};
+    draw(w-8,.22,1.5);draw(cx,1,2.2);dot(c,cx,cy-fn(((cx-8)/(w-16)*2)%1)*amp,4,col);});
+  c.setLineDash([3,5]);c.strokeStyle=alpha(C.amber,.6);c.lineWidth=1;for(let k=0;k<2;k++){const x=8+(w-16)*(k+0.02)/2;line(c,x,sh*0.25,x,h-6);}c.setLineDash([]);
+  txt(c,'сначала электричество, потом звук',8+(w-16)*0.03,sh+4,C.amber,11,'left',800);};
+
+A.audio=(c,w,h,t)=>{const F=['125','250','500','1к','2к','4к','8к'],R=[10,5,10,5,10,10,15],Lf=[15,15,20,20,35,60,45];
+  const ml=40,mr=16,mt=34,mb=14,yOf=d=>mt+(d+10)/110*(h-mt-mb),xOf=i=>ml+10+i*(w-ml-mr-20)/6;
+  c.fillStyle=alpha(C.teal,.13);c.fillRect(ml,yOf(-10),w-ml-mr,yOf(20)-yOf(-10));txt(c,'зона нормы',w-mr-6,yOf(5),C.teal,12,'right',800);
+  for(let d=-10;d<=100;d+=10){c.strokeStyle=C.line;c.lineWidth=1;line(c,ml,yOf(d),w-mr,yOf(d));if(d%20===0)txt(c,d+'',ml-6,yOf(d),C.muted,11,'right',700);}
+  F.forEach((f,i)=>{c.strokeStyle=C.line;line(c,xOf(i),mt,xOf(i),h-mb);txt(c,f,xOf(i),mt-12,C.muted,11,'center',700);});
+  txt(c,'Гц →',ml-6,mt-12,C.muted,11,'right',800);txt(c,'дБ',4,mt+4,C.muted,11,'left',800);
+  txt(c,'↓ хуже слышит',w-mr-6,yOf(92),C.coral,12,'right',800);
+  const n=Math.min(1,(t%10)/6)*6;
+  const ser=(D,col,mk)=>{c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=Math.floor(n);i++){const X=xOf(i),Y=yOf(D[i]);i?c.lineTo(X,Y):c.moveTo(X,Y);}const fi=Math.floor(n);if(fi<6){const f=n-fi;c.lineTo(xOf(fi)+(xOf(fi+1)-xOf(fi))*f,yOf(D[fi])+(yOf(D[fi+1])-yOf(D[fi]))*f);}c.stroke();
+    for(let i=0;i<=Math.floor(n);i++){const X=xOf(i),Y=yOf(D[i]);c.lineWidth=2.5;c.strokeStyle=col;if(mk==='o'){c.fillStyle=C.card;c.beginPath();c.arc(X,Y,6,0,TAU);c.fill();c.stroke();}else{line(c,X-6,Y-6,X+6,Y+6);line(c,X-6,Y+6,X+6,Y-6);}}};
+  ser(R,C.coral,'o');ser(Lf,C.sky,'x');
+  if(n>=5)txt(c,'провал на 4 кГц',xOf(5),yOf(60)+20,C.sky,12,'center',800);};
+
+A.hair=(c,w,h,t,dt,s)=>{if(!s.r){s.r=$('#noiseR');s.o=$('#noiseOut');s.lv=$('#noiseLv');s.fat=0;s.dmg=0;s.ord=[...Array(16).keys()].sort((a,b)=>hash(a*7.3)-hash(b*7.3));s.rank=[];s.ord.forEach((v,i)=>s.rank[v]=i);}
+  const L=+s.r.value;s.fat=clamp(s.fat+(L>80?(L-80)/40*0.6:-0.22)*dt,0,1);if(L>95)s.dmg=Math.min(0.75,s.dmg+(L-95)/25*dt*0.07);
+  const N=16,base=h*0.82,top=h*0.24,gap=(w-50)/(N-1);
+  const nw=Math.round(L/30);for(let j=0;j<nw;j++){const r=((t*60+j*30)%90);c.globalAlpha=1-r/90;c.strokeStyle=L>90?C.coral:C.amber;c.lineWidth=2;c.beginPath();c.arc(-20,h*0.45,40+r,-0.5,0.5);c.stroke();}c.globalAlpha=1;
+  c.fillStyle=alpha(C.violet,.28);rr(c,10,base,w-20,h-base-8,10);c.fill();txt(c,'внутреннее ухо',20,base+(h-base)/2-4,C.muted,12);
+  for(let i=0;i<N;i++){const x=25+i*gap,broken=s.rank[i]<s.dmg*N;
+    if(broken){c.strokeStyle=alpha(C.muted,.6);c.lineWidth=5;c.lineCap='round';line(c,x,base,x+gap*0.45,base-7);c.lineCap='butt';continue;}
+    const ang=(L/120)*0.55*Math.sin(TAU*(1.2+L/30)*t+i*0.7)*(1+s.fat*0.4),H=(base-top)*(1-s.fat*0.2),tx=x+Math.sin(ang)*H,ty=base-Math.cos(ang)*H;
+    const col=s.fat>0.35?C.amber:C.teal;c.strokeStyle=col;c.lineWidth=6;c.lineCap='round';line(c,x,base,tx,ty);c.lineWidth=2;for(let k=-1;k<=1;k++)line(c,tx,ty,tx+Math.sin(ang+k*0.35)*14,ty-Math.cos(ang+k*0.35)*14);c.lineCap='butt';}
+  const d=L<25?'тишина, шелест листьев':L<45?'шёпот':L<70?'обычный разговор':L<90?'шумная улица':L<110?'отбойный молоток, наушники на максимум':'концерт у колонок — болевой порог';
+  s.lv.textContent=L+' дБ';
+  let cls='ok',msg=`≈ ${L} дБ — ${d}. Клетки в норме ✓`;
+  if(s.dmg>0.01){cls='bad';msg=`⚠️ Часть клеток погибла — это тугоухость. В жизни они НЕ восстанавливаются.`;}
+  else if(s.fat>0.35){cls='warn';msg=`😵 Утомление слуха → временное снижение слуха. Пройдёт после отдыха в тишине.`;}
+  if(s.o.textContent!==msg){s.o.textContent=msg;s.o.className='status '+cls;}};
+$('#noiseReset').onclick=()=>{const cv=$('canvas[data-anim="hair"]');if(cv._s){cv._s.dmg=0;cv._s.fat=0;}$('#noiseR').value=50;};
+
+function usB(u){const fm=0.2+0.02*Math.sin(u*7),organ=0.38+0.03*Math.sin(u*4+1),list=[{v:0.05,r:0.95},{v:fm,r:0.55},{v:organ,r:0.75}],dx=(u-0.5)/0.2;if(Math.abs(dx)<1){const dv=0.12*Math.sqrt(1-dx*dx);list.push({v:0.68-dv,r:1},{v:0.68+dv,r:0.85});}return{fm,organ,list};}
+const inE=(u,v)=>((u-0.5)/0.2)**2+((v-0.68)/0.12)**2<1;
+A.echo=(c,w,h,t,dt,s)=>{const N=64,M=96;
+  if(!s.off){s.off=document.createElement('canvas');s.off.width=N;s.off.height=M;s.oc=s.off.getContext('2d');s.img=new Float32Array(N*M);s.id=s.oc.createImageData(N,M);s.last=-1;s.lt=0;}
+  const side=w>=560,pad=10,top=54;
+  const T=side?{x:pad,y:top,w:w/2-pad*1.5,h:h-top-pad}:{x:pad,y:top,w:w-pad*2,h:(h-top-30)*0.5};
+  const S=side?{x:w/2+pad*0.5,y:top,w:w/2-pad*1.5,h:h-top-pad}:{x:pad,y:T.y+T.h+30,w:w-pad*2,h:h-(T.y+T.h+30)-pad};
+  const D=0.2,sweep=N*D,LOOP=sweep+3,tau=t%LOOP;
+  if(tau<s.lt){s.img.fill(0);s.last=-1;}s.lt=tau;
+  const ln=Math.min(N-1,Math.floor(tau/D)),done=tau>=sweep,sp=done?2:((tau%D)/D)*2,uOf=i=>0.06+0.88*i/(N-1);
+  const fill=(i,lim)=>{const u=uOf(i),B=usB(u);for(let j=0;j<M;j++){const v=(j+0.5)/M;if(2*v>lim)break;let val=0;if(v>B.organ&&!inE(u,v))val=0.1+0.22*hash(i*131+j*7.7);if(v>B.fm&&v<B.organ)val=0.05+0.08*hash(i*17+j*3.1);for(const b of B.list){const dd=Math.abs(v-b.v)*M;if(dd<1.3)val=Math.max(val,b.r*(1-dd/1.7));}s.img[j*N+i]=val;}};
+  if(ln!==s.last){for(let i=Math.max(0,s.last);i<ln;i++)fill(i,2);s.last=ln;}fill(ln,sp);
+  // tissue
+  txt(c,'Что внутри тела',T.x,14,C.ink,13,'left',800);
+  c.save();rr(c,T.x,T.y,T.w,T.h,12);c.clip();
+  const band=(f1,f2,col)=>{const n=40;c.beginPath();for(let k=0;k<=n;k++){const u=k/n;c[k?'lineTo':'moveTo'](T.x+u*T.w,T.y+f1(u)*T.h);}for(let k=n;k>=0;k--){const u=k/n;c.lineTo(T.x+u*T.w,T.y+f2(u)*T.h);}c.closePath();c.fillStyle=col;c.fill();};
+  band(()=>0,()=>0.05,alpha(C.amber,.55));band(()=>0.05,u=>usB(u).fm,alpha(C.amber,.22));band(u=>usB(u).fm,u=>usB(u).organ,alpha(C.coral,.28));band(u=>usB(u).organ,()=>1,alpha(C.violet,.3));
+  c.fillStyle=alpha(C.sky,.55);c.beginPath();c.ellipse(T.x+0.5*T.w,T.y+0.68*T.h,0.2*T.w,0.12*T.h,0,0,TAU);c.fill();
+  [['кожа',0.025],['жир',0.125],['мышца',0.3],['орган',0.5],['киста (жидкость)',0.68]].forEach(([n,v],i)=>txt(c,n,i===4?T.x+T.w/2:T.x+8,T.y+v*T.h,C.ink,11,i===4?'center':'left',800));
+  const u=uOf(ln),px=T.x+u*T.w;
+  if(!done){if(sp<1){c.strokeStyle=C.teal;c.lineWidth=3;c.beginPath();const y=T.y+sp*T.h;c.arc(px,y-16,18,Math.PI*0.2,Math.PI*0.8);c.stroke();}
+    for(const b of usB(u).list){if(sp>b.v&&sp<2*b.v){const y=T.y+(2*b.v-sp)*T.h;c.globalAlpha=b.r;c.strokeStyle=C.amber;c.lineWidth=2.5;c.beginPath();c.arc(px,y+14,13,Math.PI*1.2,Math.PI*1.8);c.stroke();c.globalAlpha=1;}}}
+  c.restore();
+  c.fillStyle=C.ink;rr(c,px-14,T.y-22,28,22,6);c.fill();c.strokeStyle=C.muted;c.lineWidth=2;line(c,px,T.y-22,px,26);
+  if(side||true)txt(c,'датчик',px+18,T.y-11,C.muted,11,'left',800);
+  // screen
+  const d=s.id.data;for(let k=0;k<N*M;k++){const v=Math.min(255,s.img[k]*255);d[k*4]=v;d[k*4+1]=v;d[k*4+2]=v;d[k*4+3]=255;}s.oc.putImageData(s.id,0,0);
+  txt(c,'Что видит врач на экране',S.x,side?14:S.y-14,C.ink,13,'left',800);
+  c.save();rr(c,S.x,S.y,S.w,S.h,12);c.clip();c.fillStyle='#03060c';c.fillRect(S.x,S.y,S.w,S.h);c.imageSmoothingEnabled=true;c.drawImage(s.off,S.x,S.y,S.w,S.h);
+  if(!done){const sx=S.x+S.w*(ln+0.5)/N;c.strokeStyle=alpha('#2dd4bf',.7);c.lineWidth=1.5;line(c,sx,S.y,sx,S.y+S.h);}
+  txt(c,'глубина ↓',S.x+S.w-8,S.y+14,'#8fa3bf',11,'right',700);if(done)txt(c,'чёрное пятно = жидкость',S.x+S.w/2,S.y+S.h-14,'#9fe9da',12,'center',800);
+  c.restore();};
+
+/* ---------- loop ---------- */
+function fit(cv){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return null;const d=Math.min(window.devicePixelRatio||1,2);if(cv._w!==w||cv._h!==h||cv._d!==d){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv._w=w;cv._h=h;cv._d=d;}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return c;}
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;const t=now/1000;
+  if(cur>=0)slides[cur].querySelectorAll('canvas[data-anim]').forEach(cv=>{const c=fit(cv);if(!c)return;cv._s=cv._s||{};const f=A[cv.dataset.anim];if(f){try{f(c,cv._w,cv._h,t,dt,cv._s);}catch(e){console.error(e);}}});
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+
+/* ---------- audio ---------- */
+let AC=null;
+function ac(){if(!AC){const K=window.AudioContext||window.webkitAudioContext;if(!K)return null;AC=new K();}if(AC.state==='suspended')AC.resume();return AC;}
+function noise(a,dur){const b=a.createBuffer(1,Math.floor(a.sampleRate*dur),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s;}
+function env(a,node,peak,dur){const gn=a.createGain(),n=a.currentTime;gn.gain.setValueAtTime(0.0001,n);gn.gain.exponentialRampToValueAtTime(peak,n+0.008);gn.gain.exponentialRampToValueAtTime(0.0001,n+dur);node.connect(gn).connect(a.destination);return gn;}
+function perc(type){try{const a=ac();if(!a)return;const n=a.currentTime;
+  if(type==='clear'){const s=noise(a,1),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=320;s.connect(f);env(a,f,0.9,0.9);s.start(n);const o=a.createOscillator();o.frequency.value=95;env(a,o,0.45,0.7);o.start(n);o.stop(n+0.8);}
+  else if(type==='dull'){const s=noise(a,0.2),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1300;f.Q.value=1.2;s.connect(f);env(a,f,0.25,0.09);s.start(n);}
+  else{[[180,0.5],[360,0.22],[540,0.1]].forEach(([fr,p])=>{const o=a.createOscillator();o.frequency.setValueAtTime(fr*1.04,n);o.frequency.exponentialRampToValueAtTime(fr,n+0.1);env(a,o,p,0.6);o.start(n);o.stop(n+0.7);});}
+}catch(e){}}
+function tone(f){try{const a=ac();if(!a)return;const n=a.currentTime,o=a.createOscillator(),gn=a.createGain();o.frequency.value=f;gn.gain.setValueAtTime(0.0001,n);gn.gain.exponentialRampToValueAtTime(0.05,n+0.05);gn.gain.setValueAtTime(0.05,n+0.6);gn.gain.exponentialRampToValueAtTime(0.0001,n+0.75);o.connect(gn).connect(a.destination);o.start(n);o.stop(n+0.8);}catch(e){}}
+$$('[data-snd]').forEach(b=>b.onclick=()=>perc(b.dataset.snd));
+$$('[data-tone]').forEach(b=>b.onclick=()=>tone(+b.dataset.tone));
+
+/* ---------- Q&A ---------- */
+const QA=[
+ ['Что такое механические колебания?','Повторяющиеся движения тела <b>около положения равновесия</b>. Пример: качели, маятник.'],
+ ['Чем отличаются свободные и вынужденные колебания?','<b>Свободные</b> — после одного толчка, без постоянной внешней силы. <b>Вынужденные</b> — под действием внешней периодической силы.'],
+ ['Что такое резонанс?','Резкое увеличение амплитуды, когда частота внешнего воздействия <b>совпадает с собственной частотой</b> системы.'],
+ ['Что такое механическая волна?','Распространение механических колебаний в упругой среде <b>с переносом энергии</b> (вещество при этом не переносится).'],
+ ['Чем отличаются продольные и поперечные волны?','<b>Продольные</b> — частицы колеблются вдоль направления волны (звук в воздухе). <b>Поперечные</b> — перпендикулярно (волна на верёвке).'],
+ ['Что такое биоакустика?','Раздел биофизики, изучающий <b>звуковые явления в живых организмах</b>.'],
+ ['Какие бывают частоты звука?','Инфразвук <b>&lt;20 Гц</b>; слышимый <b>20 Гц–20 кГц</b>; ультразвук <b>20 кГц–1 ГГц</b>; гиперзвук <b>&gt;1 ГГц</b>.'],
+ ['Что такое аускультация?','Выслушивание звуков внутренних органов (<b>сердца и лёгких</b>) с помощью стетоскопа.'],
+ ['Как устроен стетоскоп?','<b>Головка</b> (к телу) → <b>трубки</b> (передают колебания) → <b>ушные оливы</b> (в уши врача).'],
+ ['Чем отличаются I и II сердечные тоны?','<b>I тон</b> — закрытие атриовентрикулярных клапанов, начало систолы. <b>II тон</b> — закрытие полулунных клапанов, начало диастолы.'],
+ ['Что такое перкуссия и какие звуки при ней бывают?','Выстукивание тела и анализ звука. Звуки: <b>ясный лёгочный</b> (лёгкие), <b>тупой</b> (печень), <b>тимпанический</b> (желудок, кишечник).'],
+ ['Что такое аудиометрия?','Исследование слуха аудиометром: чувствительность к звукам разной <b>частоты и интенсивности</b>. Результат — <b>аудиограмма</b>.'],
+ ['Как шум влияет на организм?','<b>Специфически</b> — на слух (утомление → тугоухость). <b>Неспецифически</b> — на организм (стресс, внимание, давление, пульс).'],
+ ['Как работает УЗИ?','Пьезокристалл создаёт ультразвук → волны отражаются <b>от границ тканей</b> → датчик ловит эхо → компьютер строит изображение.'],
+ ['Что такое пьезоэлектрический эффект?','Возникновение <b>электрического заряда</b> при механической деформации определённых кристаллов.']];
+$('#qgrid').innerHTML=QA.map(([q,a],i)=>`<button class="qc"><div class="qi"><div class="face front"><span class="qn">Вопрос ${i+1}</span><span class="qq">${q}</span><span class="hint">Нажми, чтобы увидеть ответ ↻</span></div><div class="face back"><div>${a}</div></div></div></button>`).join('');
+$$('.qc').forEach(b=>b.onclick=()=>b.classList.toggle('flip'));
+$('#flipAll').onclick=e=>{const any=$$('.qc:not(.flip)').length>0;$$('.qc').forEach(b=>b.classList.toggle('flip',any));e.target.textContent=any?'Скрыть ответы':'Показать все ответы';};
+
+window.addEventListener('resize',()=>{$('#nextBtn').textContent=window.innerWidth<420?'→':'Далее →';});
+go(hashN());
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>

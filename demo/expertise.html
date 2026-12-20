@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экологическая экспертиза</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E4E9E2; --ink:#1B2B27; --mute:#56645E; --rule:#BCC6BD; --paper:#EEF1EC;
+  --L1:#2F3B2A; --L2:#4D3A2B; --L3:#76563A; --L4:#A57C4D; --L5:#CDB07A; --L6:#8C8E7D; --L7:#577780; --L8:#2C4A57;
+  --ok:#2F6E4E; --no:#9B3A2C;
+  --hf:'Oswald','Arial Narrow',Impact,sans-serif;
+  --bf:'PT Serif',Georgia,'Times New Roman',serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#cfd6cd;color:var(--ink);font-family:var(--bf)}
+#deck{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));background:var(--bg);overflow:hidden}
+
+/* soil texture shared */
+.tex{background-image:
+  radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.6px),
+  radial-gradient(rgba(0,0,0,.13) 1.4px,transparent 1.9px);
+  background-size:11px 13px,17px 15px;background-position:0 0,6px 4px}
+
+/* ===== slides ===== */
+.slide{position:absolute;inset:0;padding:110px 150px 130px 300px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s}
+.slide.active{opacity:1;visibility:visible;transition-delay:0s}
+
+h1,h2,h3,h4{font-family:var(--hf);font-weight:500;letter-spacing:-.005em}
+h2{font-size:78px;line-height:1.02;max-width:1350px}
+h3{font-size:36px;line-height:1.15;font-weight:500}
+p,li,td,dd{font-size:27px;line-height:1.6}
+.lead{font-size:31px;line-height:1.55;max-width:1080px;margin-top:34px}
+.note{font-style:italic;color:var(--mute);font-size:22px;line-height:1.5}
+.mute{color:var(--mute)}
+b{font-weight:700}
+
+/* ===== core column ===== */
+#core{position:absolute;left:112px;top:96px;width:60px;height:888px;border-radius:30px;overflow:hidden;z-index:5;display:flex;flex-direction:column;
+  box-shadow:inset -10px 0 18px rgba(0,0,0,.28),inset 8px 0 12px rgba(255,255,255,.12),0 0 0 2px rgba(27,43,39,.18);transition:opacity .6s}
+#core div{width:100%}
+#clamp{position:absolute;left:100px;width:84px;height:16px;margin-top:-8px;border:3px solid var(--ink);border-radius:8px;z-index:6;transition:top .9s cubic-bezier(.65,0,.25,1),opacity .6s}
+#clamp::after{content:"";position:absolute;left:100%;top:4px;width:30px;height:3px;background:var(--ink)}
+body.bare #core,body.bare #clamp{opacity:0}
+.foot{position:absolute;bottom:52px;z-index:6;font-style:italic;font-size:20px;color:var(--mute);transition:opacity .6s}
+#secname{left:300px}#pager{right:150px;font-style:normal;font-family:var(--hf);font-size:22px;letter-spacing:.02em}
+body.bare #secname{opacity:0}
+body.ondiv .foot{color:rgba(255,255,255,.75)}
+body.ondiv.lightdiv .foot{color:rgba(27,43,39,.7)}
+
+/* ===== title ===== */
+.title{padding:100px 150px 110px 150px;display:grid;grid-template-columns:1fr 520px;align-items:center;gap:60px}
+.title .uni{font-size:24px;line-height:1.55;color:var(--mute);max-width:820px}
+.title h1{font-size:176px;line-height:.92;font-weight:600;margin:46px 0 30px;letter-spacing:-.015em}
+.title .disc{font-style:italic;font-size:30px}
+.people{display:grid;grid-template-columns:auto auto;gap:70px;margin-top:64px;justify-content:start}
+.people h4{font-family:var(--bf);font-style:italic;font-weight:400;font-size:21px;color:var(--mute);margin-bottom:10px}
+.people p{font-size:26px;line-height:1.5}
+.bigwrap{position:relative;height:860px;display:flex;justify-content:center}
+.bigcore{position:relative;width:250px;height:860px;border-radius:125px/40px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:inset -40px 0 50px rgba(0,0,0,.35),inset 26px 0 30px rgba(255,255,255,.12);
+  clip-path:inset(100% 0 0 0 round 125px);transition:clip-path 2.2s cubic-bezier(.7,0,.2,1) .3s}
+.slide.active .bigcore{clip-path:inset(0 0 0 0 round 125px)}
+.bigcore div{flex:1}
+.ticks{position:absolute;left:calc(50% + 150px);top:0;height:860px;display:flex;flex-direction:column}
+.ticks span{flex:1;font-family:var(--hf);font-size:18px;color:var(--mute);border-top:2px solid var(--ink);width:54px;padding-top:6px;opacity:0;transition:opacity .6s}
+.slide.active .ticks span{opacity:1}
+.slide.active .ticks span:nth-child(n){transition-delay:calc(1.6s + var(--k) * 90ms)}
+
+/* ===== toc ===== */
+.toc{margin-top:54px;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;max-width:1440px}
+.toc div{display:grid;grid-template-columns:90px 1fr 220px;align-items:center;padding:0 40px;height:74px;color:#fff;font-size:27px}
+.toc b{font-family:var(--hf);font-weight:500;font-size:34px}
+.toc span:last-child{text-align:right;font-style:italic;font-size:21px;opacity:.85}
+.toc .lt{color:var(--ink)}
+
+/* ===== divider ===== */
+.div{background-color:var(--c);color:#F3F1EA;padding-left:300px}
+.div::before{content:"";position:absolute;inset:0;opacity:.9;pointer-events:none}
+.div .k{font-style:italic;font-size:28px;opacity:.85;position:relative}
+.div h1{font-size:210px;line-height:.9;font-weight:600;margin:30px 0 40px;position:relative;letter-spacing:-.02em}
+.div p{font-size:34px;max-width:1000px;position:relative;opacity:.92}
+.div.lt{color:var(--ink)}
+
+/* ===== definition ===== */
+.def{margin-top:46px;padding:48px 0 48px 56px;border-left:10px solid var(--c);max-width:1360px;font-size:38px;line-height:1.5}
+.def + .note{margin-top:26px;padding-left:66px}
+
+/* ===== split ===== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:50px}
+.two.w{grid-template-columns:1.25fr 1fr}
+.blk h3{margin-bottom:14px}
+.blk + .blk{margin-top:36px}
+.side{padding:44px 48px;background:var(--paper);border-radius:6px 30px 6px 30px}
+.side p{font-size:25px}
+.side .big-q{font-family:var(--hf);font-size:62px;line-height:1.08;font-weight:400}
+
+/* ===== table ===== */
+table{width:100%;max-width:1470px;border-collapse:collapse;margin-top:46px}
+th{font-family:var(--hf);font-weight:500;font-size:26px;text-align:left;padding:0 26px 16px 0;border-bottom:3px solid var(--ink)}
+td{font-size:25px;line-height:1.45;padding:20px 26px 20px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child{font-family:var(--hf);font-size:28px;font-weight:500;width:300px;line-height:1.2}
+tr.hl td{background:var(--paper)}tr.hl td:first-child{box-shadow:inset 8px 0 0 var(--c);padding-left:22px}
+
+/* ===== chain / flow (real sequences) ===== */
+.chain{display:grid;margin-top:64px;gap:0;max-width:1480px}
+.chain div{padding:26px 26px 0 0;border-top:8px solid var(--c);position:relative}
+.chain div:nth-child(odd){border-top-color:color-mix(in srgb,var(--c) 60%,var(--bg))}
+.chain i{font-style:normal;font-family:var(--hf);font-size:58px;font-weight:300;display:block;line-height:1;margin-bottom:16px;color:var(--mute)}
+.chain h4{font-size:30px;font-weight:500;line-height:1.15;margin-bottom:10px}
+.chain p{font-size:21px;line-height:1.5;color:var(--mute)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:48px 40px;margin-top:56px;max-width:1480px}
+.flow div{border-top:8px solid var(--c);padding-top:22px}
+.flow i{font-style:normal;font-family:var(--hf);font-size:58px;font-weight:300;line-height:1;color:var(--mute);display:block;margin-bottom:12px}
+.flow h4{font-size:30px;font-weight:500;line-height:1.15;margin-bottom:8px}
+.flow p{font-size:21px;line-height:1.5;color:var(--mute)}
+
+/* ===== vertical timeline ===== */
+.vtl{margin-top:44px;position:relative;max-width:1400px}
+.vtl::before{content:"";position:absolute;left:207px;top:12px;bottom:12px;width:4px;background:var(--c);border-radius:2px}
+.vtl div{display:grid;grid-template-columns:180px 1fr;gap:70px;padding:13px 0;position:relative}
+.vtl div::after{content:"";position:absolute;left:200px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.vtl b{font-family:var(--hf);font-weight:500;font-size:44px;line-height:1;text-align:right}
+.vtl p{font-size:25px;line-height:1.45}
+
+/* ===== strata pyramid ===== */
+.strata{margin-top:44px;display:flex;flex-direction:column;gap:6px}
+.strata div{padding:20px 34px;color:#F3F1EA;border-radius:4px 22px 22px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:30px}
+.strata h4{font-size:32px;font-weight:500;white-space:nowrap}
+.strata span{font-size:21px;line-height:1.4;opacity:.92;text-align:right}
+
+/* ===== definition rows ===== */
+.rows{margin-top:40px;max-width:1480px}
+.rows div{display:grid;grid-template-columns:420px 1fr;gap:50px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.rows div:last-child{border-bottom:0}
+.rows h4{font-size:34px;font-weight:500;line-height:1.2}
+.rows p{font-size:26px;line-height:1.5;color:var(--mute)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+.rows.cols div{grid-template-columns:1fr;gap:6px}
+
+/* ===== grid of aspects ===== */
+.asp{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;max-width:1480px;border-top:3px solid var(--ink)}
+.asp div{padding:30px 30px 34px 0;border-bottom:1px solid var(--rule)}
+.asp div:nth-child(n+5){border-bottom:0}
+.asp h4{font-size:38px;font-weight:500;margin-bottom:10px}
+.asp p{font-size:21px;line-height:1.5;color:var(--mute);max-width:330px}
+.asp s{display:block;width:34px;height:10px;background:var(--c);margin-bottom:20px;border-radius:5px}
+
+/* ===== fork ===== */
+.fork{display:grid;grid-template-columns:380px 220px 1fr;align-items:center;margin-top:50px;max-width:1480px}
+.fork .src{padding:40px;background:var(--ink);color:var(--bg);border-radius:6px 30px 6px 30px}
+.fork .src h4{font-size:40px;font-weight:500;margin-bottom:10px}
+.fork .src p{font-size:21px;opacity:.8;line-height:1.5}
+.fork svg{width:220px;height:520px}
+.fork .out{display:flex;flex-direction:column;gap:50px}
+.fork .o{padding:30px 40px;border-left:12px solid}
+.fork .o h4{font-size:40px;font-weight:500;margin-bottom:8px}
+.fork .o p{font-size:22px;line-height:1.5}
+.fork .yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.fork .yes h4{color:var(--ok)}
+.fork .nope{border-color:var(--no);background:color-mix(in srgb,var(--no) 9%,transparent)}
+.fork .nope h4{color:var(--no)}
+
+/* ===== case ===== */
+.case{display:grid;grid-template-columns:600px 1fr;gap:90px;align-items:start}
+.case .place{font-family:var(--hf);font-size:120px;font-weight:600;line-height:.92;letter-spacing:-.015em}
+.case .where{font-style:italic;font-size:26px;color:var(--mute);margin-top:24px}
+.case .fact{margin-top:50px;padding-top:24px;border-top:3px solid var(--ink)}
+.case .fact b{font-family:var(--hf);font-weight:500;font-size:74px;line-height:1;display:block}
+.case .fact span{font-size:22px;color:var(--mute);display:block;margin-top:8px;line-height:1.45}
+.case h3{margin-bottom:12px}
+.case .blk p{font-size:25px}
+.case .lesson{margin-top:40px;padding:34px 40px;background:var(--paper);border-left:10px solid var(--c)}
+
+/* ===== statement ===== */
+.state{padding-right:200px}
+.state h2{font-size:104px;line-height:1.02;max-width:1450px;font-weight:500}
+
+/* ===== conclusions / sources ===== */
+.concl{margin-top:44px;max-width:1420px}
+.concl p{font-size:27px;line-height:1.5;padding:18px 0 18px 46px;border-bottom:1px solid var(--rule);position:relative}
+.concl p::before{content:"";position:absolute;left:0;top:32px;width:22px;height:8px;border-radius:4px;background:var(--c)}
+.srcs{margin-top:40px;columns:2;column-gap:80px;max-width:1500px;list-style:none;counter-reset:n}
+.srcs li{font-size:21px;line-height:1.5;padding:10px 0 10px 44px;position:relative;break-inside:avoid}
+.srcs li::before{counter-increment:n;content:counter(n);position:absolute;left:0;font-family:var(--hf);font-size:22px;color:var(--mute)}
+
+/* ===== end ===== */
+.end{padding-left:150px}
+.end h1{font-size:230px;line-height:.88;font-weight:600;letter-spacing:-.02em}
+.end .lead{max-width:1100px}
+
+@media (prefers-reduced-motion:reduce){
+  .slide,#clamp,.bigcore,.ticks span{transition:none!important}
+  .bigcore{clip-path:none}
+}
+</style>
+</head>
+<body class="bare">
+<main id="deck">
+
+<div id="core"></div>
+<div id="clamp"></div>
+<div class="foot" id="secname"></div>
+<div class="foot" id="pager"></div>
+
+<!-- 1 -->
+<section class="slide title" data-s="0">
+  <div>
+    <p class="uni">Кыргызский национальный аграрный университет имени К.&nbsp;И.&nbsp;Скрябина. Факультет гидромелиорации, экологии и землеустройства, кафедра водного и земельного менеджмента</p>
+    <h1>Экологическая экспертиза</h1>
+    <p class="disc">Дисциплина «Экологическое право»</p>
+    <div class="people">
+      <div><h4>Выполнили</h4><p>Ваше имя</p></div>
+      <div><h4>Проверила</h4><p>Имя преподавателя</p></div>
+    </div>
+  </div>
+  <div class="bigwrap">
+    <div class="bigcore tex" id="bigcore"></div>
+    <div class="ticks" id="ticks"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-s="0">
+  <h2>Как устроен этот доклад</h2>
+  <p class="lead" style="margin-top:20px">Восемь разделов — как восемь слоёв почвенного керна. Слева на каждом слайде видно, на какой «глубине» мы находимся.</p>
+  <div class="toc" id="toc"></div>
+</section>
+
+<!-- 3 DIV 1 -->
+<section class="slide div tex" data-s="1">
+  <p class="k">Раздел 1 из 8</p>
+  <h1>Понятие и назначение</h1>
+  <p>Что такое экологическая экспертиза и чем она отличается от похожих инструментов.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-s="1">
+  <h2>Что это такое</h2>
+  <div class="def">Экологическая экспертиза — установление соответствия намечаемой хозяйственной и иной деятельности экологическим требованиям и определение допустимости реализации проекта, чтобы предупредить возможный вред окружающей среде.</div>
+  <p class="note">Общепринятое определение доктрины экологического права; близкий по смыслу подход закреплён в Законе КР «Об экологической экспертизе».</p>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-s="1">
+  <h2>Предупредить дешевле, чем исправить</h2>
+  <div class="two w">
+    <div>
+      <p class="lead" style="margin-top:0">Экспертиза проводится <b>до</b> начала строительства. Когда котлован уже вырыт, лес вырублен, а водоносный горизонт загрязнён, вред часто невозможно отменить ни деньгами, ни штрафами.</p>
+    </div>
+    <div>
+      <div class="blk"><h3>Предупредительная функция</h3><p class="mute">Не допустить опасный проект до реализации.</p></div>
+      <div class="blk"><h3>Контрольная функция</h3><p class="mute">Проверить, соблюдены ли экологические нормы.</p></div>
+      <div class="blk"><h3>Информационная функция</h3><p class="mute">Дать государству и жителям достоверные данные о последствиях.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-s="1">
+  <h2>Не путать с соседями</h2>
+  <table>
+    <tr><th>Инструмент</th><th>Когда</th><th>Кто проводит</th><th>Результат</th></tr>
+    <tr><td>Оценка воздействия (ОВОС)</td><td>При подготовке проекта</td><td>Заказчик с привлечением специалистов</td><td>Материалы о возможном воздействии</td></tr>
+    <tr class="hl"><td>Экологическая экспертиза</td><td>До решения о реализации</td><td>Уполномоченный государственный орган, эксперты, общественность</td><td>Заключение: допустить проект или нет</td></tr>
+    <tr><td>Экологический контроль</td><td>Во время работы объекта</td><td>Государственная инспекция</td><td>Предписания, штрафы, приостановка</td></tr>
+    <tr><td>Экологический аудит</td><td>По инициативе предприятия</td><td>Независимый аудитор</td><td>Оценка соответствия и рекомендации</td></tr>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-s="1">
+  <h2>Место экспертизы в жизни проекта</h2>
+  <p class="lead">Экспертиза — фильтр между замыслом и стройкой. Без её положительного заключения следующие шаги закрыты.</p>
+  <div class="chain" style="grid-template-columns:repeat(6,1fr)">
+    <div><i>1</i><h4>Замысел</h4><p>Идея, выбор площадки</p></div>
+    <div><i>2</i><h4>ОВОС</h4><p>Прогноз воздействия</p></div>
+    <div><i>3</i><h4>Экспертиза</h4><p>Решение о допустимости</p></div>
+    <div><i>4</i><h4>Разрешения</h4><p>Лицензии, согласования</p></div>
+    <div><i>5</i><h4>Строительство</h4><p>По условиям заключения</p></div>
+    <div><i>6</i><h4>Контроль</h4><p>Мониторинг и надзор</p></div>
+  </div>
+</section>
+
+<!-- 8 DIV 2 -->
+<section class="slide div tex" data-s="2">
+  <p class="k">Раздел 2 из 8</p>
+  <h1>История</h1>
+  <p>Как идея «сначала проверь — потом строй» прошла путь от одного закона США до мировой нормы.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-s="2">
+  <h2>Мировой путь</h2>
+  <div class="vtl">
+    <div><b>1969</b><p>Закон США о национальной экологической политике (NEPA) — первое в мире требование оценивать воздействие крупных проектов</p></div>
+    <div><b>1970-е</b><p>Процедуры оценки появляются в Канаде, Австралии, Франции и других странах</p></div>
+    <div><b>1985</b><p>Директива ЕЭС 85/337 вводит обязательную ОВОС во всех странах Сообщества</p></div>
+    <div><b>1991</b><p>Конвенция Эспо — оценка воздействия в трансграничном контексте</p></div>
+    <div><b>1992</b><p>Декларация Рио, принцип 17: ОВОС признана национальным инструментом</p></div>
+    <div><b>1998</b><p>Орхусская конвенция закрепляет участие общественности в решениях</p></div>
+    <div><b>2003</b><p>Киевский протокол о стратегической экологической оценке программ и планов</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-s="2">
+  <h2>Путь Кыргызстана</h2>
+  <div class="vtl">
+    <div><b>1988</b><p>В СССР создан Госкомприроды, начинает формироваться государственная экологическая экспертиза проектов</p></div>
+    <div><b>1999</b><p>Приняты законы КР «Об охране окружающей среды» и «Об экологической экспертизе»</p></div>
+    <div><b>2001</b><p>Кыргызстан присоединяется к Орхусской конвенции и Конвенции Эспо</p></div>
+    <div><b>2009</b><p>Закон «Общий технический регламент по обеспечению экологической безопасности в КР»</p></div>
+    <div><b>2015</b><p>Утверждено Положение о порядке проведения оценки воздействия на окружающую среду</p></div>
+    <div><b>2021</b><p>Создано Министерство природных ресурсов, экологии и технического надзора КР</p></div>
+  </div>
+</section>
+
+<!-- 11 DIV 3 -->
+<section class="slide div tex" data-s="3">
+  <p class="k">Раздел 3 из 8</p>
+  <h1>Правовая основа</h1>
+  <p>На каких документах держится экологическая экспертиза в Кыргызстане.</p>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-s="3">
+  <h2>Иерархия источников</h2>
+  <div class="strata">
+    <div style="width:46%;background:var(--L8)"><h4>Конституция КР</h4><span>Право на благоприятную среду</span></div>
+    <div style="width:60%;background:var(--L7)"><h4>Международные договоры</h4><span>Орхусская конвенция, Конвенция Эспо</span></div>
+    <div style="width:76%;background:var(--L3)"><h4>Законы КР</h4><span>«Об охране окружающей среды», «Об экологической экспертизе», технический регламент по экологической безопасности</span></div>
+    <div style="width:88%;background:var(--L2)"><h4>Постановления Кабинета Министров</h4><span>Положение о порядке проведения ОВОС</span></div>
+    <div style="width:100%;background:var(--L1)"><h4>Ведомственные акты</h4><span>Инструкции, нормативы допустимых выбросов и сбросов</span></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-s="3">
+  <h2>Закон «Об экологической экспертизе»</h2>
+  <p class="lead">Принят 16 июня 1999 года. Это главный документ темы: он определяет, что проверяется, кем, как и что бывает за нарушения.</p>
+  <div class="rows cols">
+    <div><h4>Цели и принципы</h4><p>Зачем проводится экспертиза</p></div>
+    <div><h4>Виды экспертизы</h4><p>Государственная и общественная</p></div>
+    <div><h4>Объекты</h4><p>Что обязательно проверяется</p></div>
+    <div><h4>Порядок проведения</h4><p>Сроки, документы, заключение</p></div>
+    <div><h4>Права и обязанности</h4><p>Заказчика, экспертов, граждан</p></div>
+    <div><h4>Ответственность</h4><p>За нарушение требований закона</p></div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-s="3">
+  <h2>Цели экспертизы</h2>
+  <div class="rows">
+    <div><h4>Предупреждение вреда</h4><p>Не допустить негативного воздействия проекта на природу и здоровье людей.</p></div>
+    <div><h4>Проверка соответствия</h4><p>Оценить, отвечает ли проект экологическим нормам и законодательству.</p></div>
+    <div><h4>Достаточность мер</h4><p>Проверить, хватает ли предусмотренных мер по охране среды.</p></div>
+    <div><h4>Экологическая безопасность</h4><p>Обеспечить права граждан на благоприятную окружающую среду.</p></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-s="3">
+  <h2>Принципы</h2>
+  <div class="two w" style="margin-top:40px">
+    <div class="side">
+      <p class="big-q">Презумпция потенциальной экологической опасности</p>
+      <p style="margin-top:24px">Любая деятельность считается потенциально опасной для природы, пока заказчик не докажет обратное. Бремя доказывания лежит на том, кто хочет строить.</p>
+    </div>
+    <div class="rows" style="margin-top:0">
+      <div style="grid-template-columns:1fr;gap:4px;padding:14px 0"><h4>Обязательность</h4><p>Проводится до принятия решения о реализации</p></div>
+      <div style="grid-template-columns:1fr;gap:4px;padding:14px 0"><h4>Комплексность</h4><p>Учитываются все виды воздействия вместе</p></div>
+      <div style="grid-template-columns:1fr;gap:4px;padding:14px 0"><h4>Научная обоснованность</h4><p>Выводы опираются на данные и методики</p></div>
+      <div style="grid-template-columns:1fr;gap:4px;padding:14px 0"><h4>Независимость экспертов</h4><p>Эксперт не зависит от заказчика</p></div>
+      <div style="grid-template-columns:1fr;gap:4px;padding:14px 0"><h4>Гласность</h4><p>Общественность участвует и получает информацию</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-s="3">
+  <h2>Международная опора</h2>
+  <div class="rows">
+    <div><h4>Декларация Рио, 1992</h4><p>Принцип 17: оценка экологических последствий проводится для проектов, которые могут нанести значительный вред среде.</p></div>
+    <div><h4>Конвенция Эспо, 1991</h4><p>Если проект может навредить соседней стране, её нужно уведомить и учесть её мнение.</p></div>
+    <div><h4>Орхусская конвенция, 1998</h4><p>Право граждан на информацию, участие в решениях и обращение в суд по экологическим вопросам.</p></div>
+    <div><h4>Киевский протокол, 2003</h4><p>Стратегическая экологическая оценка: проверяются не только проекты, но и планы и программы.</p></div>
+  </div>
+</section>
+
+<!-- 17 DIV 4 -->
+<section class="slide div tex lt" data-s="4">
+  <p class="k">Раздел 4 из 8</p>
+  <h1>Виды и объекты</h1>
+  <p>Кто проводит экспертизу и что именно попадает под проверку.</p>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-s="4">
+  <h2>Два вида экспертизы</h2>
+  <table>
+    <tr><th></th><th>Государственная</th><th>Общественная</th></tr>
+    <tr><td>Кто проводит</td><td>Уполномоченный государственный орган в области охраны среды</td><td>Общественные объединения и граждане</td></tr>
+    <tr><td>Обязательность</td><td>Обязательна для объектов, указанных в законе</td><td>Добровольная, по инициативе общества</td></tr>
+    <tr><td>Сила заключения</td><td>Юридически обязательна: без положительного заключения проект не реализуется</td><td>Рекомендательная, но учитывается государственной экспертизой</td></tr>
+    <tr><td>Финансирование</td><td>За счёт заказчика проекта</td><td>За счёт общественных объединений и добровольных средств</td></tr>
+  </table>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-s="4">
+  <h2>Государственная экспертиза</h2>
+  <div class="two">
+    <div>
+      <p class="lead" style="margin-top:0">Проводится Министерством природных ресурсов, экологии и технического надзора КР. Для проверки сложных проектов формируются экспертные комиссии, привлекаются внештатные специалисты.</p>
+    </div>
+    <div>
+      <div class="blk"><h3>Обязательна</h3><p class="mute">Для всех объектов, перечисленных в законе.</p></div>
+      <div class="blk"><h3>Решающая</h3><p class="mute">Положительное заключение — условие финансирования и начала работ.</p></div>
+      <div class="blk"><h3>Утверждается органом</h3><p class="mute">Заключение комиссии приобретает юридическую силу после утверждения.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-s="4">
+  <h2>Общественная экспертиза</h2>
+  <div class="two">
+    <div>
+      <p class="lead" style="margin-top:0">Голос жителей, которых проект касается напрямую. Её проводят общественные объединения: экологические НПО, инициативные группы, научные сообщества.</p>
+      <p class="note" style="margin-top:30px">Проводится до или одновременно с государственной экспертизой.</p>
+    </div>
+    <div>
+      <div class="blk"><h3>Независимый взгляд</h3><p class="mute">Замечает то, что пропустил заказчик.</p></div>
+      <div class="blk"><h3>Публичность</h3><p class="mute">Результаты передаются в госорган и могут публиковаться в СМИ.</p></div>
+      <div class="blk"><h3>Влияние</h3><p class="mute">Сама по себе не запрещает проект, но её выводы должны быть рассмотрены.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-s="4">
+  <h2>Что подлежит экспертизе</h2>
+  <div class="rows cols">
+    <div><h4>Строительство и реконструкция</h4><p>Проекты новых и расширяемых предприятий</p></div>
+    <div><h4>Обоснования инвестиций</h4><p>ТЭО и бизнес-планы крупных проектов</p></div>
+    <div><h4>Градостроительная документация</h4><p>Генпланы, проекты планировки территорий</p></div>
+    <div><h4>Проекты нормативных актов</h4><p>Программы и концепции, влияющие на среду</p></div>
+    <div><h4>Новая техника и технологии</h4><p>Материалы, вещества, оборудование</p></div>
+    <div><h4>Природопользование</h4><p>Документы для получения лицензий и разрешений</p></div>
+    <div><h4>Действующие объекты</h4><p>По решению уполномоченного органа</p></div>
+    <div><h4>Трансграничные проекты</h4><p>С возможным воздействием на соседние страны</p></div>
+  </div>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-s="4">
+  <h2>Что проверяет эксперт</h2>
+  <div class="asp">
+    <div><s></s><h4>Воздух</h4><p>Выбросы, пыль, запахи, парниковые газы</p></div>
+    <div><s></s><h4>Вода</h4><p>Сбросы, водозабор, подземные воды</p></div>
+    <div><s></s><h4>Почва</h4><p>Эрозия, загрязнение, изъятие земель</p></div>
+    <div><s></s><h4>Живая природа</h4><p>Растения, животные, места обитания</p></div>
+    <div><s></s><h4>Отходы</h4><p>Объёмы, хранение, утилизация</p></div>
+    <div><s></s><h4>Шум и излучения</h4><p>Шум, вибрация, радиация</p></div>
+    <div><s></s><h4>Люди</h4><p>Здоровье, переселение, условия жизни</p></div>
+    <div><s></s><h4>Аварии</h4><p>Риски и планы реагирования</p></div>
+  </div>
+</section>
+
+<!-- 23 DIV 5 -->
+<section class="slide div tex lt" data-s="5">
+  <p class="k">Раздел 5 из 8</p>
+  <h1>Процедура</h1>
+  <p>Шаг за шагом: от заявки до заключения.</p>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-s="5">
+  <h2>Путь проекта через экспертизу</h2>
+  <div class="flow">
+    <div><i>1</i><h4>Заявка</h4><p>Заказчик обращается в уполномоченный орган</p></div>
+    <div><i>2</i><h4>Документы</h4><p>Проект, материалы ОВОС, согласования</p></div>
+    <div><i>3</i><h4>Проверка комплектности</h4><p>Неполный пакет возвращается на доработку</p></div>
+    <div><i>4</i><h4>Экспертная комиссия</h4><p>Подбор независимых специалистов</p></div>
+    <div><i>5</i><h4>Анализ</h4><p>Оценка воздействия и мер защиты</p></div>
+    <div><i>6</i><h4>Слушания</h4><p>Учёт мнения жителей и общественности</p></div>
+    <div><i>7</i><h4>Заключение</h4><p>Положительное или отрицательное</p></div>
+    <div><i>8</i><h4>Контроль</h4><p>Проверка выполнения условий</p></div>
+  </div>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-s="5">
+  <h2>Оценка воздействия: из чего состоит</h2>
+  <div class="chain" style="grid-template-columns:repeat(6,1fr)">
+    <div><i>1</i><h4>Скрининг</h4><p>Нужна ли полная оценка для этого проекта</p></div>
+    <div><i>2</i><h4>Охват</h4><p>Какие воздействия изучать в первую очередь</p></div>
+    <div><i>3</i><h4>Исходное состояние</h4><p>Какой природа была до проекта</p></div>
+    <div><i>4</i><h4>Прогноз</h4><p>Что изменится после запуска</p></div>
+    <div><i>5</i><h4>Альтернативы</h4><p>Другие площадки, технологии, отказ</p></div>
+    <div><i>6</i><h4>Меры и отчёт</h4><p>Как снизить вред, итоговые материалы</p></div>
+  </div>
+  <p class="lead" style="margin-top:60px">Материалы ОВОС готовит заказчик. Экспертиза проверяет, насколько они полны и честны.</p>
+</section>
+
+<!-- 26 -->
+<section class="slide state" data-s="5">
+  <h2>Иногда лучший вариант проекта — не строить его вовсе</h2>
+  <p class="lead">Среди альтернатив в ОВОС обязательно рассматривается «нулевой вариант» — отказ от деятельности. С ним сравнивают все остальные варианты: если вред перевешивает пользу, правильный ответ — нет.</p>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-s="5">
+  <h2>Что сдаёт заказчик</h2>
+  <div class="rows">
+    <div><h4>Заявление</h4><p>Обращение о проведении экспертизы</p></div>
+    <div><h4>Проектная документация</h4><p>Технические решения, площадка, мощность</p></div>
+    <div><h4>Материалы ОВОС</h4><p>Оценка воздействия, альтернативы, меры защиты</p></div>
+    <div><h4>Итоги общественных слушаний</h4><p>Протоколы и ответы на замечания жителей</p></div>
+    <div><h4>Согласования</h4><p>Санитарные, водные, земельные и другие</p></div>
+  </div>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-s="5">
+  <h2>Кто такой эксперт</h2>
+  <div class="two">
+    <div>
+      <div class="blk"><h3>Требования</h3><p class="mute">Профильное высшее образование и опыт работы в своей области: гидрология, почвоведение, биология, химия, санитария.</p></div>
+      <div class="blk"><h3>Независимость</h3><p class="mute">Не может быть связан с заказчиком или заинтересован в результате.</p></div>
+    </div>
+    <div>
+      <div class="blk"><h3>Права</h3><p class="mute">Запрашивать дополнительные материалы, выезжать на место, высказывать особое мнение.</p></div>
+      <div class="blk"><h3>Обязанности</h3><p class="mute">Объективность, сохранение коммерческой тайны, ответственность за достоверность выводов.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-s="5">
+  <h2>Общественные слушания</h2>
+  <div class="two w">
+    <div>
+      <p class="lead" style="margin-top:0">Жители заранее узнают о проекте, получают доступ к материалам ОВОС и могут высказаться. Каждое замечание фиксируется в протоколе, а заказчик обязан на него ответить.</p>
+    </div>
+    <div class="side">
+      <h3>Кто участвует</h3>
+      <p style="margin-top:12px">Заказчик проекта, органы местного самоуправления (айыл окмоту, мэрии), местные жители, НПО, эксперты. Помогают Орхусские центры.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-s="5">
+  <h2>Чем всё заканчивается</h2>
+  <div class="fork">
+    <div class="src"><h4>Заключение экспертизы</h4><p>Итоговый документ экспертной комиссии, утверждённый уполномоченным органом</p></div>
+    <svg viewBox="0 0 220 520" fill="none"><path d="M0 260 C110 260 110 110 220 110" stroke="#2F6E4E" stroke-width="6"/><path d="M0 260 C110 260 110 410 220 410" stroke="#9B3A2C" stroke-width="6"/></svg>
+    <div class="out">
+      <div class="o yes"><h4>Положительное</h4><p>Проект можно финансировать и реализовывать — строго на условиях, указанных в заключении.</p></div>
+      <div class="o nope"><h4>Отрицательное</h4><p>Реализация запрещена. Заказчик может доработать проект и подать его на повторную экспертизу.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 -->
+<section class="slide state" data-s="5">
+  <h2>Без положительного заключения нельзя ни финансировать, ни строить</h2>
+  <p class="lead">Экспертизу оплачивает заказчик. Банк не выдаст кредит, а строительство не начнётся, пока проект не прошёл проверку. Именно это делает экспертизу реальным, а не бумажным инструментом.</p>
+</section>
+
+<!-- 32 DIV 6 -->
+<section class="slide div tex" data-s="6">
+  <p class="k">Раздел 6 из 8</p>
+  <h1>Ответственность и права</h1>
+  <p>Что грозит нарушителям и какие права есть у каждого гражданина.</p>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-s="6">
+  <h2>Типичные нарушения</h2>
+  <div class="rows">
+    <div><h4>Работа без экспертизы</h4><p>Начало строительства или финансирования без положительного заключения</p></div>
+    <div><h4>Недостоверные материалы</h4><p>Скрытые или искажённые данные в ОВОС</p></div>
+    <div><h4>Нарушение условий</h4><p>Отступление от требований, записанных в заключении</p></div>
+    <div><h4>Недобросовестный эксперт</h4><p>Заведомо ложное заключение, конфликт интересов</p></div>
+    <div><h4>Скрытие информации</h4><p>Отказ жителям в доступе к материалам проекта</p></div>
+  </div>
+</section>
+
+<!-- 34 -->
+<section class="slide" data-s="6">
+  <h2>Виды ответственности</h2>
+  <table>
+    <tr><th>Вид</th><th>Основание</th><th>Последствия</th></tr>
+    <tr><td>Дисциплинарная</td><td>Трудовое законодательство</td><td>Выговор, увольнение должностного лица</td></tr>
+    <tr><td>Административная</td><td>Кодекс КР о правонарушениях</td><td>Штрафы, приостановление деятельности</td></tr>
+    <tr><td>Уголовная</td><td>Уголовный кодекс КР</td><td>За экологические преступления с тяжкими последствиями</td></tr>
+    <tr><td>Гражданско-правовая</td><td>Гражданский кодекс КР</td><td>Полное возмещение причинённого вреда</td></tr>
+  </table>
+</section>
+
+<!-- 35 -->
+<section class="slide" data-s="6">
+  <h2>Права каждого гражданина</h2>
+  <div class="rows">
+    <div><h4>Знать</h4><p>Получать информацию о проектах, которые затрагивают его среду обитания</p></div>
+    <div><h4>Участвовать</h4><p>Выступать на общественных слушаниях и подавать замечания</p></div>
+    <div><h4>Проверять</h4><p>Инициировать общественную экологическую экспертизу</p></div>
+    <div><h4>Обжаловать</h4><p>Оспорить заключение или незаконное решение в суде</p></div>
+  </div>
+  <p class="note" style="margin-top:30px">Эти права прямо вытекают из Орхусской конвенции, участником которой является Кыргызстан.</p>
+</section>
+
+<!-- 36 DIV 7 -->
+<section class="slide div tex" data-s="7">
+  <p class="k">Раздел 7 из 8</p>
+  <h1>Практика</h1>
+  <p>Реальные истории: что бывает, когда экспертиза работает, и когда её не хватает.</p>
+</section>
+
+<!-- 37 -->
+<section class="slide" data-s="7">
+  <div class="case">
+    <div>
+      <div class="place">Кумтор</div>
+      <p class="where">Иссык-Кульская область, золоторудный карьер на высоте около 4000 м</p>
+      <div class="fact"><b>1998</b><span>Грузовик с цианидом натрия упал в реку Барскоон. В воду попало около 1,7 тонны вещества.</span></div>
+    </div>
+    <div>
+      <div class="blk"><h3>Что произошло</h3><p>Авария на дороге к руднику вызвала массовые обращения жителей за медицинской помощью. Позже острыми стали вопросы воздействия карьера на ледники Давыдова и Лысый.</p></div>
+      <div class="lesson"><h3>Чему учит</h3><p>Экспертиза должна оценивать не только сам объект, но и перевозку опасных веществ, ледники и долгосрочные риски.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 38 -->
+<section class="slide" data-s="7">
+  <div class="case">
+    <div>
+      <div class="place">Кызыл-Омпул</div>
+      <p class="where">Тонский район, Иссык-Кульская область, урановое месторождение</p>
+      <div class="fact"><b>2019</b><span>После протестов жителей принят закон о запрете геологоразведки и добычи урана и тория.</span></div>
+    </div>
+    <div>
+      <div class="blk"><h3>Что произошло</h3><p>Жители опасались за озеро Иссык-Куль, туризм и здоровье. Протесты переросли в общенациональную дискуссию о безопасности урановых проектов.</p></div>
+      <div class="lesson"><h3>Чему учит</h3><p>Без открытого участия общественности даже законный проект может потерять доверие. Гласность — не формальность.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 39 -->
+<section class="slide" data-s="7">
+  <div class="case">
+    <div>
+      <div class="place">Майлуу-Суу</div>
+      <p class="where">Джалал-Абадская область, наследие урановой добычи советского периода</p>
+      <div class="fact"><b>23 + 13</b><span>хвостохранилища и отвала радиоактивных отходов у реки, текущей в Ферганскую долину</span></div>
+    </div>
+    <div>
+      <div class="blk"><h3>Что произошло</h3><p>Объекты создавались без современной экологической оценки. Оползни угрожают смыть отходы в реку, от которой зависят миллионы людей в трёх странах.</p></div>
+      <div class="lesson"><h3>Чему учит</h3><p>Цена отсутствия экспертизы платится десятилетиями. Даже рекультивация сегодня требует тщательной оценки воздействия.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 40 -->
+<section class="slide" data-s="7">
+  <div class="case">
+    <div>
+      <div class="place">Камбарата-1</div>
+      <p class="where">Река Нарын, крупнейший гидроэнергетический проект страны</p>
+      <div class="fact"><b>1860 МВт</b><span>проектная мощность; проект реализуется совместно с Казахстаном и Узбекистаном</span></div>
+    </div>
+    <div>
+      <div class="blk"><h3>Почему это важно</h3><p>Плотина влияет на сток реки, от которой зависит орошение в соседних странах. Оценка воздействия готовится с участием Всемирного банка по международным стандартам.</p></div>
+      <div class="lesson"><h3>Чему учит</h3><p>Для трансграничных рек оценка воздействия — вопрос не только экологии, но и добрососедства. Здесь работают принципы Конвенции Эспо.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 41 -->
+<section class="slide" data-s="7">
+  <div class="case">
+    <div>
+      <div class="place">Байкал</div>
+      <p class="where">Россия, нефтепровод «Восточная Сибирь — Тихий океан»</p>
+      <div class="fact"><b>40 км</b><span>на столько трассу отодвинули от озера в 2006 году</span></div>
+    </div>
+    <div>
+      <div class="blk"><h3>Что произошло</h3><p>Первоначальная трасса проходила в нескольких сотнях метров от берега в сейсмоопасной зоне. Учёные, экологи и жители добились её переноса.</p></div>
+      <div class="lesson"><h3>Чему учит</h3><p>Экспертиза и общественное участие способны изменить даже крупнейший государственный проект — и это нормально.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 42 DIV 8 -->
+<section class="slide div tex" data-s="8">
+  <p class="k">Раздел 8 из 8</p>
+  <h1>Сравнение и развитие</h1>
+  <p>Как устроена экспертиза у соседей и что можно улучшить у нас.</p>
+</section>
+
+<!-- 43 -->
+<section class="slide" data-s="8">
+  <h2>Как у соседей</h2>
+  <table>
+    <tr><th>Страна</th><th>Основной акт</th><th>Особенность</th></tr>
+    <tr class="hl"><td>Кыргызстан</td><td>Закон «Об экологической экспертизе», 1999</td><td>Государственная и общественная экспертиза, ОВОС по Положению 2015 года</td></tr>
+    <tr><td>Казахстан</td><td>Экологический кодекс, 2021</td><td>Скрининг воздействия по модели ЕС, обязательные публичные слушания</td></tr>
+    <tr><td>Россия</td><td>Федеральный закон № 174-ФЗ, 1995</td><td>Государственная и общественная экспертиза, общественные обсуждения ОВОС</td></tr>
+    <tr><td>Европейский союз</td><td>Директива 2011/92/ЕС (ред. 2014/52/ЕС)</td><td>Списки проектов для обязательной оценки, консультации с общественностью</td></tr>
+  </table>
+</section>
+
+<!-- 44 -->
+<section class="slide" data-s="8">
+  <h2>Проблемы в Кыргызстане</h2>
+  <div class="rows cols">
+    <div><h4>Формальный подход</h4><p>ОВОС пишется «для галочки»</p></div>
+    <div><h4>Нехватка экспертов</h4><p>Мало специалистов и аккредитованных лабораторий</p></div>
+    <div><h4>Слабое участие жителей</h4><p>Слушания проводятся без реального обсуждения</p></div>
+    <div><h4>Коррупционные риски</h4><p>Давление заказчиков на экспертов</p></div>
+    <div><h4>Устаревшие нормы</h4><p>Часть нормативов ещё советского периода</p></div>
+    <div><h4>Слабый пост-контроль</h4><p>Выполнение условий заключения редко проверяют</p></div>
+  </div>
+</section>
+
+<!-- 45 -->
+<section class="slide" data-s="8">
+  <h2>Пути совершенствования</h2>
+  <div class="rows">
+    <div><h4>Стратегическая оценка</h4><p>Ратифицировать Киевский протокол и проверять не только проекты, но и программы</p></div>
+    <div><h4>Открытый реестр</h4><p>Публиковать все заключения и материалы ОВОС онлайн</p></div>
+    <div><h4>Электронная подача</h4><p>Подача документов и отслеживание сроков через государственные цифровые сервисы</p></div>
+    <div><h4>Независимые эксперты</h4><p>Реестр аттестованных экспертов и случайное распределение проектов</p></div>
+    <div><h4>Мониторинг после запуска</h4><p>Обязательная проверка: выполнены ли условия заключения</p></div>
+  </div>
+</section>
+
+<!-- 46 -->
+<section class="slide" data-s="8">
+  <h2>Где здесь мы — специалисты по воде и земле</h2>
+  <div class="two">
+    <div>
+      <p class="lead" style="margin-top:0">Проекты орошения, мелиорации, водохранилищ и землеустройства почти всегда требуют оценки воздействия. Значит, это наша будущая работа.</p>
+    </div>
+    <div>
+      <div class="blk"><h3>Готовить данные</h3><p class="mute">Почвенные обследования, гидрологические расчёты, карты землепользования.</p></div>
+      <div class="blk"><h3>Оценивать риски</h3><p class="mute">Засоление, заболачивание, эрозия, истощение водных источников.</p></div>
+      <div class="blk"><h3>Быть экспертами</h3><p class="mute">Профильное образование — основа для работы в экспертных комиссиях.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 47 -->
+<section class="slide state" data-s="8">
+  <h2>Экспертиза — это вопрос «а что будет с природой?», заданный до первого котлована</h2>
+</section>
+
+<!-- 48 -->
+<section class="slide" data-s="8">
+  <h2>Выводы</h2>
+  <div class="concl">
+    <p>Экологическая экспертиза — главный предупредительный инструмент экологического права: она останавливает вред до его появления.</p>
+    <p>В Кыргызстане она основана на законе 1999 года и делится на государственную и общественную.</p>
+    <p>Без положительного заключения государственной экспертизы проект нельзя финансировать и реализовывать.</p>
+    <p>Участие общественности и независимость экспертов — условия, без которых экспертиза превращается в формальность.</p>
+    <p>Развитие — в стратегической оценке, открытых данных и контроле после запуска проектов.</p>
+  </div>
+</section>
+
+<!-- 49 -->
+<section class="slide" data-s="8">
+  <h2>Источники</h2>
+  <ol class="srcs">
+    <li>Конституция Кыргызской Республики, 2021.</li>
+    <li>Закон КР «Об экологической экспертизе» от 16.06.1999 № 54.</li>
+    <li>Закон КР «Об охране окружающей среды» от 16.06.1999 № 53.</li>
+    <li>Закон КР «Общий технический регламент по обеспечению экологической безопасности в Кыргызской Республике», 2009.</li>
+    <li>Положение о порядке проведения оценки воздействия на окружающую среду в КР, 2015.</li>
+    <li>Конвенция об оценке воздействия на окружающую среду в трансграничном контексте (Эспо, 1991).</li>
+    <li>Орхусская конвенция о доступе к информации, участии общественности и доступе к правосудию, 1998.</li>
+    <li>Рио-де-Жанейрская декларация по окружающей среде и развитию, 1992.</li>
+    <li>Федеральный закон РФ «Об экологической экспертизе» от 23.11.1995 № 174-ФЗ.</li>
+    <li>Директива 2011/92/ЕС об оценке воздействия проектов на окружающую среду.</li>
+    <li>Боголюбов С. А. Экологическое право: учебник. — М.: Юрайт.</li>
+    <li>Бринчук М. М. Экологическое право: учебник. — М.: Юристъ.</li>
+  </ol>
+</section>
+
+<!-- 50 -->
+<section class="slide end" data-s="0">
+  <h1>Спасибо<br>за внимание</h1>
+  <p class="lead">Готовы ответить на вопросы.</p>
+  <p class="note" style="margin-top:50px">Ваше имя</p>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const N = slides.length;
+  const names = ['', 'Понятие и назначение', 'История', 'Правовая основа', 'Виды и объекты', 'Процедура', 'Ответственность и права', 'Практика', 'Сравнение и развитие'];
+  const L = k => `var(--L${k})`;
+
+  // count slides per section
+  const counts = Array(9).fill(0), first = Array(9).fill(0), last = Array(9).fill(0);
+  slides.forEach((s, i) => { const k = +s.dataset.s; if (!counts[k]) first[k] = i + 1; counts[k]++; last[k] = i + 1; });
+
+  // side core + big core + ticks + toc
+  const core = document.getElementById('core'), big = document.getElementById('bigcore'), ticks = document.getElementById('ticks'), toc = document.getElementById('toc');
+  for (let k = 1; k <= 8; k++) {
+    const d = document.createElement('div'); d.className = 'tex'; d.style.cssText = `flex:${counts[k]};background-color:${L(k)}`; core.appendChild(d);
+    const b = document.createElement('div'); b.style.cssText = `flex:${counts[k]};background-color:${L(k)}`; big.appendChild(b);
+    const t = document.createElement('span'); t.style.cssText = `flex:${counts[k]};--k:${k}`; t.textContent = (k - 1) * 1 + ',0 м'; ticks.appendChild(t);
+    const r = document.createElement('div'); r.className = 'tex' + (k === 5 ? ' lt' : ''); r.style.backgroundColor = L(k);
+    r.innerHTML = `<b>${k}</b><span>${names[k]}</span><span>слайды ${first[k]}–${last[k]}</span>`; toc.appendChild(r);
+  }
+  // dividers take their layer colour
+  slides.forEach(s => { if (s.classList.contains('div')) s.style.setProperty('--c', L(s.dataset.s)); });
+
+  // position of each section-content slide within side core
+  const coreTop = 96, coreH = 888;
+  const content = slides.map((s, i) => i).filter(i => +slides[i].dataset.s > 0);
+  const clamp = document.getElementById('clamp');
+
+  const fit = () => deck.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080));
+  addEventListener('resize', fit); fit();
+
+  let cur = -1;
+  function go(n) {
+    n = Math.max(0, Math.min(N - 1, n)); if (n === cur) return;
+    slides.forEach((s, i) => s.classList.toggle('active', i === n)); cur = n;
+    const s = slides[n], k = +s.dataset.s;
+    document.body.classList.toggle('bare', k === 0 && n !== 1);
+    document.body.classList.toggle('ondiv', s.classList.contains('div'));
+    document.body.classList.toggle('lightdiv', s.classList.contains('lt'));
+    deck.style.setProperty('--c', k ? L(k) : 'var(--L7)');
+    const pos = content.indexOf(n);
+    clamp.style.top = (pos < 0 ? coreTop : coreTop + (pos + .5) / content.length * coreH) + 'px';
+    document.getElementById('secname').textContent = k ? `Раздел ${k}. ${names[k]}` : '';
+    document.getElementById('pager').textContent = `${n + 1} из ${N}`;
+    history.replaceState(null, '', '#' + (n + 1));
+  }
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(N - 1);
+    else if (/^[fFаА]$/.test(e.key)) document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+  });
+  deck.addEventListener('click', e => { (e.clientX > innerWidth / 3) ? next() : prev(); });
+  let lock = 0;
+  addEventListener('wheel', e => { const t = Date.now(); if (t - lock < 800 || Math.abs(e.deltaY) < 20) return; lock = t; e.deltaY > 0 ? next() : prev(); }, {passive: true});
+  let tx = null;
+  addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) dx < 0 ? next() : prev(); tx = null; });
+
+  const h = parseInt(location.hash.slice(1)) - 1; go(isNaN(h) ? 0 : h);
+})();
+</script>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement&&parent!==window)parent.postMessage('vitrina-close','*')});addEventListener('message',e=>{if(e.source!==parent||parent===window)return;const k={'vitrina-next':'ArrowRight','vitrina-prev':'ArrowLeft'}[e.data];if(k)(document.body||document).dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,keyCode:k==='ArrowRight'?39:37,bubbles:true,cancelable:true}))})</script></body>
+</html>
